@@ -301,6 +301,27 @@ var emptyKillerVm = WorldBossRaidResultControl.BuildViewModel(manager);
 Check(emptyKillerVm is not null && emptyKillerVm.Defeated && emptyKillerVm.BossName == exact24Boss
       && emptyKillerVm.KillerText == emptyKillerVm.Subtitle && !emptyKillerVm.KillerText.Contains("Killing blow"),
     "defeated result with blank killer name falls back cleanly to victory subtitle");
+// 5. Declared TopCount larger than the available entries in a result packet is clamped safely.
+var truncatedResult = BuildResult(0, 0, 60, 1, 2500, 1000, 2000, "Red Dragon", "Hero", ("Hero", 2500u, false, true));
+truncatedResult[57] = 5;
+threw = false;
+try
+{
+    await Route(truncatedResult);
+}
+catch
+{
+    threw = true;
+}
+Check(!threw && manager.Result is { } clampedResult && clampedResult.TopEntries.Count == 1
+      && WorldBossRaidResultControl.BuildViewModel(manager)?.TopRows.Count == 1,
+    "declared result top count larger than available entries is clamped");
+
+// 6. View models reject a missing manager without throwing.
+Check(WorldBossRaidHudControl.BuildViewModel(null) is null
+      && WorldBossRaidResultControl.BuildViewModel(null) is null,
+    "null manager produces no HUD or result view model");
+
 manager.Reset();
 
 Console.WriteLine(failures == 0 ? "ALL WORLD BOSS CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
