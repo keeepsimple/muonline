@@ -116,7 +116,7 @@ namespace Client.Main.Networking.PacketHandling
         private static IReadOnlyList<LeaderboardEntry> ReadEntries(ReadOnlySpan<byte> p, int offset, byte declaredCount)
         {
             int available = (p.Length - offset) / EntryLength;
-            int count = Math.Min(Math.Min(declaredCount, MaxTopEntries), Math.Max(0, available));
+            int count = Math.Min(Math.Min((int)declaredCount, MaxTopEntries), Math.Max(0, available));
             if (count == 0)
                 return Array.Empty<LeaderboardEntry>();
 

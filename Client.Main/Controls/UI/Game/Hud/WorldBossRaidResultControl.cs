@@ -104,7 +104,7 @@ namespace Client.Main.Controls.UI.Game.Hud
             string killerText = defeated && !string.IsNullOrWhiteSpace(raid.KillerName)
                 ? $"Killing blow: {raid.KillerName}"
                 : subtitle;
-            string durationText = $"Duration: {raid.DurationSeconds / 60}:{raid.DurationSeconds % 60:00}";
+            string durationText = $"{raid.DurationSeconds / 60}:{raid.DurationSeconds % 60:00}";
             string rewardText = $"Rewards: {raid.RewardZen.ToString("N0", CultureInfo.InvariantCulture)} Zen  +  {raid.RewardExperience.ToString("N0", CultureInfo.InvariantCulture)} EXP";
             return new WorldBossRaidResultViewModel(
                 defeated,
@@ -199,7 +199,7 @@ namespace Client.Main.Controls.UI.Game.Hud
             PlayerShopUi.DrawTextCentered(sb, vm.KillerText, Translate(new Rectangle(0, y, WIDTH, LINE_HEIGHT)), ModernHudTheme.TextWhite, 12f, Alpha);
             y += 6;
 
-            PlayerShopUi.DrawTextCentered(sb, $"{vm.OwnRankText}   {vm.OwnDamageText}   {vm.DurationText}", Translate(new Rectangle(0, y, WIDTH, LINE_HEIGHT)), ModernHudTheme.TextWhite, 12f, Alpha);
+            PlayerShopUi.DrawTextCentered(sb, $"{vm.OwnRankText}   {vm.OwnDamageText}   Time: {vm.DurationText}", Translate(new Rectangle(0, y, WIDTH, LINE_HEIGHT)), ModernHudTheme.TextWhite, 12f, Alpha);
             y += LINE_HEIGHT;
             PlayerShopUi.DrawTextCentered(sb, vm.RewardText, Translate(new Rectangle(0, y, WIDTH, LINE_HEIGHT)), ModernHudTheme.TextGold, 12f, Alpha);
             y += LINE_HEIGHT;

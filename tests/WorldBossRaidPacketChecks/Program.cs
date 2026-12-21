@@ -273,11 +273,11 @@ const string exact24Boss = "123456789012345678901234";
 const string exact10Player = "ABCDEFGHIJ";
 await Route(BuildState(2, 275, 36, 50, 60, 15000, 10000, 5, 2, 0, 0, exact24Boss,
     (exact10Player, 9999u, false, false),
-    ("RồngĐỏ", 1234u, true, true)));
+    ("RồngĐ", 1234u, true, true)));
 var edgeHud = WorldBossRaidHudControl.BuildViewModel(manager);
 Check(manager.State is { } fullWidthState && fullWidthState.BossName == exact24Boss
       && fullWidthState.TopEntries[0].Name == exact10Player
-      && fullWidthState.TopEntries[1].Name == "RồngĐỏ"
+      && fullWidthState.TopEntries[1].Name == "RồngĐ"
       && fullWidthState.TopEntries[1].IsBot && fullWidthState.TopEntries[1].IsSelf,
     "exact 24-byte/10-byte names without null padding and UTF-8 names parse cleanly");
 Check(edgeHud is not null && Math.Abs(edgeHud.HealthFraction - 1.0f) < 0.0001f
