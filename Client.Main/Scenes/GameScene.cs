@@ -467,6 +467,9 @@ namespace Client.Main.Scenes
             var duelHud = new DuelHudControl(characterState);
             Controls.Add(duelHud);
             Controls.Add(new GuildWarHudControl(_guildManager));
+            var worldBossRaidManager = MuGame.Network.GetWorldBossRaidManager();
+            Controls.Add(new WorldBossRaidHudControl(worldBossRaidManager));
+            Controls.Add(new WorldBossRaidResultControl(worldBossRaidManager));
             Controls.Add(DevilSquareCountdownControl.Instance);
 
             await MuGame.YieldToNextFrameAsync(

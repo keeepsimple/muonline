@@ -1,0 +1,264 @@
+// Offline checks for the custom World Boss Raid packets (0xBF/0x60 state and 0xBF/0x61 result):
+// packets built with the exact OpenMU ServerToClientPackets.xml layout are routed through the real
+// PacketRouter and the manager, HUD and result view models are verified.
+using System.Buffers;
+using System.Buffers.Binary;
+using System.Reflection;
+using System.Text;
+using Client.Main;
+using Client.Main.Configuration;
+using Client.Main.Controls.UI.Game.Hud;
+using Client.Main.Controllers;
+using Client.Main.Core.Client;
+using Client.Main.Networking;
+using Client.Main.Networking.PacketHandling;
+using Microsoft.Extensions.Logging.Abstractions;
+
+System.Globalization.CultureInfo.DefaultThreadCurrentCulture = System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
+var logs = NullLoggerFactory.Instance;
+var settings = new MuOnlineSettings { ProtocolVersion = "Season6" };
+var state = new CharacterState(logs) { Id = 0x0042, Name = "Tester" };
+var network = new NetworkManager(logs, settings, state, new ScopeManager(logs, state));
+var router = (PacketRouter)typeof(NetworkManager).GetField("_packetRouter", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(network)!;
+var dispatcher = (MainThreadDispatcher)typeof(MuGame).GetField("_mainThreadDispatcher", BindingFlags.Static | BindingFlags.NonPublic)!.GetValue(null)!;
+router.SetRoutingMode(false);
+var manager = network.GetWorldBossRaidManager();
+
+int failures = 0;
+void Check(bool ok, string name, string detail = "")
+{
+    if (!ok) failures++;
+    Console.WriteLine($"[{(ok ? "PASS" : "FAIL")}] {name}{(detail.Length > 0 ? " - " + detail : "")}");
+}
+
+async Task Route(byte[] packet)
+{
+    await router.RoutePacketAsync(new ReadOnlySequence<byte>(packet));
+    dispatcher.ProcessPending();
+}
+
+byte[] C1(int length, byte code, byte sub)
+{
+    var data = new byte[length];
+    data[0] = 0xC1; data[1] = (byte)length; data[2] = code; data[3] = sub;
+    return data;
+}
+
+void Str(byte[] data, int offset, int length, string value)
+{
+    var bytes = Encoding.UTF8.GetBytes(value);
+    Array.Clear(data, offset, length);
+    Array.Copy(bytes, 0, data, offset, Math.Min(bytes.Length, length));
+}
+
+void WriteEntry(byte[] data, int offset, string name, uint damage, bool isBot, bool isSelf)
+{
+    Str(data, offset, 10, name);
+    BinaryPrimitives.WriteUInt32LittleEndian(data.AsSpan(offset + 10), damage);
+    data[offset + 14] = (byte)((isBot ? 0x01 : 0) | (isSelf ? 0x02 : 0));
+}
+
+byte[] BuildState(
+    byte phase, ushort bossMonster, ushort map, byte x, byte y,
+    uint currentHealth, uint maxHealth, ushort remainingSeconds, ushort participants,
+    ushort ownRank, uint ownDamage, string bossName,
+    params (string Name, uint Damage, bool IsBot, bool IsSelf)[] top)
+{
+    var data = C1(54 + 15 * top.Length, 0xBF, 0x60);
+    data[4] = phase;
+    BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(5), bossMonster);
+    BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(7), map);
+    data[9] = x;
+    data[10] = y;
+    BinaryPrimitives.WriteUInt32LittleEndian(data.AsSpan(11), currentHealth);
+    BinaryPrimitives.WriteUInt32LittleEndian(data.AsSpan(15), maxHealth);
+    BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(19), remainingSeconds);
+    BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(21), participants);
+    BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(23), ownRank);
+    BinaryPrimitives.WriteUInt32LittleEndian(data.AsSpan(25), ownDamage);
+    Str(data, 29, 24, bossName);
+    data[53] = (byte)top.Length;
+    for (int i = 0; i < top.Length; i++)
+        WriteEntry(data, 54 + i * 15, top[i].Name, top[i].Damage, top[i].IsBot, top[i].IsSelf);
+    return data;
+}
+
+byte[] BuildResult(
+    byte outcome, ushort map, ushort durationSeconds, ushort ownRank, uint ownDamage,
+    uint rewardZen, uint rewardExperience, string bossName, string killerName,
+    params (string Name, uint Damage, bool IsBot, bool IsSelf)[] top)
+{
+    var data = C1(58 + 15 * top.Length, 0xBF, 0x61);
+    data[4] = outcome;
+    BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(5), map);
+    BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(7), durationSeconds);
+    BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(9), ownRank);
+    BinaryPrimitives.WriteUInt32LittleEndian(data.AsSpan(11), ownDamage);
+    BinaryPrimitives.WriteUInt32LittleEndian(data.AsSpan(15), rewardZen);
+    BinaryPrimitives.WriteUInt32LittleEndian(data.AsSpan(19), rewardExperience);
+    Str(data, 23, 24, bossName);
+    Str(data, 47, 10, killerName);
+    data[57] = (byte)top.Length;
+    for (int i = 0; i < top.Length; i++)
+        WriteEntry(data, 58 + i * 15, top[i].Name, top[i].Damage, top[i].IsBot, top[i].IsSelf);
+    return data;
+}
+
+// ───────────────────────── Countdown (phase 1) ─────────────────────────
+var top = new[]
+{
+    ("BotOne", 4200u, true, false),
+    ("Hero", 1500u, false, true),
+    ("PlayerTwo", 900u, false, false),
+    ("BotTwo", 700u, true, false),
+    ("PlayerThree", 300u, false, false),
+};
+var countdown = BuildState(1, 44, 0, 135, 125, 8000, 10000, 9, 5, 2, 1500, "Red Dragon", top);
+await Route(countdown);
+Check(manager.State is { Phase: 1, BossMonsterNumber: 44, MapNumber: 0, PosX: 135, PosY: 125 }, "BF/60 countdown state routed", $"{manager.State}");
+Check(manager.State is { } cdState && Math.Abs(cdState.HealthFraction - 0.8f) < 0.001f, "countdown health fraction", $"{manager.State?.HealthFraction}");
+Check(manager.State?.BossName == "Red Dragon" && manager.State?.OwnRank == 2 && manager.State?.OwnDamage == 1500u && manager.State?.RemainingSeconds == 9,
+    "countdown boss name, own rank, own damage and timer");
+Check(manager.State?.TopEntries.Count == 5 && manager.State.TopEntries[0].IsBot && manager.State.TopEntries[0].Name == "BotOne"
+      && manager.State.TopEntries[1].IsSelf && manager.State.TopEntries[1].Name == "Hero"
+      && manager.State.TopEntries[1].Damage == 1500u && manager.State.TopEntries[3].IsBot && !manager.State.TopEntries[3].IsSelf,
+    "countdown top 5 flags (IsBot, IsSelf) and damage");
+
+var hud = WorldBossRaidHudControl.BuildViewModel(manager);
+Check(hud is not null && hud.Phase == 1 && hud.PhaseLabel == "PREPARING" && hud.BossName == "Red Dragon" && hud.MapText == "Map 0"
+      && hud.CoordinatesText == "(135, 125)" && hud.HealthFraction > 0.79f && hud.HealthFraction < 0.81f
+      && hud.HealthText.Contains("80%") && hud.TimerText == "0:09" && hud.OwnRankText == "Rank #2" && hud.OwnDamageText.Contains("1,500"),
+    "HUD view model for countdown", hud?.HealthText ?? "null");
+Check(hud is not null && hud.TopRows.Count == 5 && hud.TopRows[0].DisplayName == "[BOT] BotOne" && hud.TopRows[0].IsBot
+      && hud.TopRows[1].IsSelf && hud.TopRows[1].DisplayName == "Hero" && hud.TopRows[1].DamageText == "1,500",
+    "HUD top rows with [BOT] label and highlighted self");
+
+// ───────────────────────── Active (phase 2) ─────────────────────────
+var active = BuildState(2, 44, 0, 136, 126, 5000, 10000, 240, 6, 1, 3200, "Red Dragon",
+    ("Hero", 3200u, false, true),
+    ("BotOne", 2800u, true, false),
+    ("PlayerTwo", 1100u, false, false),
+    ("BotTwo", 800u, true, false),
+    ("PlayerThree", 450u, false, false));
+await Route(active);
+Check(manager.State is { Phase: 2, PosX: 136, PosY: 126, RemainingSeconds: 240, OwnRank: 1, OwnDamage: 3200u },
+    "BF/60 active state updates the manager", $"{manager.State}");
+Check(manager.State is { } activeState && Math.Abs(activeState.HealthFraction - 0.5f) < 0.001f, "active health fraction is 50%");
+
+hud = WorldBossRaidHudControl.BuildViewModel(manager);
+Check(hud is not null && hud.PhaseLabel == "WORLD BOSS RAID" && hud.TimerText == "4:00" && hud.OwnRankText == "Rank #1"
+      && hud.HealthText.Contains("50%") && hud.TopRows[0].IsSelf && hud.TopRows[1].DisplayName == "[BOT] BotOne",
+    "HUD view model for active raid", hud?.HealthText ?? "null");
+
+// More than five entries are clamped to the top five.
+var manyTop = new[]
+{
+    ("A", 500u, false, false), ("B", 400u, false, false), ("C", 300u, false, false),
+    ("D", 200u, false, false), ("E", 100u, false, false), ("F", 50u, false, false), ("G", 25u, false, false),
+};
+await Route(BuildState(2, 44, 0, 136, 126, 4000, 10000, 200, 7, 1, 500, "Red Dragon", manyTop));
+Check(manager.State?.TopEntries.Count == 5 && WorldBossRaidHudControl.BuildViewModel(manager)?.TopRows.Count == 5,
+    "more than five leaderboard entries are clamped to top 5");
+
+// ───────────────────────── Inactive (phase 0) ─────────────────────────
+await Route(BuildState(0, 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, ""));
+Check(manager.State is null && manager.Phase == 0 && !manager.IsHudVisible && WorldBossRaidHudControl.BuildViewModel(manager) is null,
+    "BF/60 inactive phase clears state and hides the HUD");
+
+// ───────────────────────── Result: Defeated (0) ─────────────────────────
+await Route(BuildState(2, 44, 0, 136, 126, 100, 10000, 100, 5, 1, 5000, "Red Dragon", top));
+var defeated = BuildResult(0, 0, 123, 1, 5000, 2_000_000, 10_000_000, "Red Dragon", "Hero", top);
+await Route(defeated);
+Check(manager.Result is { Outcome: 0, MapNumber: 0, DurationSeconds: 123, OwnRank: 1, OwnDamage: 5000u }
+      && manager.Result?.Defeated == true && manager.Result?.RewardZen == 2_000_000 && manager.Result?.RewardExperience == 10_000_000
+      && manager.Result?.BossName == "Red Dragon" && manager.Result?.KillerName == "Hero",
+    "BF/61 defeated result routed", $"{manager.Result}");
+Check(manager.State is null && !manager.IsHudVisible && WorldBossRaidHudControl.BuildViewModel(manager) is null,
+    "result hides the HUD");
+
+var resultVm = WorldBossRaidResultControl.BuildViewModel(manager);
+Check(resultVm is not null && resultVm.Defeated && resultVm.Headline == "VICTORY" && resultVm.Subtitle.Contains("defeated")
+      && resultVm.BossName == "Red Dragon" && resultVm.KillerName == "Hero" && resultVm.KillerText.Contains("Hero")
+      && resultVm.DurationText == "2:03" && resultVm.OwnRankText == "Rank #1" && resultVm.OwnDamageText.Contains("5,000")
+      && resultVm.RewardZen == 2_000_000 && resultVm.RewardExperience == 10_000_000
+      && resultVm.RewardText.Contains("2,000,000") && resultVm.RewardText.Contains("10,000,000"),
+    "result control view model for defeated boss", resultVm?.RewardText ?? "null");
+Check(resultVm is not null && resultVm.TopRows.Count == 5 && resultVm.TopRows[0].DisplayName == "[BOT] BotOne"
+      && resultVm.TopRows[0].IsBot && resultVm.TopRows[1].IsSelf && resultVm.TopRows[1].DamageText == "1,500",
+    "result top rows with [BOT] label and own highlight");
+
+manager.DismissResult();
+Check(manager.Result is null && WorldBossRaidResultControl.BuildViewModel(manager) is null, "dismissing the result hides the result window");
+
+// ───────────────────────── Result: Escaped (1) ─────────────────────────
+await Route(BuildState(2, 44, 0, 136, 126, 100, 10000, 100, 1, 0, 0, "Red Dragon"));
+var escaped = BuildResult(1, 0, 300, 0, 0, 0, 0, "Red Dragon", "", ("Hero", 0u, false, true));
+await Route(escaped);
+resultVm = WorldBossRaidResultControl.BuildViewModel(manager);
+Check(manager.Result is { Outcome: 1 } && manager.Result?.Defeated == false, "BF/61 escaped result routed");
+Check(resultVm is not null && !resultVm.Defeated && resultVm.Headline == "TIME UP" && resultVm.Subtitle.Contains("escaped")
+      && resultVm.KillerName == "" && resultVm.DurationText == "5:00" && resultVm.OwnRankText == "Rank -"
+      && resultVm.OwnDamageText.Contains("0") && resultVm.RewardZen == 0 && resultVm.RewardExperience == 0,
+    "result control view model for escaped boss", resultVm?.Subtitle ?? "null");
+
+// ───────────────────────── Disconnect clears everything ─────────────────────────
+Check(manager.IsResultVisible && WorldBossRaidResultControl.BuildViewModel(manager) is not null, "result visible before disconnect");
+await router.OnDisconnected();
+dispatcher.ProcessPending();
+Check(manager.State is null && manager.Result is null && manager.Phase == 0 && !manager.IsHudVisible && !manager.IsResultVisible
+      && WorldBossRaidHudControl.BuildViewModel(manager) is null && WorldBossRaidResultControl.BuildViewModel(manager) is null,
+    "OnDisconnected clears raid state and hides HUD and result");
+
+// ───────────────────────── Malformed / short packets ─────────────────────────
+bool threw = false;
+try
+{
+    await Route(C1(10, 0xBF, 0x60));
+    await Route(C1(20, 0xBF, 0x61));
+}
+catch
+{
+    threw = true;
+}
+Check(!threw && manager.State is null && manager.Result is null, "short state/result packets are ignored without exceptions");
+Check(!WorldBossRaidPackets.TryParseState(ReadOnlySpan<byte>.Empty, out _)
+      && !WorldBossRaidPackets.TryParseState(new byte[53], out _)
+      && !WorldBossRaidPackets.TryParseResult(new byte[57], out _),
+    "direct parser rejects packets shorter than the fixed header part");
+
+// Declared TopCount larger than the actually present entries is clamped safely; invalid UTF-8 must not throw.
+var truncatedEntries = BuildState(2, 44, 0, 10, 20, 50, 100, 60, 1, 1, 50, "Boss",
+    ("Hero", 50u, false, true));
+truncatedEntries[53] = 5;
+threw = false;
+try
+{
+    await Route(truncatedEntries);
+}
+catch
+{
+    threw = true;
+}
+Check(!threw && manager.State?.TopEntries.Count == 1 && WorldBossRaidHudControl.BuildViewModel(manager)?.TopRows.Count == 1,
+    "declared top count larger than available entries is clamped");
+
+var invalidUtf8 = BuildState(2, 44, 0, 10, 20, 50, 100, 60, 1, 1, 50, "Boss", ("Hero", 50u, false, true));
+invalidUtf8[29] = 0xFF; invalidUtf8[30] = 0xFE;
+threw = false;
+try
+{
+    await Route(invalidUtf8);
+}
+catch
+{
+    threw = true;
+}
+Check(!threw && manager.State is not null, "invalid UTF-8 in names does not throw");
+
+var unhandled = router.GetUnhandledPacketCounts();
+Check(!unhandled.Keys.Any(k => !k.ConnectServer && k.Code == 0xBF && (k.SubCode is 0x60 or 0x61)),
+    "BF/60 and BF/61 are registered handlers (no unhandled packet counts)");
+
+Console.WriteLine(failures == 0 ? "ALL WORLD BOSS CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
+Environment.ExitCode = failures == 0 ? 0 : 1;
