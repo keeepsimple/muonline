@@ -39,7 +39,7 @@ namespace Client.Main.Networking.PacketHandling
             string BossName,
             IReadOnlyList<LeaderboardEntry> TopEntries)
         {
-            public bool IsHudVisible => Phase is PhaseCountdown or PhaseActive;
+            public bool IsHudVisible => Phase == WorldBossRaidPackets.PhaseCountdown || Phase == WorldBossRaidPackets.PhaseActive;
 
             public float HealthFraction => MaxHealth > 0
                 ? Math.Clamp(CurrentHealth / (float)MaxHealth, 0f, 1f)
@@ -58,7 +58,7 @@ namespace Client.Main.Networking.PacketHandling
             string KillerName,
             IReadOnlyList<LeaderboardEntry> TopEntries)
         {
-            public bool Defeated => Outcome == OutcomeDefeated;
+            public bool Defeated => Outcome == WorldBossRaidPackets.OutcomeDefeated;
         }
 
         private const int StateFixedLength = 54;

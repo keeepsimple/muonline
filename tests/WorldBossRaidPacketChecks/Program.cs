@@ -116,13 +116,17 @@ var top = new[]
 };
 var countdown = BuildState(1, 44, 0, 135, 125, 8000, 10000, 9, 5, 2, 1500, "Red Dragon", top);
 await Route(countdown);
-Check(manager.State is { Phase: 1, BossMonsterNumber: 44, MapNumber: 0, PosX: 135, PosY: 125 }, "BF/60 countdown state routed", $"{manager.State}");
+Check(manager.State is { } countdownState && countdownState.Phase == 1 && countdownState.BossMonsterNumber == 44
+      && countdownState.MapNumber == 0 && countdownState.PosX == 135 && countdownState.PosY == 125,
+    "BF/60 countdown state routed", $"{manager.State}");
 Check(manager.State is { } cdState && Math.Abs(cdState.HealthFraction - 0.8f) < 0.001f, "countdown health fraction", $"{manager.State?.HealthFraction}");
 Check(manager.State?.BossName == "Red Dragon" && manager.State?.OwnRank == 2 && manager.State?.OwnDamage == 1500u && manager.State?.RemainingSeconds == 9,
     "countdown boss name, own rank, own damage and timer");
-Check(manager.State?.TopEntries.Count == 5 && manager.State.TopEntries[0].IsBot && manager.State.TopEntries[0].Name == "BotOne"
-      && manager.State.TopEntries[1].IsSelf && manager.State.TopEntries[1].Name == "Hero"
-      && manager.State.TopEntries[1].Damage == 1500u && manager.State.TopEntries[3].IsBot && !manager.State.TopEntries[3].IsSelf,
+Check(manager.State is { } topState && topState.TopEntries.Count == 5
+      && topState.TopEntries[0].IsBot && topState.TopEntries[0].Name == "BotOne"
+      && topState.TopEntries[1].IsSelf && topState.TopEntries[1].Name == "Hero"
+      && topState.TopEntries[1].Damage == 1500u
+      && topState.TopEntries[3].IsBot && !topState.TopEntries[3].IsSelf,
     "countdown top 5 flags (IsBot, IsSelf) and damage");
 
 var hud = WorldBossRaidHudControl.BuildViewModel(manager);
@@ -142,7 +146,8 @@ var active = BuildState(2, 44, 0, 136, 126, 5000, 10000, 240, 6, 1, 3200, "Red D
     ("BotTwo", 800u, true, false),
     ("PlayerThree", 450u, false, false));
 await Route(active);
-Check(manager.State is { Phase: 2, PosX: 136, PosY: 126, RemainingSeconds: 240, OwnRank: 1, OwnDamage: 3200u },
+Check(manager.State is { } routedActive && routedActive.Phase == 2 && routedActive.PosX == 136 && routedActive.PosY == 126
+      && routedActive.RemainingSeconds == 240 && routedActive.OwnRank == 1 && routedActive.OwnDamage == 3200u,
     "BF/60 active state updates the manager", $"{manager.State}");
 Check(manager.State is { } activeState && Math.Abs(activeState.HealthFraction - 0.5f) < 0.001f, "active health fraction is 50%");
 
@@ -170,9 +175,10 @@ Check(manager.State is null && manager.Phase == 0 && !manager.IsHudVisible && Wo
 await Route(BuildState(2, 44, 0, 136, 126, 100, 10000, 100, 5, 1, 5000, "Red Dragon", top));
 var defeated = BuildResult(0, 0, 123, 1, 5000, 2_000_000, 10_000_000, "Red Dragon", "Hero", top);
 await Route(defeated);
-Check(manager.Result is { Outcome: 0, MapNumber: 0, DurationSeconds: 123, OwnRank: 1, OwnDamage: 5000u }
-      && manager.Result?.Defeated == true && manager.Result?.RewardZen == 2_000_000 && manager.Result?.RewardExperience == 10_000_000
-      && manager.Result?.BossName == "Red Dragon" && manager.Result?.KillerName == "Hero",
+Check(manager.Result is { } routedDefeated && routedDefeated.Outcome == 0 && routedDefeated.MapNumber == 0
+      && routedDefeated.DurationSeconds == 123 && routedDefeated.OwnRank == 1 && routedDefeated.OwnDamage == 5000u
+      && routedDefeated.Defeated && routedDefeated.RewardZen == 2_000_000 && routedDefeated.RewardExperience == 10_000_000
+      && routedDefeated.BossName == "Red Dragon" && routedDefeated.KillerName == "Hero",
     "BF/61 defeated result routed", $"{manager.Result}");
 Check(manager.State is null && !manager.IsHudVisible && WorldBossRaidHudControl.BuildViewModel(manager) is null,
     "result hides the HUD");
@@ -196,7 +202,7 @@ await Route(BuildState(2, 44, 0, 136, 126, 100, 10000, 100, 1, 0, 0, "Red Dragon
 var escaped = BuildResult(1, 0, 300, 0, 0, 0, 0, "Red Dragon", "", ("Hero", 0u, false, true));
 await Route(escaped);
 resultVm = WorldBossRaidResultControl.BuildViewModel(manager);
-Check(manager.Result is { Outcome: 1 } && manager.Result?.Defeated == false, "BF/61 escaped result routed");
+Check(manager.Result is { } routedEscaped && routedEscaped.Outcome == 1 && !routedEscaped.Defeated, "BF/61 escaped result routed");
 Check(resultVm is not null && !resultVm.Defeated && resultVm.Headline == "TIME UP" && resultVm.Subtitle.Contains("escaped")
       && resultVm.KillerName == "" && resultVm.DurationText == "5:00" && resultVm.OwnRankText == "Rank -"
       && resultVm.OwnDamageText.Contains("0") && resultVm.RewardZen == 0 && resultVm.RewardExperience == 0,
@@ -240,7 +246,8 @@ catch
 {
     threw = true;
 }
-Check(!threw && manager.State?.TopEntries.Count == 1 && WorldBossRaidHudControl.BuildViewModel(manager)?.TopRows.Count == 1,
+Check(!threw && manager.State is { } clampedState && clampedState.TopEntries.Count == 1
+      && WorldBossRaidHudControl.BuildViewModel(manager)?.TopRows.Count == 1,
     "declared top count larger than available entries is clamped");
 
 var invalidUtf8 = BuildState(2, 44, 0, 10, 20, 50, 100, 60, 1, 1, 50, "Boss", ("Hero", 50u, false, true));

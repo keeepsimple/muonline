@@ -21,7 +21,7 @@ namespace Client.Main.Core.Client
         /// <summary>Current protocol phase; 0 (inactive) when no raid state is visible.</summary>
         public byte Phase => _state?.Phase ?? WorldBossRaidPackets.PhaseInactive;
 
-        public bool HasActiveRaid => _state is { Phase: WorldBossRaidPackets.PhaseCountdown or WorldBossRaidPackets.PhaseActive };
+        public bool HasActiveRaid => _state is { } state && state.IsHudVisible;
 
         public bool IsHudVisible => HasActiveRaid;
 
