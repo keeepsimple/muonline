@@ -267,5 +267,41 @@ var unhandled = router.GetUnhandledPacketCounts();
 Check(!unhandled.Keys.Any(k => !k.ConnectServer && k.Code == 0xBF && (k.SubCode is 0x60 or 0x61)),
     "BF/60 and BF/61 are registered handlers (no unhandled packet counts)");
 
+// ───────────────────────── Additional boundary & edge-case checks ─────────────────────────
+// 1. Exact full-width 24-byte BossName and 10-byte Name/KillerName without null terminator, plus multi-byte UTF-8.
+const string exact24Boss = "123456789012345678901234";
+const string exact10Player = "ABCDEFGHIJ";
+await Route(BuildState(2, 275, 36, 50, 60, 15000, 10000, 5, 2, 0, 0, exact24Boss,
+    (exact10Player, 9999u, false, false),
+    ("RồngĐỏ", 1234u, true, true)));
+var edgeHud = WorldBossRaidHudControl.BuildViewModel(manager);
+Check(manager.State is { } fullWidthState && fullWidthState.BossName == exact24Boss
+      && fullWidthState.TopEntries[0].Name == exact10Player
+      && fullWidthState.TopEntries[1].Name == "RồngĐỏ"
+      && fullWidthState.TopEntries[1].IsBot && fullWidthState.TopEntries[1].IsSelf,
+    "exact 24-byte/10-byte names without null padding and UTF-8 names parse cleanly");
+Check(edgeHud is not null && Math.Abs(edgeHud.HealthFraction - 1.0f) < 0.0001f
+      && edgeHud.HealthText.Contains("100%") && edgeHud.OwnRankText == "Rank -",
+    "CurrentHealth > MaxHealth clamps HealthFraction to 100% and rank 0 renders Rank -");
+
+// 2. MaxHealth == 0 guards against division by zero.
+await Route(BuildState(2, 44, 0, 10, 10, 500, 0, 30, 0, 0, 0, "ZeroMaxBoss"));
+var zeroMaxHud = WorldBossRaidHudControl.BuildViewModel(manager);
+Check(zeroMaxHud is not null && zeroMaxHud.HealthFraction == 0f && zeroMaxHud.HealthText.Contains("(0%)"),
+    "MaxHealth == 0 produces 0f HealthFraction without NaN or exception");
+
+// 3. Unknown phase value hides HUD and clears visible raid state.
+await Route(BuildState(99, 44, 0, 10, 10, 500, 1000, 30, 1, 1, 500, "UnknownPhaseBoss"));
+Check(manager.State is null && !manager.IsHudVisible && WorldBossRaidHudControl.BuildViewModel(manager) is null,
+    "unknown phase byte hides HUD and clears active state");
+
+// 4. Defeated result with empty KillerName falls back to victory subtitle in KillerText.
+await Route(BuildResult(0, 36, 95, 2, 12000, 1_500_000, 7_500_000, exact24Boss, "   ", (exact10Player, 20000u, false, false)));
+var emptyKillerVm = WorldBossRaidResultControl.BuildViewModel(manager);
+Check(emptyKillerVm is not null && emptyKillerVm.Defeated && emptyKillerVm.BossName == exact24Boss
+      && emptyKillerVm.KillerText == emptyKillerVm.Subtitle && !emptyKillerVm.KillerText.Contains("Killing blow"),
+    "defeated result with blank killer name falls back cleanly to victory subtitle");
+manager.Reset();
+
 Console.WriteLine(failures == 0 ? "ALL WORLD BOSS CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
 Environment.ExitCode = failures == 0 ? 0 : 1;
