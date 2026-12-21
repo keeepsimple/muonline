@@ -48,6 +48,7 @@ namespace Client.Main.Networking
         private readonly GensManager _gensManager;
         private readonly CastleSiegeManager _castleSiegeManager = new();
         private readonly CastleSiegeService _castleSiegeService;
+        private readonly WorldBossRaidManager _worldBossRaidManager = new();
         private readonly Core.Client.CashShop.CashShopManager _cashShopManager = new();
         private readonly CashShopService _cashShopService;
         private readonly FriendManager _friendManager;
@@ -97,6 +98,7 @@ namespace Client.Main.Networking
         public Core.Client.QuestLog GetQuestLog() => _packetRouter.QuestLog;
         public CastleSiegeManager GetCastleSiegeManager() => _castleSiegeManager;
         public CastleSiegeService GetCastleSiegeService() => _castleSiegeService;
+        public WorldBossRaidManager GetWorldBossRaidManager() => _worldBossRaidManager;
         public Core.Client.CashShop.CashShopManager GetCashShopManager() => _cashShopManager;
         public CashShopService GetCashShopService() => _cashShopService;
 
@@ -706,6 +708,7 @@ namespace Client.Main.Networking
             _packetRouter.QuestLog.Reset();
             _cashShopManager.Reset();
             _castleSiegeManager.Reset();
+            _worldBossRaidManager.Reset();
             KanturuEventState.Reset();
             CrywolfEventState.SetState(0, 0);
             Controls.UI.Game.InstancedEventHud.Instance.Hide();

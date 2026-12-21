@@ -52,6 +52,7 @@ namespace Client.Main.Networking.PacketHandling
         private readonly GameplayHandler _gameplayHandler;
         private readonly PetHandler _petHandler;
         private readonly CastleSiegeHandler _castleSiegeHandler;
+        private readonly WorldBossRaidHandler _worldBossRaidHandler;
         private readonly MuHelperHandler _muHelperHandler;
         private readonly EventZoneHandler _eventZoneHandler;
         private readonly CashShopHandler _cashShopHandler;
@@ -116,6 +117,7 @@ namespace Client.Main.Networking.PacketHandling
             _gameplayHandler = new GameplayHandler(loggerFactory, characterState, targetVersion);
             _petHandler = new PetHandler(loggerFactory);
             _castleSiegeHandler = new CastleSiegeHandler(loggerFactory, networkManager.GetCastleSiegeManager());
+            _worldBossRaidHandler = new WorldBossRaidHandler(networkManager.GetWorldBossRaidManager());
             _muHelperHandler = new MuHelperHandler(loggerFactory, characterState);
             _eventZoneHandler = new EventZoneHandler();
             _cashShopHandler = new CashShopHandler(loggerFactory, networkManager);
@@ -185,6 +187,7 @@ namespace Client.Main.Networking.PacketHandling
                 _networkManager?.GetPartyManager()?.ClearParty();
                 _networkManager?.GetScopeManager()?.ClearScope(clearSelf: true);
                 _networkManager?.GetCharacterService()?.ResetAfterDisconnect();
+                _worldBossRaidHandler.Reset();
                 // State the game thread reads goes into NetworkManager.ScheduleSessionReset (main thread), not here.
                 _networkManager?.ScheduleSessionReset();
             }
@@ -303,6 +306,7 @@ namespace Client.Main.Networking.PacketHandling
                 _gameplayHandler,
                 _petHandler,
                 _castleSiegeHandler,
+                _worldBossRaidHandler,
                 _muHelperHandler,
                 _eventZoneHandler,
                 _cashShopHandler
