@@ -339,6 +339,9 @@ namespace Client.Main.Controls
         private bool _visibleObjectsNeedCompaction;
         private readonly HashSet<WorldObject> _positionDirtyObjects = [];
         private readonly HashSet<WorldObject> _spatialDirtyObjects = [];
+        // Objects changed by a worker thread while their content loads. The sets above, the spatial grid and the
+        // visible list are main-thread only, so FlushSpatialUpdates applies these changes on the main thread.
+        private readonly ConcurrentQueue<WorldObject> _changedOffMainThread = new();
         private WorldObject[] _dirtyVisibilityScratch = Array.Empty<WorldObject>();
         private byte[] _visibilityResultScratch = Array.Empty<byte>();
         private byte[] _dirtyVisibilityResultScratch = Array.Empty<byte>();
@@ -465,10 +468,45 @@ namespace Client.Main.Controls
             }
         }
 
+        private bool DeferToMainThread(WorldObject obj)
+        {
+            if (MuGame.IsMainThread)
+                return false;
+
+            _changedOffMainThread.Enqueue(obj);
+            return true;
+        }
+
+        private void ApplyDeferredObjectChanges()
+        {
+            while (_changedOffMainThread.TryDequeue(out WorldObject obj))
+            {
+                if (obj.Status == GameControlStatus.Disposed || obj.Status == GameControlStatus.Error)
+                {
+                    Object_StatusChanged(obj, EventArgs.Empty);
+                    continue;
+                }
+
+                if (!IsRegisteredRootObject(obj))
+                    continue;
+
+                OnWorldObjectStatusChanged(obj);
+                Object_HiddenChanged(obj, EventArgs.Empty);
+                _positionDirtyObjects.Add(obj);
+                _spatialDirtyObjects.Add(obj);
+            }
+        }
+
         private void Object_PositionChanged(object sender, EventArgs e)
         {
             if (sender is WorldObject obj)
             {
+                if (DeferToMainThread(obj))
+                {
+                    MarkWorldGeometryChanged();
+                    return;
+                }
+
                 // Position can change several times while a modular actor updates its root,
                 // equipment and helper transforms. Defer spatial-bucket maintenance so each
                 // root is re-registered at most once before the next culling/query phase.
@@ -518,6 +556,12 @@ namespace Client.Main.Controls
         {
             if (sender is not WorldObject obj)
                 return;
+
+            if (DeferToMainThread(obj))
+            {
+                MarkWorldGeometryChanged();
+                return;
+            }
 
             if (obj.Status == GameControlStatus.Ready)
             {
@@ -585,6 +629,11 @@ namespace Client.Main.Controls
             {
                 var reader = new OBJReader();
                 OBJ obj = await reader.Load(objPath);
+                // Reading the file can continue on a worker thread, but creating the objects fills the spatial and
+                // culling sets, which are main-thread only. Racing on them left the map on the loading screen forever.
+                await MuGame.YieldToNextFrameAsync(
+                    "WorldControl.Load.CreateMapObjects",
+                    MainThreadDispatcher.WorkPriority.Critical);
                 foreach (var mapObj in obj.Objects)
                 {
                     var instance = WorldObjectFactory.CreateMapTileObject(this, mapObj);
@@ -594,6 +643,11 @@ namespace Client.Main.Controls
 
             // tasks.Add(Container.Load());
             await Task.WhenAll(tasks);
+
+            // The objects load on worker threads; AfterLoad adds more objects, so continue on the main thread.
+            await MuGame.YieldToNextFrameAsync(
+                "WorldControl.Load.Finish",
+                MainThreadDispatcher.WorkPriority.Critical);
 
             // Maps without their own audio fall back to the per-map defaults. Worlds without
             // WorldInfo (login, character select) keep MapId 0 and must not pick up Lorencia's.
@@ -1235,6 +1289,12 @@ namespace Client.Main.Controls
             var obj = sender as WorldObject;
             if (obj == null)
                 return;
+
+            if (DeferToMainThread(obj))
+            {
+                MarkWorldGeometryChanged();
+                return;
+            }
 
             if (obj.Hidden)
                 RemoveVisibleObject(obj);
@@ -2725,6 +2785,7 @@ namespace Client.Main.Controls
 
         private void FlushSpatialUpdates()
         {
+            ApplyDeferredObjectChanges();
             if (_spatialDirtyObjects.Count == 0)
                 return;
 
@@ -3317,7 +3378,7 @@ namespace Client.Main.Controls
             // before publication and for every child model. The world owns lifecycle only for
             // roots present in Objects; manually preloaded selection actors and equipment must
             // not be requeued here.
-            if (!IsRegisteredRootObject(worldObject))
+            if (!IsRegisteredRootObject(worldObject) || DeferToMainThread(worldObject))
                 return;
 
             if (worldObject.Status == GameControlStatus.NonInitialized)

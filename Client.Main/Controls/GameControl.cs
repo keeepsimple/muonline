@@ -325,6 +325,10 @@ namespace Client.Main.Controls
 
                 await Task.WhenAll(taskList);
 
+                // The terrain loads on a worker thread, but adding objects to a world is main-thread only.
+                if (this is WorldControl)
+                    await MuGame.YieldToNextFrameAsync("WorldControl.Load", MainThreadDispatcher.WorkPriority.Critical);
+
                 await Load();
                 AfterLoad();
 
