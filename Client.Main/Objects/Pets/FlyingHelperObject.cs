@@ -23,7 +23,9 @@ namespace Client.Main.Objects.Pets
         None = -1,
         GuardianAngel = 0,
         Imp = 1,
-        DarkRaven = 2
+        DarkRaven = 2,
+        /// <summary>Custom pet (group 13, ItemDefinition.IsCustom); model from <see cref="FlyingHelperObject.CustomItemNumber"/>.</summary>
+        Custom = 3
     }
 
     public enum DarkRavenCommandMode
@@ -120,6 +122,9 @@ namespace Client.Main.Objects.Pets
         private bool _ownsLightTexture;
 
         public FlyingHelperKind Kind => _kind;
+
+        /// <summary>Group-13 item number whose TexturePath is the model for <see cref="FlyingHelperKind.Custom"/>.</summary>
+        public short CustomItemNumber { get; set; } = -1;
         public DarkRavenCommandMode CommandMode => _darkRavenCommandMode;
         public ushort CommandTargetId => _darkRavenCommandTargetId;
 
@@ -248,6 +253,7 @@ namespace Client.Main.Objects.Pets
                     FlyingHelperKind.GuardianAngel => GuardianModelPath,
                     FlyingHelperKind.Imp => ImpModelPath,
                     FlyingHelperKind.DarkRaven => DarkRavenModelPath,
+                    FlyingHelperKind.Custom => NormalizeModelPath(ItemDatabase.GetItemDefinition(13, CustomItemNumber)?.TexturePath) ?? string.Empty,
                     _ => string.Empty
                 };
 
@@ -976,6 +982,7 @@ namespace Client.Main.Objects.Pets
             FlyingHelperKind.GuardianAngel => GuardianWorldScale,
             FlyingHelperKind.Imp => ImpWorldScale,
             FlyingHelperKind.DarkRaven => DarkRavenWorldScale,
+            FlyingHelperKind.Custom => GuardianWorldScale,
             _ => ImpWorldScale
         };
 
@@ -984,6 +991,7 @@ namespace Client.Main.Objects.Pets
             FlyingHelperKind.GuardianAngel => GuardianCharacterSceneScale,
             FlyingHelperKind.Imp => ImpCharacterSceneScale,
             FlyingHelperKind.DarkRaven => DarkRavenCharacterSceneScale,
+            FlyingHelperKind.Custom => GuardianCharacterSceneScale,
             _ => ImpCharacterSceneScale
         };
 
@@ -1413,11 +1421,11 @@ namespace Client.Main.Objects.Pets
                 FlyingHelperKind.GuardianAngel => "helper01.bmd",
                 FlyingHelperKind.Imp => "helper02.bmd",
                 FlyingHelperKind.DarkRaven => "DarkSpirit.bmd",
-                _ => string.Empty
+                _ => string.Empty // Custom: only the item's own TexturePath is tried
             };
 
             string? inventoryPath = null;
-            if (kind != FlyingHelperKind.DarkRaven)
+            if (kind is FlyingHelperKind.GuardianAngel or FlyingHelperKind.Imp)
             {
                 short itemNumber = kind == FlyingHelperKind.GuardianAngel ? (short)0 : (short)1;
                 var definition = ItemDatabase.GetItemDefinition(13, itemNumber);
@@ -1429,7 +1437,9 @@ namespace Client.Main.Objects.Pets
             // inventory item model (SpiritBill) and loads Skill/DarkSpirit.bmd instead.
             string?[] paths = kind == FlyingHelperKind.DarkRaven
                 ? new[] { primaryPath, "Skill/darkspirit.bmd" }
-                : new[] { inventoryPath, primaryPath, $"Item/{fileName}" };
+                : kind == FlyingHelperKind.Custom
+                    ? new[] { primaryPath }
+                    : new[] { inventoryPath, primaryPath, $"Item/{fileName}" };
 
             for (int i = 0; i < paths.Length; i++)
             {

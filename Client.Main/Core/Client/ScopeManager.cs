@@ -23,6 +23,21 @@ namespace Client.Main.Core.Client
         /// <summary>Guild assignments of players in scope; cleaned up together with the scope.</summary>
         public GuildManager GuildManager { get; set; }
 
+        /// <summary>Custom wing/pet states (0xBF/0x62) of players in scope; entries leave with the player.</summary>
+        public CustomAppearanceManager CustomAppearance { get; set; }
+
+        // Scope changes arrive on the network thread; the manager is main-thread only.
+        private void ForgetCustomAppearance(ushort? maskedId)
+        {
+            var manager = CustomAppearance;
+            if (manager == null) return;
+            MuGame.ScheduleOnMainThread(() =>
+            {
+                if (maskedId.HasValue) manager.Remove(maskedId.Value);
+                else manager.Reset();
+            });
+        }
+
         private readonly ConcurrentDictionary<ushort, ScopeObject> _objectsInScope = new(); // Thread-safe dictionary to store objects in scope, using masked IDs as keys
         private readonly Stack<PlayerScopeObject> _playerPool = new();
         private readonly Stack<NpcScopeObject> _npcPool = new();
@@ -192,6 +207,7 @@ namespace Client.Main.Core.Client
 
         private int ClearRemoteScope(bool recycleRemovedObjects)
         {
+            ForgetCustomAppearance(null);
             int removedCount = 0;
             ushort selfId = _characterState.Id;
 
@@ -364,6 +380,7 @@ namespace Client.Main.Core.Client
             {
                 _characterState.PlayerShopTitles.Remove(maskedId);
                 GuildManager?.RemovePlayer(maskedId, isSelf: false);
+                ForgetCustomAppearance(maskedId);
                 ReturnScopeObject(removedObject);
                 _logger.LogTrace("🔭 Scope Remove: ID {Id:X4} ({Type}) - Success", maskedId, removedObject.ObjectType);
                 return true;
@@ -546,6 +563,7 @@ namespace Client.Main.Core.Client
 
             _characterState.PlayerShopTitles.Clear(keepSelf ? selfId : null);
             GuildManager?.ClearPlayers(keepSelf ? selfId : null);
+            ForgetCustomAppearance(null);
 
             // Remove entries individually so pooled scope objects are returned correctly. A
             // ConcurrentDictionary.Clear() would drop pooled NPC/player/money instances without

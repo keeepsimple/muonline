@@ -7,6 +7,7 @@ using Client.Main.Models;
 using Client.Main.Objects;
 using Client.Main.Objects.Wings;
 using Client.Main.Objects.Pets;
+using Client.Main.Networking.PacketHandling;
 using Microsoft.Extensions.Logging;
 using Microsoft.Xna.Framework;
 using MUnique.OpenMU.Network.Packets; // CharacterClassNumber enum
@@ -74,6 +75,10 @@ namespace Client.Main.Objects.Player
         private bool _weaponsHolstered;
         private FlyingHelperKind _equippedHelperSlotKind = FlyingHelperKind.None;
         private bool _darkRavenWeaponEquipped;
+        // Custom wing/pet of a remote player (0xBF/0x62). While set they win over the standard appearance.
+        private short? _customWing;
+        private short? _customPet;
+        private short _customHelperNumber = -1;
 
         // Vehicle/mount state
         private bool _isRiding;
@@ -405,6 +410,8 @@ namespace Client.Main.Objects.Player
                 // Remote players use AppearanceData
                 await UpdateBodyPartClassesAsync();
                 await UpdateEquipmentAppearanceAsync();
+                // 0xBF/0x62 may have arrived before this player existed.
+                await ApplyStoredCustomAppearanceAsync();
             }
 
             await base.Load();
@@ -433,6 +440,7 @@ namespace Client.Main.Objects.Player
                 // Remote players use AppearanceData
                 await UpdateBodyPartClassesAsync(playerClass);
                 await UpdateEquipmentAppearanceAsync();
+                await ApplyStoredCustomAppearanceAsync();
             }
 
             await base.Load();
@@ -1003,22 +1011,7 @@ namespace Client.Main.Objects.Player
             }
 
             // Wings
-            if (Appearance.WingInfo.HasWings)
-            {
-                var mappedIndex = TryMapWingAppearanceToItemIndex(Appearance.WingInfo, CharacterClass);
-                if (mappedIndex.HasValue)
-                {
-                    ShowEquippedWings(mappedIndex.Value);
-                }
-                else
-                {
-                    HideEquippedWings();
-                }
-            }
-            else
-            {
-                HideEquippedWings();
-            }
+            ApplyStandardWingsFromAppearance();
 
             await UpdateHelperFromAppearanceAsync();
 
@@ -4679,9 +4672,67 @@ namespace Client.Main.Objects.Player
             }
         }
 
+        private void ApplyStandardWingsFromAppearance()
+        {
+            var mappedIndex = Appearance.WingInfo.HasWings
+                ? TryMapWingAppearanceToItemIndex(Appearance.WingInfo, CharacterClass)
+                : null;
+            if (mappedIndex.HasValue)
+                ShowEquippedWings(mappedIndex.Value);
+            else
+                HideEquippedWings();
+        }
+
+        private Task ApplyStoredCustomAppearanceAsync()
+        {
+            var state = MuGame.Network?.GetCustomAppearanceManager()?.Get((ushort)(NetworkId & 0x7FFF));
+            return state.HasValue ? ApplyCustomAppearance(state) : Task.CompletedTask;
+        }
+
+        private static bool IsCustomItem(byte group, short? number) =>
+            number.HasValue && ItemDatabase.GetItemDefinition(group, number.Value) is { IsCustom: true };
+
+        /// <summary>
+        /// Shows (or, with null, clears) the custom wing/pet sent by 0xBF/0x62 for a remote player.
+        /// The local player takes both from its inventory. Clearing restores the standard appearance.
+        /// </summary>
+        public async Task ApplyCustomAppearance(CustomAppearanceState? state)
+        {
+            if (IsMainWalker)
+                return;
+
+            short? wing = IsCustomItem(12, state?.WingNumber) ? state!.Value.WingNumber : null;
+            short? pet = IsCustomItem(13, state?.PetNumber) ? state!.Value.PetNumber : null;
+
+            _customWing = null; // let the standard path through; set again below
+            if (wing.HasValue)
+            {
+                ShowEquippedWings(wing.Value);
+                _customWing = wing;
+                if (EquippedWings != null)
+                    EquippedWings.ItemLevel = state!.Value.WingLevel;
+            }
+            else
+            {
+                ApplyStandardWingsFromAppearance();
+            }
+
+            _customPet = pet;
+            if (pet.HasValue)
+            {
+                _equippedHelperSlotKind = FlyingHelperKind.Custom;
+                _customHelperNumber = pet.Value;
+                await RefreshEquippedHelperAsync();
+            }
+            else
+            {
+                await UpdateHelperFromAppearanceAsync();
+            }
+        }
+
         private void ShowEquippedWings(short wingItemIndex)
         {
-            if (EquippedWings == null)
+            if (EquippedWings == null || _customWing.HasValue)
                 return;
 
             EquippedWings.LinkParentAnimation = false;
@@ -4691,7 +4742,7 @@ namespace Client.Main.Objects.Player
 
         private void HideEquippedWings()
         {
-            if (EquippedWings == null)
+            if (EquippedWings == null || _customWing.HasValue)
                 return;
 
             EquippedWings.Hidden = true;
@@ -4722,11 +4773,11 @@ namespace Client.Main.Objects.Player
                 inventory.TryGetValue(InventoryConstants.PetSlot, out byte[] itemData) &&
                 ItemDatabase.TryGetItemGroupAndNumber(itemData, out byte itemGroup, out short itemNumber))
             {
-                helperKind = MapFlyingHelper(itemGroup, itemNumber);
+                helperKind = MapEquippedHelper(itemGroup, itemNumber);
             }
             else if (Appearance.TryGetHelperItem(out byte appearanceGroup, out short appearanceNumber))
             {
-                helperKind = MapFlyingHelper(appearanceGroup, appearanceNumber);
+                helperKind = MapEquippedHelper(appearanceGroup, appearanceNumber);
             }
 
             _equippedHelperSlotKind = helperKind;
@@ -4746,6 +4797,7 @@ namespace Client.Main.Objects.Player
                 _networkManager?.GetCharacterState().SetDarkRavenEquipped(
                     resolvedKind == FlyingHelperKind.DarkRaven);
             }
+            EquippedHelper.CustomItemNumber = _customHelperNumber;
             await EquippedHelper.RestoreAfterWorldChangeAsync(resolvedKind);
         }
 
@@ -4755,7 +4807,7 @@ namespace Client.Main.Objects.Player
             if (inventory.TryGetValue(InventoryConstants.PetSlot, out byte[] itemData) &&
                 ItemDatabase.TryGetItemGroupAndNumber(itemData, out byte itemGroup, out short itemNumber))
             {
-                _equippedHelperSlotKind = MapFlyingHelper(itemGroup, itemNumber);
+                _equippedHelperSlotKind = MapEquippedHelper(itemGroup, itemNumber);
             }
 
             _darkRavenWeaponEquipped = ContainsDarkRavenWeapon(inventory);
@@ -4764,10 +4816,13 @@ namespace Client.Main.Objects.Player
 
         private Task UpdateHelperFromAppearanceAsync()
         {
+            if (_customPet.HasValue)
+                return Task.CompletedTask; // custom pet from 0xBF/0x62 wins over the standard appearance
+
             _equippedHelperSlotKind = Appearance.TryGetHelperItem(
                 out byte itemGroup,
                 out short itemNumber)
-                ? MapFlyingHelper(itemGroup, itemNumber)
+                ? MapEquippedHelper(itemGroup, itemNumber)
                 : FlyingHelperKind.None;
 
             _darkRavenWeaponEquipped = IsDarkRavenItem(
@@ -4794,12 +4849,13 @@ namespace Client.Main.Objects.Player
                     resolvedKind == FlyingHelperKind.DarkRaven);
             }
 
+            EquippedHelper.CustomItemNumber = _customHelperNumber;
             return EquippedHelper.SetKindAsync(resolvedKind);
         }
 
         private Task UpdateHelperSlotAsync(EquipmentSlotData equipmentData)
         {
-            _equippedHelperSlotKind = MapFlyingHelper(
+            _equippedHelperSlotKind = MapEquippedHelper(
                 equipmentData.ItemGroup,
                 (short)equipmentData.ItemNumber);
             return RefreshEquippedHelperAsync();
@@ -4826,10 +4882,21 @@ namespace Client.Main.Objects.Player
         private static bool IsDarkRavenWeapon(WeaponObject weapon) =>
             weapon.MaterialItemGroup == 13 && weapon.MaterialItemIndex == 5;
 
-        private static FlyingHelperKind MapFlyingHelper(byte itemGroup, short itemNumber)
+        private FlyingHelperKind MapEquippedHelper(byte itemGroup, short itemNumber)
+        {
+            var kind = MapFlyingHelper(itemGroup, itemNumber);
+            if (kind == FlyingHelperKind.Custom)
+                _customHelperNumber = itemNumber;
+            return kind;
+        }
+
+        internal static FlyingHelperKind MapFlyingHelper(byte itemGroup, short itemNumber)
         {
             if (itemGroup != 13)
                 return FlyingHelperKind.None;
+
+            if (ItemDatabase.GetItemDefinition(13, itemNumber) is { IsCustom: true })
+                return FlyingHelperKind.Custom;
 
             return itemNumber switch
             {

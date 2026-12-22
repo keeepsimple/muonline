@@ -2,6 +2,7 @@ using Client.Main.Configuration;
 using Client.Main.Controllers;
 using Client.Main.Controls;
 using Client.Main.Core.Client;
+using Client.Main.Objects.Player;
 using Client.Main.Core.Models;
 using Client.Main.Networking.PacketHandling;
 using Client.Main.Networking.Services;
@@ -49,6 +50,7 @@ namespace Client.Main.Networking
         private readonly CastleSiegeManager _castleSiegeManager = new();
         private readonly CastleSiegeService _castleSiegeService;
         private readonly WorldBossRaidManager _worldBossRaidManager = new();
+        private readonly CustomAppearanceManager _customAppearanceManager = new();
         private readonly Core.Client.CashShop.CashShopManager _cashShopManager = new();
         private readonly CashShopService _cashShopService;
         private readonly FriendManager _friendManager;
@@ -99,6 +101,24 @@ namespace Client.Main.Networking
         public CastleSiegeManager GetCastleSiegeManager() => _castleSiegeManager;
         public CastleSiegeService GetCastleSiegeService() => _castleSiegeService;
         public WorldBossRaidManager GetWorldBossRaidManager() => _worldBossRaidManager;
+        public CustomAppearanceManager GetCustomAppearanceManager() => _customAppearanceManager;
+
+        // Players created after the packet pick the stored state up in PlayerObject.Load (both orders covered).
+        private async void OnCustomAppearanceChanged(ushort playerId)
+        {
+            try
+            {
+                if (MuGame.Instance?.ActiveScene?.World is { } world &&
+                    world.TryGetWalkerById(playerId, out var walker) && walker is PlayerObject player)
+                {
+                    await player.ApplyCustomAppearance(_customAppearanceManager.Get(playerId));
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Applying custom appearance to player {Id:X4} failed.", playerId);
+            }
+        }
         public Core.Client.CashShop.CashShopManager GetCashShopManager() => _cashShopManager;
         public CashShopService GetCashShopService() => _cashShopService;
 
@@ -128,6 +148,8 @@ namespace Client.Main.Networking
             _gensManager = new GensManager();
             _friendManager = new FriendManager(_loggerFactory);
             _scopeManager.GuildManager = _guildManager;
+            _scopeManager.CustomAppearance = _customAppearanceManager;
+            _customAppearanceManager.Changed += OnCustomAppearanceChanged;
 
             var clientVersionBytes = BuildClientVersionBytes(settings.ClientVersion, _logger);
             var clientSerialBytes = BuildClientSerialBytes(settings.ClientSerial, _logger);
@@ -709,6 +731,7 @@ namespace Client.Main.Networking
             _cashShopManager.Reset();
             _castleSiegeManager.Reset();
             _worldBossRaidManager.Reset();
+            _customAppearanceManager.Reset();
             KanturuEventState.Reset();
             CrywolfEventState.SetState(0, 0);
             Controls.UI.Game.InstancedEventHud.Instance.Hide();

@@ -3,6 +3,10 @@ using System.Text;
 using Client.Data.BMD;
 using Client.Main.Controls.UI.Game.Inventory;
 using Client.Main.Core.Utilities;
+using Client.Main.Core.Client;
+using Client.Main.Networking.PacketHandling;
+using Client.Main.Objects.Pets;
+using Client.Main.Objects.Player;
 
 int failures = 0;
 void Check(bool ok, string name, string detail = "")
@@ -92,6 +96,43 @@ Stream Json(string s) => new MemoryStream(Encoding.UTF8.GetBytes(s));
     try { ItemDatabase.ApplyCustomItems(b, Json("{ this is not json")); } catch (Exception ex) { err = ex.Message; }
     Check(err == null && b.Count == before && before > 100 && b.ContainsKey(((byte)7, (short)29)), "BadJsonKeepsBaseItems", err ?? $"count={b.Count}");
 }
+
+// ParsesCustomAppearance
+{
+    byte[] pkt = { 0xC1, 0x0B, 0xBF, 0x62, 0x34, 0x12, 0xF7, 0x00, 0x0D, 0xC8, 0x00 };
+    bool ok = CustomAppearancePacket.TryParse(pkt, out var st);
+    Check(ok && st.PlayerId == 0x1234 && st.WingNumber == 247 && st.WingLevel == 13 && st.PetNumber == 200, "ParsesCustomAppearance", st.ToString());
+    byte[] none = { 0xC1, 0x0B, 0xBF, 0x62, 0x34, 0x12, 0xFF, 0xFF, 0x00, 0xFF, 0xFF };
+    ok = CustomAppearancePacket.TryParse(none, out st);
+    Check(ok && st.WingNumber == null && st.PetNumber == null, "ParsesCustomAppearance (0xFFFF = none)", st.ToString());
+}
+
+// ShortPacketIsRejected
+{
+    string? err = null; bool ok = true;
+    try { ok = CustomAppearancePacket.TryParse(new byte[] { 0xC1, 0x0B, 0xBF, 0x62, 0x34, 0x12, 0xF7, 0x00, 0x0D, 0xC8 }, out _); } catch (Exception ex) { err = ex.Message; }
+    Check(!ok && err == null, "ShortPacketIsRejected", err ?? "");
+}
+
+// ManagerClearsOnReset / ManagerRemovesWhenBothNull / Changed event
+{
+    var m = new CustomAppearanceManager();
+    var fired = new List<ushort>();
+    m.Changed += fired.Add;
+    m.Set(new CustomAppearanceState(5, 247, 9, null));
+    Check(m.Get(5)?.WingNumber == 247 && fired.SequenceEqual(new ushort[] { 5 }), "ManagerSetGet");
+    m.Set(new CustomAppearanceState(5, null, 0, null));
+    Check(m.Get(5) == null, "ManagerRemovesWhenBothNull");
+    m.Set(new CustomAppearanceState(6, null, 0, 200));
+    m.Reset();
+    Check(m.Get(6) == null, "ManagerClearsOnReset");
+}
+
+// MapFlyingHelperRecognisesCustomPet
+Check(PlayerObject.MapFlyingHelper(13, 200) == FlyingHelperKind.Custom
+    && PlayerObject.MapFlyingHelper(13, 0) == FlyingHelperKind.GuardianAngel
+    && PlayerObject.MapFlyingHelper(13, 1) == FlyingHelperKind.Imp
+    && PlayerObject.MapFlyingHelper(12, 200) == FlyingHelperKind.None, "MapFlyingHelperRecognisesCustomPet");
 
 Console.WriteLine(failures == 0 ? "ALL PASSED" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

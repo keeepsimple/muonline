@@ -53,6 +53,7 @@ namespace Client.Main.Networking.PacketHandling
         private readonly PetHandler _petHandler;
         private readonly CastleSiegeHandler _castleSiegeHandler;
         private readonly WorldBossRaidHandler _worldBossRaidHandler;
+        private readonly CustomAppearanceHandler _customAppearanceHandler;
         private readonly MuHelperHandler _muHelperHandler;
         private readonly EventZoneHandler _eventZoneHandler;
         private readonly CashShopHandler _cashShopHandler;
@@ -118,6 +119,7 @@ namespace Client.Main.Networking.PacketHandling
             _petHandler = new PetHandler(loggerFactory);
             _castleSiegeHandler = new CastleSiegeHandler(loggerFactory, networkManager.GetCastleSiegeManager());
             _worldBossRaidHandler = new WorldBossRaidHandler(networkManager.GetWorldBossRaidManager());
+            _customAppearanceHandler = new CustomAppearanceHandler(networkManager.GetCustomAppearanceManager());
             _muHelperHandler = new MuHelperHandler(loggerFactory, characterState);
             _eventZoneHandler = new EventZoneHandler();
             _cashShopHandler = new CashShopHandler(loggerFactory, networkManager);
@@ -307,6 +309,7 @@ namespace Client.Main.Networking.PacketHandling
                 _petHandler,
                 _castleSiegeHandler,
                 _worldBossRaidHandler,
+                _customAppearanceHandler,
                 _muHelperHandler,
                 _eventZoneHandler,
                 _cashShopHandler
