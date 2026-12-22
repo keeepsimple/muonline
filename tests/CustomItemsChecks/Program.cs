@@ -15,7 +15,7 @@ void Check(bool ok, string name, string detail = "")
     Console.WriteLine($"[{(ok ? "PASS" : "FAIL")}] {name}{(detail.Length > 0 ? " - " + detail : "")}");
 }
 
-var expected = new (byte G, short N, string Name, string Tex)[]
+var expectedList = new List<(byte G, short N, string Name, string Tex)>
 {
     (7, 80, "Celestial Dragon Helm", "Item/HelmClass402.bmd"),
     (8, 80, "Celestial Dragon Armor", "Item/ArmorClass402.bmd"),
@@ -25,6 +25,33 @@ var expected = new (byte G, short N, string Name, string Tex)[]
     (12, 247, "Wing of Celestial Dragon", "Item/Wing402.bmd"),
     (13, 200, "Celestial Spirit", "Item/dragonpet_evol.bmd"),
 };
+// Source pairs (group, sourceNumber, customNumber) for every armor piece / wing of both batches.
+var pairs = new List<(byte G, short Src, short Custom)> { (7, 29, 80), (8, 29, 80), (9, 29, 80), (10, 29, 80), (11, 29, 80), (12, 36, 247) };
+// (set name, helm suffix, armor number source, custom number, model digit, hasHelm, hasGloves, wing name, wing src, wing custom)
+foreach (var (set, helm, src, num, x, hasHelm, hasGloves, wing, wSrc, wNum) in new (string, string, short, short, int, bool, bool, string, short, short)[]
+{
+    ("Celestial Arcane", "Helm", 30, 81, 1, true, true, "Wing of Celestial Arcane", 37, 243),
+    ("Celestial Sylph", "Helm", 31, 82, 3, true, true, "Wing of Celestial Sylph", 38, 244),
+    ("Celestial Magma", "Helm", 32, 83, 4, false, true, "Wing of Celestial Magma", 39, 245),
+    ("Celestial Sovereign", "Mask", 33, 84, 5, true, true, "Cape of Celestial Sovereign", 40, 246),
+    ("Celestial Aura", "Helm", 43, 85, 6, true, true, "Wing of Celestial Aura", 43, 248),
+    ("Celestial Phoenix", "Helm", 73, 86, 7, true, false, "Cape of Celestial Phoenix", 50, 249),
+})
+{
+    var parts = new (byte G, string Name, string File, bool Has)[]
+    {
+        (7, helm, "Helm", hasHelm), (8, "Armor", "Armor", true), (9, "Pants", "Pant", true),
+        (10, "Gloves", "Glove", hasGloves), (11, "Boots", "Boot", true),
+    };
+    foreach (var p in parts.Where(p => p.Has))
+    {
+        expectedList.Add((p.G, num, $"{set} {p.Name}", $"Item/{p.File}Class40{x}.bmd"));
+        pairs.Add((p.G, src, num));
+    }
+    expectedList.Add((12, wNum, wing, $"Item/Wing40{x}.bmd"));
+    pairs.Add((12, wSrc, wNum));
+}
+var expected = expectedList.ToArray();
 
 // Base data straight from item.bmd (no custom items).
 Dictionary<(byte, short), ItemDefinition> LoadBase()
@@ -43,23 +70,24 @@ Stream Json(string s) => new MemoryStream(Encoding.UTF8.GetBytes(s));
         var d = ItemDatabase.GetItemDefinition(e.G, e.N);
         if (d == null || !d.IsCustom || d.TexturePath != e.Tex || d.Name != e.Name) { ok = false; detail += $" {e.G}/{e.N}"; }
     }
-    Check(ok, "CustomItemsLoaded", detail);
+    Check(ok, "AllCustomItemsLoaded", detail);
     Check(ItemDatabase.GetItemDefinition(8, 80)?.Name == "Celestial Dragon Armor", "CustomItemsLoaded (8,80) name");
 
-    // Stats mirror the Dragon Knight pieces (x1.2 defense, same requirements / size / class value).
+    // Every custom item mirrors its source in item.bmd (x1.2 defense, same size / requirements / classes).
     var statsOk = true; var sd = "";
-    foreach (var (g, n, src) in new (byte, short, short)[] { (7, 80, 29), (8, 80, 29), (9, 80, 29), (10, 80, 29), (11, 80, 29), (12, 247, 36) })
+    foreach (var (g, src, n) in pairs)
     {
         var c = ItemDatabase.GetItemDefinition(g, n); var o = ItemDatabase.GetItemDefinition(g, src);
         if (c == null || o == null || c.Defense != (int)Math.Round(o.Defense * 1.2, MidpointRounding.AwayFromZero)
             || c.Width != o.Width || c.Height != o.Height || c.DropLevel != o.DropLevel || c.RequiredLevel != o.RequiredLevel
             || c.RequiredStrength != o.RequiredStrength || c.RequiredDexterity != o.RequiredDexterity || c.RequiredEnergy != o.RequiredEnergy
-            || c.RequireClass[1] != o.RequireClass[1] || c.RequireClass.Where((v, i) => i != 1).Any(v => v != 0)
+            || !c.RequireClass.SequenceEqual(o.RequireClass)
             || !c.AllowedClasses.SequenceEqual(o.AllowedClasses)) { statsOk = false; sd += $" {g}/{n}"; }
     }
     var pet = ItemDatabase.GetItemDefinition(13, 200);
     if (pet == null || pet.Width != 1 || pet.Height != 1 || pet.RequiredLevel != 1 || pet.RequireClass.Any(v => v != 1)) { statsOk = false; sd += " pet"; }
-    Check(statsOk, "CustomItemsStatsMatchSource", sd);
+    Check(statsOk, "CustomItemsMatchSourceClasses", sd);
+    Check(expected.Length == 41 && pairs.Count == 40, "AllCustomItemsLoaded (41 items incl. pet)", $"{expected.Length}/{pairs.Count}");
 }
 
 // OriginalItemsUntouched
