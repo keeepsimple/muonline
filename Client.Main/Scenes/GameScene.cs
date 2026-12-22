@@ -54,7 +54,6 @@ namespace Client.Main.Scenes
         private PotionImprintControl _classicPotionImprint;
         private Controls.UI.Game.Skills.MasterSkillTreeControl _masteryTree;
         private MasteryTreeControl _classicMasteryTree;
-        private EquipmentDurabilityHud _equipmentDurabilityHud;
         private GameSceneMapController _mapController;
         private MapListControl _mapListControl;
         private ChatLogWindow _chatLog;
@@ -450,8 +449,6 @@ namespace Client.Main.Scenes
             _classicMasteryTree = new MasteryTreeControl(characterState);
             Controls.Add(_masteryTree);
             Controls.Add(_classicMasteryTree);
-            _equipmentDurabilityHud = new EquipmentDurabilityHud(characterState);
-            Controls.Add(_equipmentDurabilityHud);
             _skillController = new GameSceneSkillController(
                 this,
                 _modernHud,
@@ -540,7 +537,6 @@ namespace Client.Main.Scenes
             _classicPotionImprint.BringToFront();
             _classicMasteryTree.BringToFront();
             _classicTouchMenu.BringToFront();
-            _equipmentDurabilityHud.BringToFront();
             _currentLocationControl.BringToFront();
             _activeBuffsPanel.BringToFront();
             duelHud.BringToFront();
@@ -1303,13 +1299,6 @@ namespace Client.Main.Scenes
                 _modernHud.Interactive = !classic;
             }
 
-            // Durability warnings belong to both themes and remain a click-through overlay.
-            if (_equipmentDurabilityHud != null)
-            {
-                _equipmentDurabilityHud.Visible = true;
-                _equipmentDurabilityHud.Interactive = false;
-            }
-
             if (_skillSelectionPanel != null)
             {
                 if (classic)
@@ -1411,7 +1400,6 @@ namespace Client.Main.Scenes
                 _classicPotionImprint?.BringToFront();
                 _classicMasteryTree?.BringToFront();
                 _classicTouchMenu?.BringToFront();
-                _equipmentDurabilityHud?.BringToFront();
                 _chatLog?.BringToFront();
                 _chatInput?.BringToFront();
             }
