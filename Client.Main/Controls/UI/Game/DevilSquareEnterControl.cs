@@ -117,13 +117,25 @@ namespace Client.Main.Controls.UI.Game
         private byte _expectedInvitationLevel;
         private byte _foundInvitationLevel;
 
-        private static readonly string[] InstructionLines =
+        private static string[] InstructionLines => UiLanguage.Vietnamese ? InstructionLinesVi : InstructionLinesEn;
+
+        private static readonly string[] InstructionLinesEn =
         {
             "Enter with a Devil's Invitation ticket.",
             "Only the highlighted gate matches your level.",
             "Each gate corresponds to a specific level range.",
             "Entrance closes shortly before the event starts."
         };
+
+        private static readonly string[] InstructionLinesVi =
+        {
+            "Vào bằng vé Thư Mời Quỷ.",
+            "Chỉ cổng được tô sáng phù hợp với cấp của bạn.",
+            "Mỗi cổng ứng với một khoảng cấp độ riêng.",
+            "Cổng đóng ngay trước khi sự kiện bắt đầu."
+        };
+
+        private int _languageVersion;
 
         private DevilSquareEnterControl()
         {
@@ -251,6 +263,13 @@ namespace Client.Main.Controls.UI.Game
 
         private void EnsureStaticSurface()
         {
+            if (_languageVersion != UiLanguage.Version)
+            {
+                _languageVersion = UiLanguage.Version;
+                BuildEntryTexts();
+                _staticSurfaceDirty = true;
+            }
+
             if (!_staticSurfaceDirty && _staticSurface != null && !_staticSurface.IsDisposed)
             {
                 return;
@@ -345,7 +364,7 @@ namespace Client.Main.Controls.UI.Game
 
         private void DrawHeaderTitle(SpriteBatch sb)
         {
-            string title = "DEVIL SQUARE";
+            string title = UiLanguage.T("DEVIL SQUARE", "QUẢNG TRƯỜNG QUỶ");
             float scale = FONT_SCALE_TITLE;
             Vector2 size = _font.MeasureString(title) * scale;
             Vector2 pos = new((ControlSize.X - size.X) / 2f, (_headerRect.Height - size.Y) / 2f + 4);
@@ -434,7 +453,7 @@ namespace Client.Main.Controls.UI.Game
 
                 if (isActive)
                 {
-                    string actionText = _hasMatchingInvitation ? "ENTER" : "INVITATION";
+                    string actionText = _hasMatchingInvitation ? UiLanguage.T("ENTER", "VÀO") : UiLanguage.T("INVITATION", "THƯ MỜI");
                     Color actionColor = _hasMatchingInvitation ? Theme.Success : Theme.Warning;
                     Vector2 actionSize = _font.MeasureString(actionText) * FONT_SCALE_SMALL;
                     float actionX = rowRect.Right - actionSize.X - 12;
@@ -446,23 +465,23 @@ namespace Client.Main.Controls.UI.Game
 
         private void DrawFooterStatus(SpriteBatch sb)
         {
-            string gateText = $"Active Gate: Devil Square {_activeIndex + 1}";
+            string gateText = UiLanguage.Vietnamese ? $"Cổng hiện tại: Quảng Trường Quỷ {_activeIndex + 1}" : $"Active Gate: Devil Square {_activeIndex + 1}";
             string statusText;
             Color statusColor;
 
             if (_hasMatchingInvitation)
             {
-                statusText = $"Invitation OK: Devil's Invitation +{_expectedInvitationLevel}";
+                statusText = UiLanguage.Vietnamese ? $"Thư mời hợp lệ: Thư Mời Quỷ +{_expectedInvitationLevel}" : $"Invitation OK: Devil's Invitation +{_expectedInvitationLevel}";
                 statusColor = Theme.Success;
             }
             else if (_hasAnyInvitation)
             {
-                statusText = $"Invitation mismatch: need +{_expectedInvitationLevel}, have +{_foundInvitationLevel}";
+                statusText = UiLanguage.Vietnamese ? $"Thư mời không khớp: cần +{_expectedInvitationLevel}, đang có +{_foundInvitationLevel}" : $"Invitation mismatch: need +{_expectedInvitationLevel}, have +{_foundInvitationLevel}";
                 statusColor = Theme.Warning;
             }
             else
             {
-                statusText = "Devil's Invitation required to enter.";
+                statusText = UiLanguage.T("Devil's Invitation required to enter.", "Cần Thư Mời Quỷ để vào.");
                 statusColor = Theme.Danger;
             }
 
@@ -629,20 +648,25 @@ namespace Client.Main.Controls.UI.Game
             _activeIndex = ComputeActiveIndex();
             _expectedInvitationLevel = (byte)(_activeIndex + 1);
 
+            BuildEntryTexts();
+            RefreshInvitationStatus();
+        }
+
+        /// <summary>Row captions in the current language (rebuilt when the language changes).</summary>
+        private void BuildEntryTexts()
+        {
             for (int i = 0; i < ENTRY_COUNT; i++)
             {
-                _entryLabels[i] = $"Devil Square {i + 1}";
+                _entryLabels[i] = UiLanguage.Vietnamese ? $"Quảng Trường Quỷ {i + 1}" : $"Devil Square {i + 1}";
                 if (i == ENTRY_COUNT - 1)
                 {
-                    _entryRanges[i] = "Master Level";
+                    _entryRanges[i] = UiLanguage.T("Master Level", "Cấp Master");
                 }
                 else
                 {
-                    _entryRanges[i] = $"Lv {LevelRanges[i].Min}~{LevelRanges[i].Max}";
+                    _entryRanges[i] = UiLanguage.Vietnamese ? $"Cấp {LevelRanges[i].Min}~{LevelRanges[i].Max}" : $"Lv {LevelRanges[i].Min}~{LevelRanges[i].Max}";
                 }
             }
-
-            RefreshInvitationStatus();
         }
 
         private void RefreshInvitationStatus()

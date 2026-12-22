@@ -132,6 +132,7 @@ namespace Client.Main.Controls.UI.Game
 
         private RenderTarget2D _staticSurface;
         private bool _staticSurfaceDirty = true;
+        private int _staticLanguageVersion = -1; // the static surface holds captions
 
         private Texture2D _s6Panel;
         private Texture2D _s6Rect;
@@ -673,8 +674,9 @@ namespace Client.Main.Controls.UI.Game
 
         private void EnsureStaticSurface()
         {
-            if (!_staticSurfaceDirty && _staticSurface != null && !_staticSurface.IsDisposed)
+            if (!_staticSurfaceDirty && _staticSurface != null && !_staticSurface.IsDisposed && _staticLanguageVersion == UiLanguage.Version)
                 return;
+            _staticLanguageVersion = UiLanguage.Version;
 
             var gd = GraphicsManager.Instance?.GraphicsDevice;
             if (gd == null) return;
@@ -758,7 +760,7 @@ namespace Client.Main.Controls.UI.Game
 
             if (_font != null)
             {
-                string title = "Storage";
+                string title = UiLanguage.T("Storage", "Kho đồ");
                 float scale = 13f / 25f;
                 Vector2 size = _font.MeasureString(title) * scale;
                 Vector2 pos = new((WINDOW_WIDTH - size.X) / 2f, 65f - size.Y / 2f);
@@ -803,8 +805,8 @@ namespace Client.Main.Controls.UI.Game
                 DrawPanel(spriteBatch, _zenFieldRect, Theme.SlotBg);
             }
 
-            DrawSeason6Button(spriteBatch, _depositButtonRect, "Deposit", _s6ButtonGold);
-            DrawSeason6Button(spriteBatch, _withdrawButtonRect, "Withdraw", _s6ButtonDark);
+            DrawSeason6Button(spriteBatch, _depositButtonRect, UiLanguage.T("Deposit", "Gửi vào"), _s6ButtonGold);
+            DrawSeason6Button(spriteBatch, _withdrawButtonRect, UiLanguage.T("Withdraw", "Rút ra"), _s6ButtonDark);
         }
 
         private void DrawSeason6PageButtons(SpriteBatch spriteBatch)
@@ -906,7 +908,7 @@ namespace Client.Main.Controls.UI.Game
 
             if (_font != null)
             {
-                string title = "VAULT";
+                string title = UiLanguage.T("VAULT", "KHO ĐỒ");
                 float scale = 0.50f;
                 Vector2 size = _font.MeasureString(title) * scale;
                 Vector2 pos = new((WINDOW_WIDTH - size.X) / 2, (HEADER_HEIGHT - size.Y) / 2 + 2);
@@ -932,7 +934,7 @@ namespace Client.Main.Controls.UI.Game
             var pixel = GraphicsManager.Instance.Pixel;
             if (pixel == null) return;
 
-            DrawSectionHeader(spriteBatch, "STORED ITEMS", _gridFrameRect.X, _gridFrameRect.Y + 4, _gridFrameRect.Width);
+            DrawSectionHeader(spriteBatch, UiLanguage.T("STORED ITEMS", "VẬT PHẨM TRONG KHO"), _gridFrameRect.X, _gridFrameRect.Y + 4, _gridFrameRect.Width);
             DrawPanel(spriteBatch, _gridFrameRect, Theme.BgMid);
 
             spriteBatch.Draw(pixel, _gridRect, Theme.SlotBg);
@@ -1002,7 +1004,7 @@ namespace Client.Main.Controls.UI.Game
             OrnateDraw.Window(spriteBatch, frame, alpha);
             OrnateItemUi.Grid(spriteBatch, grid, Columns, VisibleRows, VAULT_SQUARE_WIDTH, alpha);
             OrnateDraw.Divider(spriteBatch, new Rectangle(frame.X + 40, grid.Bottom + 4, frame.Width - 80, 14), alpha);
-            OrnateDraw.TitlePlaque(spriteBatch, "Vault", frame.Center.X, frame.Y + 2, 40, alpha);
+            OrnateDraw.TitlePlaque(spriteBatch, UiLanguage.T("Vault", "Kho đồ"), frame.Center.X, frame.Y + 2, 40, alpha);
         }
 
         /// <summary>Rim colour of an item's backing plate by rarity (as in the inventory); null for plain items.</summary>
@@ -1054,7 +1056,7 @@ namespace Client.Main.Controls.UI.Game
             {
                 if (!_isZenInputActive)
                 {
-                    OrnateItemUi.ZenField(spriteBatch, zenRect, _vaultZen, Alpha, "Vault");
+                    OrnateItemUi.ZenField(spriteBatch, zenRect, _vaultZen, Alpha, UiLanguage.T("Vault", "Kho đồ"));
                     return;
                 }
 
@@ -1064,7 +1066,7 @@ namespace Client.Main.Controls.UI.Game
                 OrnateItemUi.Glyph(spriteBatch, "zen", new Rectangle(zenRect.X + 4, zenRect.Center.Y - coin / 2, coin, coin), Color.White, Alpha);
                 var area = new Rectangle(zenRect.X + coin + 10, zenRect.Y, zenRect.Width - coin - 20, zenRect.Height);
                 bool deposit = _zenMoveDirection == VaultMoveMoneyRequest.VaultMoneyMoveDirection.InventoryToVault;
-                OrnateDraw.TextLeft(spriteBatch, deposit ? "Deposit" : "Withdraw", area, 12f, OrnateStyle.TextMuted, Alpha);
+                OrnateDraw.TextLeft(spriteBatch, deposit ? UiLanguage.T("Deposit", "Gửi vào") : UiLanguage.T("Withdraw", "Rút ra"), area, 12f, OrnateStyle.TextMuted, Alpha);
                 string amount = (_zenInputText.Length == 0 ? "0" : _zenInputText) + (_zenInputShowCursor ? "|" : " ");
                 OrnateDraw.TextRight(spriteBatch, amount, area, 14f, OrnateStyle.Gold, Alpha, bold: true);
                 return;
@@ -1080,7 +1082,7 @@ namespace Client.Main.Controls.UI.Game
             }
 
             string zenText = _isZenInputActive
-                ? $"{(_zenMoveDirection == VaultMoveMoneyRequest.VaultMoneyMoveDirection.InventoryToVault ? "IN" : "OUT")}: {(_zenInputText.Length == 0 ? "0" : _zenInputText)}{(_zenInputShowCursor ? "|" : string.Empty)}"
+                ? $"{(_zenMoveDirection == VaultMoveMoneyRequest.VaultMoneyMoveDirection.InventoryToVault ? UiLanguage.T("IN", "VÀO") : UiLanguage.T("OUT", "RA"))}: {(_zenInputText.Length == 0 ? "0" : _zenInputText)}{(_zenInputShowCursor ? "|" : string.Empty)}"
                 : _vaultZen.ToString();
             float scale = 0.35f;
             Vector2 size = _font.MeasureString(zenText) * scale;
@@ -1099,15 +1101,15 @@ namespace Client.Main.Controls.UI.Game
             {
                 bool depositOn = _isZenInputActive && _zenMoveDirection == VaultMoveMoneyRequest.VaultMoneyMoveDirection.InventoryToVault;
                 bool withdrawOn = _isZenInputActive && _zenMoveDirection == VaultMoveMoneyRequest.VaultMoneyMoveDirection.VaultToInventory;
-                OrnateItemUi.ActionButton(spriteBatch, Translate(_depositButtonRect), "zen", "Deposit",
-                    new WidgetState(Hover: _depositHovered, Selected: depositOn), Alpha, fitLabel: "Withdraw");
-                OrnateItemUi.ActionButton(spriteBatch, Translate(_withdrawButtonRect), "zen", "Withdraw",
-                    new WidgetState(Hover: _withdrawHovered, Selected: withdrawOn), Alpha, fitLabel: "Withdraw");
+                OrnateItemUi.ActionButton(spriteBatch, Translate(_depositButtonRect), "zen", UiLanguage.T("Deposit", "Gửi vào"),
+                    new WidgetState(Hover: _depositHovered, Selected: depositOn), Alpha, fitLabel: UiLanguage.T("Withdraw", "Gửi vào"));
+                OrnateItemUi.ActionButton(spriteBatch, Translate(_withdrawButtonRect), "zen", UiLanguage.T("Withdraw", "Rút ra"),
+                    new WidgetState(Hover: _withdrawHovered, Selected: withdrawOn), Alpha, fitLabel: UiLanguage.T("Withdraw", "Gửi vào"));
                 return;
             }
 
-            DrawZenButton(spriteBatch, _depositButtonRect, "IN", _depositHovered, VaultMoveMoneyRequest.VaultMoneyMoveDirection.InventoryToVault);
-            DrawZenButton(spriteBatch, _withdrawButtonRect, "OUT", _withdrawHovered, VaultMoveMoneyRequest.VaultMoneyMoveDirection.VaultToInventory);
+            DrawZenButton(spriteBatch, _depositButtonRect, UiLanguage.T("IN", "VÀO"), _depositHovered, VaultMoveMoneyRequest.VaultMoneyMoveDirection.InventoryToVault);
+            DrawZenButton(spriteBatch, _withdrawButtonRect, UiLanguage.T("OUT", "RA"), _withdrawHovered, VaultMoveMoneyRequest.VaultMoneyMoveDirection.VaultToInventory);
         }
 
         private void DrawZenButton(SpriteBatch spriteBatch, Rectangle localRect, string label, bool hovered, VaultMoveMoneyRequest.VaultMoneyMoveDirection direction)
@@ -2046,7 +2048,7 @@ namespace Client.Main.Controls.UI.Game
             {
                 if (amount > inventoryZen)
                 {
-                    RequestDialog.ShowInfo("Not enough Zen in inventory.");
+                    RequestDialog.ShowInfo(UiLanguage.T("Not enough Zen in inventory.", "Túi đồ không đủ Zen."));
                     return;
                 }
             }
@@ -2054,13 +2056,13 @@ namespace Client.Main.Controls.UI.Game
             {
                 if (amount > vaultZen)
                 {
-                    RequestDialog.ShowInfo("Not enough Zen in vault.");
+                    RequestDialog.ShowInfo(UiLanguage.T("Not enough Zen in vault.", "Kho đồ không đủ Zen."));
                     return;
                 }
 
                 if (inventoryZen >= MaxZen || (ulong)inventoryZen + amount > MaxZen)
                 {
-                    RequestDialog.ShowInfo("Inventory Zen limit reached.");
+                    RequestDialog.ShowInfo(UiLanguage.T("Inventory Zen limit reached.", "Túi đồ đã đạt giới hạn Zen."));
                     return;
                 }
             }

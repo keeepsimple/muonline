@@ -2,6 +2,7 @@ using System;
 using Client.Main.Controllers;
 using Client.Main.Controls.UI.Common;
 using Client.Main.Controls.UI.Game.Common;
+using Client.Main.Core.Utilities;
 using Client.Main.Helpers;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
@@ -147,16 +148,19 @@ namespace Client.Main.Controls.UI.Game.Hud
             base.Dispose();
         }
 
+        /// <summary>Message of a state in the current language; {0} is the remaining seconds. Empty: no countdown for the state.</summary>
+        private static string MessageTemplate(UpdateMiniGameState.MiniGameTypeState state) => state switch
+        {
+            UpdateMiniGameState.MiniGameTypeState.DevilSquareClosed => UiLanguage.T("You will enter Devil Square (in {0} seconds).", "Bạn sẽ vào Quảng Trường Quỷ (sau {0} giây)."),
+            UpdateMiniGameState.MiniGameTypeState.DevilSquareOpened => UiLanguage.T("The gate of Devil Square will close down in {0} seconds.", "Cổng Quảng Trường Quỷ sẽ đóng sau {0} giây."),
+            UpdateMiniGameState.MiniGameTypeState.DevilSquareRunning => UiLanguage.T("The gate of Devil Square is closing down ({0} seconds remaining).", "Cổng Quảng Trường Quỷ đang đóng (còn {0} giây)."),
+            _ => string.Empty
+        };
+
         public void StartCountdown(UpdateMiniGameState.MiniGameTypeState state)
         {
             _state = state;
-            _messageTemplate = state switch
-            {
-                UpdateMiniGameState.MiniGameTypeState.DevilSquareClosed => "You will enter Devil Square (in {0} seconds).",
-                UpdateMiniGameState.MiniGameTypeState.DevilSquareOpened => "The gate of Devil Square will close down in {0} seconds.",
-                UpdateMiniGameState.MiniGameTypeState.DevilSquareRunning => "The gate of Devil Square is closing down ({0} seconds remaining).",
-                _ => string.Empty
-            };
+            _messageTemplate = MessageTemplate(state);
 
             if (string.IsNullOrEmpty(_messageTemplate))
             {
@@ -245,7 +249,7 @@ namespace Client.Main.Controls.UI.Game.Hud
             if (_font == null || string.IsNullOrEmpty(_messageTemplate)) return;
 
             int remaining = Math.Max(0, (int)Math.Ceiling(COUNTDOWN_SECONDS - (_latestTotalSeconds - _startTimeSeconds)));
-            string message = string.Format(_messageTemplate, remaining);
+            string message = string.Format(MessageTemplate(_state), remaining);
 
             float scale = FONT_SCALE;
             Vector2 size = _font.MeasureString(message) * scale;
@@ -256,7 +260,7 @@ namespace Client.Main.Controls.UI.Game.Hud
             Vector2 pos = Translate(new Vector2(x, y));
             DrawTextWithShadow(sb, message, pos.X, pos.Y, scale, Theme.TextWhite);
 
-            string subtitle = remaining <= 10 ? "Hurry!" : string.Empty;
+            string subtitle = remaining <= 10 ? UiLanguage.T("Hurry!", "Nhanh lên!") : string.Empty;
             if (!string.IsNullOrEmpty(subtitle))
             {
                 Vector2 subSize = _font.MeasureString(subtitle) * FONT_SCALE_SMALL;

@@ -72,29 +72,29 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
             string headline;
             Color color;
-            if (winner < 0) { headline = "DRAW"; color = Color.White; }
-            else if (ownTeam < 0) { headline = $"{TeamName(winner)} win"; color = Color.White; }
-            else if (ownTeam == winner) { headline = "VICTORY"; color = new Color(128, 255, 128); }
-            else { headline = "DEFEAT"; color = new Color(255, 128, 128); }
+            if (winner < 0) { headline = UiLanguage.T("DRAW", "HÒA"); color = Color.White; }
+            else if (ownTeam < 0) { headline = UiLanguage.T($"{TeamName(winner)} win", $"{TeamName(winner)} thắng"); color = Color.White; }
+            else if (ownTeam == winner) { headline = UiLanguage.T("VICTORY", "CHIẾN THẮNG"); color = new Color(128, 255, 128); }
+            else { headline = UiLanguage.T("DEFEAT", "THẤT BẠI"); color = new Color(255, 128, 128); }
 
-            var details = new[] { $"Allied Forces {result.AlliedPoints}  :  {result.IllusionPoints} Illusion Forces" };
+            var details = new[] { UiLanguage.T($"Allied Forces {result.AlliedPoints}  :  {result.IllusionPoints} Illusion Forces", $"Lực lượng Đồng Minh {result.AlliedPoints}  :  {result.IllusionPoints} Lực lượng Ảo Ảnh") };
             MuGame.ScheduleOnMainThread(() =>
             {
                 InstancedEventHud.Instance.Hide();
-                InstancedEventResultWindow.Instance.ShowResult("ILLUSION TEMPLE", headline, color, details, rows, "Team", "Experience");
+                InstancedEventResultWindow.Instance.ShowResult(UiLanguage.T("ILLUSION TEMPLE", "ĐỀN ẢO ẢNH"), headline, color, details, rows, UiLanguage.T("Team", "Đội"), UiLanguage.T("Experience", "Kinh nghiệm"));
             });
         }
 
-        private static string TeamName(int team) => team == 0 ? "Allied Forces" : "Illusion Forces";
+        private static string TeamName(int team) => team == 0 ? UiLanguage.T("Allied Forces", "Lực lượng Đồng Minh") : UiLanguage.T("Illusion Forces", "Lực lượng Ảo Ảnh");
 
         /// <summary>Illusion Temple special skills (OpenMU IllusionTempleContext).</summary>
         public static string IllusionTempleSkillName(ushort skill) => skill switch
         {
-            210 => "Order of Protection",
-            211 => "Order of Restraint",
-            212 => "Order of Tracking",
-            213 => "Order of Weaken",
-            _ => $"Skill {skill}",
+            210 => Core.Utilities.UiLanguage.T("Order of Protection", "Lệnh Bảo Hộ"),
+            211 => Core.Utilities.UiLanguage.T("Order of Restraint", "Lệnh Trói Buộc"),
+            212 => Core.Utilities.UiLanguage.T("Order of Tracking", "Lệnh Truy Tìm"),
+            213 => Core.Utilities.UiLanguage.T("Order of Weaken", "Lệnh Làm Yếu"),
+            _ => Core.Utilities.UiLanguage.Vietnamese ? $"Kỹ năng {skill}" : $"Skill {skill}",
         };
 
         /// <summary>
@@ -104,10 +104,10 @@ namespace Client.Main.Networking.PacketHandling.Handlers
         public static string DescribeIllusionTempleEnter(byte result) => result switch
         {
             0 or 1 => null,
-            3 => "The admission and scroll levels do not match.",
-            4 => "The Illusion Temple is full.",
-            7 => "Player killers cannot enter the Illusion Temple.",
-            _ => $"You cannot enter the Illusion Temple ({result}).",
+            3 => UiLanguage.T("The admission and scroll levels do not match.", "Cấp vé vào và cấp cuộn không khớp."),
+            4 => UiLanguage.T("The Illusion Temple is full.", "Đền Ảo Ảnh đã đầy."),
+            7 => UiLanguage.T("Player killers cannot enter the Illusion Temple.", "Người chơi PK không thể vào Đền Ảo Ảnh."),
+            _ => UiLanguage.T($"You cannot enter the Illusion Temple ({result}).", $"Bạn không thể vào Đền Ảo Ảnh ({result})."),
         };
 
         [PacketHandler(0xBF, 0x00)] // IllusionTempleEnterResult (S2C); on success the server warps the player
@@ -132,8 +132,8 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             if (source != _characterState.Id) return Task.CompletedTask;
             ushort target = (ushort)(BinaryPrimitives.ReadUInt16LittleEndian(span[10..]) & 0x7FFF);
             EventZoneHandler.ShowSystemMessage(success
-                ? $"{IllusionTempleSkillName(skill)} activated."
-                : $"{IllusionTempleSkillName(skill)} could not be used.");
+                ? UiLanguage.T($"{IllusionTempleSkillName(skill)} activated.", $"Đã kích hoạt {IllusionTempleSkillName(skill)}.")
+                : UiLanguage.T($"{IllusionTempleSkillName(skill)} could not be used.", $"Không thể dùng {IllusionTempleSkillName(skill)}."));
             if (success) MuGame.ScheduleOnMainThread(() => SpawnIllusionTempleSkillVisual(skill, source, target));
             return Task.CompletedTask;
         }
@@ -174,7 +174,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             ushort target = (ushort)(BinaryPrimitives.ReadUInt16LittleEndian(packet.Span[6..]) & 0x7FFF);
             MuGame.ScheduleOnMainThread(() => Objects.Effects.IllusionTempleOrderEffect.End(target, skill));
             if (target == _characterState.Id)
-                EventZoneHandler.ShowSystemMessage($"{IllusionTempleSkillName(skill)} has worn off.");
+                EventZoneHandler.ShowSystemMessage(UiLanguage.T($"{IllusionTempleSkillName(skill)} has worn off.", $"{IllusionTempleSkillName(skill)} đã hết hiệu lực."));
             return Task.CompletedTask;
         }
 
@@ -203,9 +203,9 @@ namespace Client.Main.Networking.PacketHandling.Handlers
         public static string DescribeDoppelgangerEnter(byte result) => result switch
         {
             0 or 4 => null,
-            2 => "Battle has already commenced. You cannot enter.",
-            3 => "You cannot enter if you are a 1st Stage Outlaw.",
-            _ => "You cannot enter the Doppelganger event.",
+            2 => UiLanguage.T("Battle has already commenced. You cannot enter.", "Trận đấu đã bắt đầu. Bạn không thể vào."),
+            3 => UiLanguage.T("You cannot enter if you are a 1st Stage Outlaw.", "Bạn không thể vào khi là PK cấp 1."),
+            _ => UiLanguage.T("You cannot enter the Doppelganger event.", "Bạn không thể vào sự kiện Doppelganger."),
         };
 
         [PacketHandler(0xBF, 0x0E)] // DoppelgangerEnterResult (S2C)
@@ -270,14 +270,14 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             byte result = packet.Span[4];
             (string headline, string detail, Color color) = result switch
             {
-                0 => ("SUCCESS", "The magic circle was defended.", new Color(128, 255, 128)),
-                2 => ("FAILED", "Too many monsters reached the magic circle.", new Color(255, 128, 128)),
-                _ => ("FAILED", "You failed to defend the magic circle.", new Color(255, 128, 128)),
+                0 => (UiLanguage.T("SUCCESS", "THÀNH CÔNG"), UiLanguage.T("The magic circle was defended.", "Đã bảo vệ được vòng phép."), new Color(128, 255, 128)),
+                2 => (UiLanguage.T("FAILED", "THẤT BẠI"), UiLanguage.T("Too many monsters reached the magic circle.", "Quá nhiều quái vật đã tới vòng phép."), new Color(255, 128, 128)),
+                _ => (UiLanguage.T("FAILED", "THẤT BẠI"), UiLanguage.T("You failed to defend the magic circle.", "Bạn đã không bảo vệ được vòng phép."), new Color(255, 128, 128)),
             };
             MuGame.ScheduleOnMainThread(() =>
             {
                 InstancedEventHud.Instance.Hide();
-                InstancedEventResultWindow.Instance.ShowResult("DOPPELGANGER", headline, color, new[] { detail });
+                InstancedEventResultWindow.Instance.ShowResult(UiLanguage.T("DOPPELGANGER", "DOPPELGANGER"), headline, color, new[] { detail });
             });
             return Task.CompletedTask;
         }
@@ -315,15 +315,15 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             if (!InstancedEventPackets.TryParseEmpireGuardianResult(packet.Span, out var result)) return Task.CompletedTask;
             (string headline, Color color) = result.Result switch
             {
-                1 => ("ZONE CLEARED", new Color(128, 255, 128)),
-                2 => ("EVENT COMPLETED", new Color(128, 255, 128)),
-                _ => ("EVENT FAILED", new Color(255, 128, 128)),
+                1 => (UiLanguage.T("ZONE CLEARED", "ĐÃ HOÀN THÀNH KHU VỰC"), new Color(128, 255, 128)),
+                2 => (UiLanguage.T("EVENT COMPLETED", "SỰ KIỆN HOÀN THÀNH"), new Color(128, 255, 128)),
+                _ => (UiLanguage.T("EVENT FAILED", "SỰ KIỆN THẤT BẠI"), new Color(255, 128, 128)),
             };
-            var details = result.Result == 2 ? new[] { $"Experience Gained: {result.Experience:N0}" } : Array.Empty<string>();
+            var details = result.Result == 2 ? new[] { UiLanguage.T($"Experience Gained: {result.Experience:N0}", $"Kinh nghiệm nhận được: {result.Experience:N0}") } : Array.Empty<string>();
             MuGame.ScheduleOnMainThread(() =>
             {
                 InstancedEventHud.Instance.Hide();
-                InstancedEventResultWindow.Instance.ShowResult("EMPIRE GUARDIAN", headline, color, details);
+                InstancedEventResultWindow.Instance.ShowResult(UiLanguage.T("EMPIRE GUARDIAN", "HỘ VỆ HOÀNG GIA"), headline, color, details);
             });
             return Task.CompletedTask;
         }

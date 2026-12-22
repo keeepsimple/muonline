@@ -10,6 +10,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Client.Main.Core.Models;
 using System;
+using Client.Main.Core.Utilities;
 
 namespace Client.Main.Scenes
 {
@@ -413,7 +414,7 @@ namespace Client.Main.Scenes
             if (scopeManager == null || characterState == null)
             {
                 _logger.LogWarning("Cannot pickup item: ScopeManager or CharacterState is null");
-                _chatLog?.AddMessage("System", "Cannot pickup item: system not ready.", MessageType.Error);
+                _chatLog?.AddMessage("System", UiLanguage.T("Cannot pickup item: system not ready.", "Không thể nhặt vật phẩm: hệ thống chưa sẵn sàng."), MessageType.Error);
                 return;
             }
 
@@ -473,7 +474,7 @@ namespace Client.Main.Scenes
                         {
                             MuGame.ScheduleOnMainThread(() =>
                             {
-                                _chatLog?.AddMessage("System", $"Failed to pick up {itemName}: not connected to server.", MessageType.Error);
+                                _chatLog?.AddMessage("System", UiLanguage.T($"Failed to pick up {itemName}: not connected to server.", $"Nhặt {itemName} thất bại: chưa kết nối máy chủ."), MessageType.Error);
                             });
                         }
                     }
@@ -488,12 +489,12 @@ namespace Client.Main.Scenes
                 if (outOfRange)
                 {
                     _logger.LogDebug("Space pressed - nearest item is too far away");
-                    _chatLog?.AddMessage("System", "Item is too far away.", MessageType.System);
+                    _chatLog?.AddMessage("System", UiLanguage.T("Item is too far away.", "Vật phẩm ở quá xa."), MessageType.System);
                 }
                 else
                 {
                     _logger.LogDebug("Space pressed - no items in pickup range");
-                    _chatLog?.AddMessage("System", "No items in pickup range.", MessageType.System);
+                    _chatLog?.AddMessage("System", UiLanguage.T("No items in pickup range.", "Không có vật phẩm trong tầm nhặt."), MessageType.System);
                 }
             }
         }

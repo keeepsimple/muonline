@@ -143,7 +143,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                     MuGame.ScheduleOnMainThread(() =>
                     {
                         var scene = MuGame.Instance?.ActiveScene as GameScene;
-                        scene?.ChatLog?.AddMessage("System", "Quest: progress updated.", MessageType.System);
+                        scene?.ChatLog?.AddMessage("System", UiLanguage.T("Quest: progress updated.", "Nhiệm vụ: tiến độ đã được cập nhật."), MessageType.System);
 
                         var questDialog = QuestDialogControl.Instance;
                         questDialog.ShowInfo(questData);
@@ -159,8 +159,8 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                             QuestIndex = res.QuestIndex,
                             Title = GetQuestTitle(res.QuestIndex),
                             NpcName = GetNpcName(res.QuestIndex),
-                            Description = $"Quest action failed (code {res.Result}).\\nPlease check requirements (Zen/items/level).",
-                            StateText = "Failed",
+                            Description = UiLanguage.T($"Quest action failed (code {res.Result}).\\nPlease check requirements (Zen/items/level).", $"Thao tác nhiệm vụ thất bại (mã {res.Result}).\\nHãy kiểm tra điều kiện (Zen/vật phẩm/cấp)."),
+                            StateText = UiLanguage.T("Failed", "Thất bại"),
                             State = LegacyQuestState.Undefined,
                             CanProceed = false
                         };
@@ -193,12 +193,12 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
                 string msg = reward.Reward switch
                 {
-                    LegacyQuestReward.QuestRewardType.LevelUpPoints => $"Quest reward: +{reward.Count} stat points.",
-                    LegacyQuestReward.QuestRewardType.CharacterEvolutionFirstToSecond => "Quest reward: class change (1st → 2nd).",
-                    LegacyQuestReward.QuestRewardType.LevelUpPointsPerLevelIncrease => $"Quest reward: bonus points per level (value={reward.Count}).",
-                    LegacyQuestReward.QuestRewardType.ComboSkill => "Quest reward: combo skill unlocked.",
-                    LegacyQuestReward.QuestRewardType.CharacterEvolutionSecondToThird => "Quest reward: class change (2nd → 3rd).",
-                    _ => $"Quest reward: {reward.Reward} (value={reward.Count})."
+                    LegacyQuestReward.QuestRewardType.LevelUpPoints => UiLanguage.T($"Quest reward: +{reward.Count} stat points.", $"Phần thưởng nhiệm vụ: +{reward.Count} điểm chỉ số."),
+                    LegacyQuestReward.QuestRewardType.CharacterEvolutionFirstToSecond => UiLanguage.T("Quest reward: class change (1st → 2nd).", "Phần thưởng nhiệm vụ: chuyển nghề (cấp 1 → cấp 2)."),
+                    LegacyQuestReward.QuestRewardType.LevelUpPointsPerLevelIncrease => UiLanguage.T($"Quest reward: bonus points per level (value={reward.Count}).", $"Phần thưởng nhiệm vụ: điểm cộng thêm mỗi cấp (giá trị={reward.Count})."),
+                    LegacyQuestReward.QuestRewardType.ComboSkill => UiLanguage.T("Quest reward: combo skill unlocked.", "Phần thưởng nhiệm vụ: mở khóa kỹ năng combo."),
+                    LegacyQuestReward.QuestRewardType.CharacterEvolutionSecondToThird => UiLanguage.T("Quest reward: class change (2nd → 3rd).", "Phần thưởng nhiệm vụ: chuyển nghề (cấp 2 → cấp 3)."),
+                    _ => UiLanguage.T($"Quest reward: {reward.Reward} (value={reward.Count}).", $"Phần thưởng nhiệm vụ: {reward.Reward} (giá trị={reward.Count}).")
                 };
                 bool playRewardSound = reward.Reward is
                     LegacyQuestReward.QuestRewardType.LevelUpPoints or
@@ -251,7 +251,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 {
                     requirements.Add(new QuestDialogControl.QuestRequirement
                     {
-                        Label = "Level",
+                        Label = UiLanguage.T("Level", "Cấp"),
                         CurrentValue = characterState.Level.ToString(),
                         RequiredValue = minLevel.ToString(),
                         IsMet = characterState.Level >= minLevel
@@ -276,7 +276,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                     var prereqState = characterState.GetLegacyQuestState(prerequisiteQuestIndex.Value);
                     requirements.Add(new QuestDialogControl.QuestRequirement
                     {
-                        Label = $"Quest: {GetQuestTitle(prerequisiteQuestIndex.Value)}",
+                        Label = UiLanguage.T($"Quest: {GetQuestTitle(prerequisiteQuestIndex.Value)}", $"Nhiệm vụ: {GetQuestTitle(prerequisiteQuestIndex.Value)}"),
                         CurrentValue = FormatState(prereqState),
                         RequiredValue = FormatState(prerequisiteState),
                         IsMet = prereqState == prerequisiteState
@@ -309,40 +309,40 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
         private static string GetQuestTitle(byte questIndex) => questIndex switch
         {
-            0 => "Sebina: Scroll of Emperor",
-            1 => "Sebina: Three Treasures of Mu",
-            2 => "Marlon: Ring of Glory",
-            3 => "Marlon: Dark Stone",
-            4 => "Devin: Certificate of Strength",
-            5 => "Devin: Infiltration of Barracks of Balgass",
-            6 => "Devin: Into The Darkness (Balgass Refuge)",
-            _ => $"Legacy Quest #{questIndex}"
+            0 => UiLanguage.T("Sebina: Scroll of Emperor", "Sevina: Cuộn Giấy Hoàng Đế"),
+            1 => UiLanguage.T("Sebina: Three Treasures of Mu", "Sevina: Ba Kho Báu của MU"),
+            2 => UiLanguage.T("Marlon: Ring of Glory", "Marlon: Nhẫn Vinh Quang"),
+            3 => UiLanguage.T("Marlon: Dark Stone", "Marlon: Đá Bóng Tối"),
+            4 => UiLanguage.T("Devin: Certificate of Strength", "Devin: Chứng Nhận Sức Mạnh"),
+            5 => UiLanguage.T("Devin: Infiltration of Barracks of Balgass", "Devin: Xâm Nhập Doanh Trại Balgass"),
+            6 => UiLanguage.T("Devin: Into The Darkness (Balgass Refuge)", "Devin: Vào Bóng Tối (Hang Ổ Balgass)"),
+            _ => UiLanguage.T($"Legacy Quest #{questIndex}", $"Nhiệm vụ cũ #{questIndex}")
         };
 
         private static string GetQuestDescription(byte questIndex) => questIndex switch
         {
             0 =>
-                "Pay Zen to hear the story, then hunt and find the Scroll of Emperor.\\n" +
-                "Bring it back to Sebina to proceed.",
+                UiLanguage.T("Pay Zen to hear the story, then hunt and find the Scroll of Emperor.\\n", "Trả Zen để nghe câu chuyện, sau đó đi săn và tìm Cuộn Giấy Hoàng Đế.\\n") +
+                UiLanguage.T("Bring it back to Sebina to proceed.", "Mang nó về cho Sevina để tiếp tục."),
             1 =>
-                "Pay Zen to receive the task.\\n" +
-                "Find the appropriate treasure for your class and return to Sebina.\\n" +
-                "Reward: class change (1st -> 2nd).",
+                UiLanguage.T("Pay Zen to receive the task.\\n", "Trả Zen để nhận nhiệm vụ.\\n") +
+                UiLanguage.T("Find the appropriate treasure for your class and return to Sebina.\\n", "Tìm kho báu phù hợp với nghề của bạn rồi quay lại gặp Sevina.\\n") +
+                UiLanguage.T("Reward: class change (1st -> 2nd).", "Phần thưởng: chuyển nghề (cấp 1 -> cấp 2)."),
             2 =>
-                "Pay Zen to accept the quest.\\n" +
-                "Find the Ring of Glory and return to Marlon.",
+                UiLanguage.T("Pay Zen to accept the quest.\\n", "Trả Zen để nhận nhiệm vụ.\\n") +
+                UiLanguage.T("Find the Ring of Glory and return to Marlon.", "Tìm Nhẫn Vinh Quang rồi quay lại gặp Marlon."),
             3 =>
-                "After completing the Ring of Glory quest, find the Dark Stone and return to Marlon.\\n" +
-                "Reward: combo skill (for eligible classes).",
+                UiLanguage.T("After completing the Ring of Glory quest, find the Dark Stone and return to Marlon.\\n", "Sau khi hoàn thành nhiệm vụ Nhẫn Vinh Quang, hãy tìm Đá Bóng Tối rồi quay lại gặp Marlon.\\n") +
+                UiLanguage.T("Reward: combo skill (for eligible classes).", "Phần thưởng: kỹ năng combo (cho các nghề đủ điều kiện)."),
             4 =>
-                "Bring the required items to Priest Devin and pay Zen to proceed.",
+                UiLanguage.T("Bring the required items to Priest Devin and pay Zen to proceed.", "Mang vật phẩm yêu cầu đến Tu Sĩ Devin và trả Zen để tiếp tục."),
             5 =>
-                "Enter the Barracks of Balgass and defeat the required monsters.\\n" +
-                "Reward: additional stat points.",
+                UiLanguage.T("Enter the Barracks of Balgass and defeat the required monsters.\\n", "Vào Doanh Trại Balgass và tiêu diệt số quái yêu cầu.\\n") +
+                UiLanguage.T("Reward: additional stat points.", "Phần thưởng: thêm điểm chỉ số."),
             6 =>
-                "Enter the Refuge of Balgass and defeat the Dark Elf (Hero).\\n" +
-                "Reward: class change (2nd -> 3rd) + additional stat points.",
-            _ => "No description for this quest in this client."
+                UiLanguage.T("Enter the Refuge of Balgass and defeat the Dark Elf (Hero).\\n", "Vào Hang Ổ Balgass và đánh bại Tiên Hắc Ám (Anh Hùng).\\n") +
+                UiLanguage.T("Reward: class change (2nd -> 3rd) + additional stat points.", "Phần thưởng: chuyển nghề (cấp 2 -> cấp 3) + thêm điểm chỉ số."),
+            _ => UiLanguage.T("No description for this quest in this client.", "Client này không có mô tả cho nhiệm vụ này.")
         };
 
         private static string GetNpcName(byte questIndex) => questIndex switch
@@ -350,7 +350,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             0 or 1 => "Priestess Sevina",
             2 or 3 => "Marlon",
             4 or 5 or 6 => "Priest Devin",
-            _ => "Unknown NPC"
+            _ => UiLanguage.T("Unknown NPC", "NPC không rõ")
         };
 
         /// <summary>
@@ -451,7 +451,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
             return new QuestDialogControl.QuestItem
             {
-                Name = candidateNames?.FirstOrDefault() ?? "Unknown Item",
+                Name = candidateNames?.FirstOrDefault() ?? UiLanguage.T("Unknown Item", "Vật phẩm không rõ"),
                 Group = fallbackGroup,
                 Id = fallbackId,
                 RequiredCount = requiredCount
@@ -551,7 +551,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                     int count = CountItemsInInventory(characterState, item.Group, item.Id);
                     if (count < item.RequiredCount)
                     {
-                        blockReason = $"Missing item: {item.Name}";
+                        blockReason = UiLanguage.T($"Missing item: {UiLanguage.Name(item.Name)}", $"Thiếu vật phẩm: {UiLanguage.Name(item.Name)}");
                         return false;
                     }
                 }
@@ -562,10 +562,10 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
         private static string FormatState(LegacyQuestState state) => state switch
         {
-            LegacyQuestState.Inactive => "Inactive",
-            LegacyQuestState.Active => "In progress",
-            LegacyQuestState.Complete => "Completed",
-            LegacyQuestState.Undefined => "Unavailable",
+            LegacyQuestState.Inactive => UiLanguage.T("Inactive", "Chưa nhận"),
+            LegacyQuestState.Active => UiLanguage.T("In progress", "Đang thực hiện"),
+            LegacyQuestState.Complete => UiLanguage.T("Completed", "Đã hoàn thành"),
+            LegacyQuestState.Undefined => UiLanguage.T("Unavailable", "Không khả dụng"),
             _ => state.ToString()
         };
 
@@ -579,13 +579,13 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
             if (minLevel > 0 && characterState.Level < minLevel)
             {
-                error = $"Requirement not met: Level {minLevel}+ required.";
+                error = UiLanguage.T($"Requirement not met: Level {minLevel}+ required.", $"Chưa đủ điều kiện: cần Cấp {minLevel} trở lên.");
                 return false;
             }
 
             if (minZen > 0 && characterState.InventoryZen < minZen)
             {
-                error = $"Requirement not met: {FormatZen(minZen)} Zen required.";
+                error = UiLanguage.T($"Requirement not met: {FormatZen(minZen)} Zen required.", $"Chưa đủ điều kiện: cần {FormatZen(minZen)} Zen.");
                 return false;
             }
 
@@ -594,7 +594,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 var st = characterState.GetLegacyQuestState(prerequisiteQuestIndex.Value);
                 if (st != prerequisiteState)
                 {
-                    error = $"Requirement not met: {GetQuestTitle(prerequisiteQuestIndex.Value)} must be {FormatState(prerequisiteState)}.";
+                    error = UiLanguage.T($"Requirement not met: {GetQuestTitle(prerequisiteQuestIndex.Value)} must be {FormatState(prerequisiteState)}.", $"Chưa đủ điều kiện: {GetQuestTitle(prerequisiteQuestIndex.Value)} phải ở trạng thái {FormatState(prerequisiteState)}.");
                     return false;
                 }
             }

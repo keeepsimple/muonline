@@ -3,6 +3,7 @@ using Client.Main.Controls.UI.Common;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controllers;
 using Client.Main.Core.Client;
+using Client.Main.Core.Utilities;
 using Client.Main.Helpers;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
@@ -59,6 +60,7 @@ namespace Client.Main.Controls.UI.Game.Hud
 
         private RenderTarget2D? _staticSurface;
         private bool _staticSurfaceDirty = true;
+        private int _languageVersion;
 
         public DuelHudControl(CharacterState characterState)
         {
@@ -145,6 +147,12 @@ namespace Client.Main.Controls.UI.Game.Hud
 
         private void EnsureStaticSurface()
         {
+            if (_languageVersion != UiLanguage.Version)
+            {
+                _languageVersion = UiLanguage.Version;
+                _staticSurfaceDirty = true;
+            }
+
             if (!_staticSurfaceDirty && _staticSurface != null && !_staticSurface.IsDisposed)
             {
                 return;
@@ -190,7 +198,7 @@ namespace Client.Main.Controls.UI.Game.Hud
 
             if (_font != null)
             {
-                const string title = "DUEL";
+                string title = UiLanguage.T("DUEL", "ĐẤU TAY ĐÔI");
                 float titleScale = 0.45f;
                 Vector2 size = _font.MeasureString(title) * titleScale;
                 Vector2 pos = new((WIDTH - size.X) / 2, headerRect.Y + (headerRect.Height - size.Y) / 2f);
@@ -238,8 +246,8 @@ namespace Client.Main.Controls.UI.Game.Hud
             float nameScale = 0.30f;
             float scoreScale = 0.38f;
 
-            string left = string.IsNullOrWhiteSpace(p1) ? "Player" : p1;
-            string right = string.IsNullOrWhiteSpace(p2) ? "Opponent" : p2;
+            string left = string.IsNullOrWhiteSpace(p1) ? UiLanguage.T("Player", "Người chơi") : p1;
+            string right = string.IsNullOrWhiteSpace(p2) ? UiLanguage.T("Opponent", "Đối thủ") : p2;
             string score = $"{s1} : {s2}";
 
             Vector2 leftSize = _font!.MeasureString(left) * nameScale;

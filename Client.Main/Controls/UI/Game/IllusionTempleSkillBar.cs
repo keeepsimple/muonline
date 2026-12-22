@@ -3,6 +3,7 @@ using Client.Main.Controllers;
 using Client.Main.Controls.UI.Common;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Inventory;
+using Client.Main.Core.Utilities;
 using Client.Main.Helpers;
 using Client.Main.Models;
 using Client.Main.Networking.PacketHandling.Handlers;
@@ -23,6 +24,7 @@ namespace Client.Main.Controls.UI.Game
     {
         public static readonly ushort[] Skills = { 210, 211, 212, 213 };
         private static readonly string[] Labels = { "Protection", "Restraint", "Tracking", "Shield Burn" };
+        private static readonly string[] LabelsVi = { "Bảo hộ", "Trói buộc", "Truy tìm", "Đốt khiên" };
         private static readonly Keys[] HotkeyKeys = { Keys.D1, Keys.D2, Keys.D3, Keys.D4 };
 
         private const int Width = 230;
@@ -145,7 +147,7 @@ namespace Client.Main.Controls.UI.Game
             UiDrawHelper.DrawBorder(sb, rect, ModernHudTheme.BorderOuter);
 
             int points = InstancedEventHud.Instance.SkillPoints;
-            PlayerShopUi.DrawTextCentered(sb, $"KILL POINTS: {points}", new Rectangle(rect.X, rect.Y + 3, rect.Width, 17), ModernHudTheme.TextGold, FontSize);
+            PlayerShopUi.DrawTextCentered(sb, UiLanguage.Vietnamese ? $"ĐIỂM GIẾT: {points}" : $"KILL POINTS: {points}", new Rectangle(rect.X, rect.Y + 3, rect.Width, 17), ModernHudTheme.TextGold, FontSize);
 
             for (int i = 0; i < Skills.Length; i++)
             {
@@ -157,11 +159,13 @@ namespace Client.Main.Controls.UI.Game
                     : ModernHudTheme.BgDarkest;
                 sb.Draw(pixel, button, fill);
                 UiDrawHelper.DrawBorder(sb, button, affordable ? ModernHudTheme.BorderInner : ModernHudTheme.BorderInner * 0.4f);
-                PlayerShopUi.DrawTextCentered(sb, $"{i + 1} {Labels[i]} ({Cost(skill)})", button,
+                PlayerShopUi.DrawTextCentered(sb, $"{i + 1} {(UiLanguage.Vietnamese ? LabelsVi[i] : Labels[i])} ({Cost(skill)})", button,
                     affordable ? ModernHudTheme.TextWhite : ModernHudTheme.TextGray * 0.6f, FontSize);
             }
 
-            string hint = ArmedSkill != 0 ? $"Right-click a foe: {InstancedEventHandler.IllusionTempleSkillName(ArmedSkill)}" : "Shift+1-4 or click to cast";
+            string hint = ArmedSkill != 0
+                ? (UiLanguage.Vietnamese ? $"Chuột phải kẻ địch: {InstancedEventHandler.IllusionTempleSkillName(ArmedSkill)}" : $"Right-click a foe: {InstancedEventHandler.IllusionTempleSkillName(ArmedSkill)}")
+                : UiLanguage.T("Shift+1-4 or click to cast", "Shift+1-4 hoặc nhấp để dùng");
             PlayerShopUi.DrawTextCentered(sb, hint, new Rectangle(rect.X, rect.Bottom - 19, rect.Width, 17),
                 ArmedSkill != 0 ? ModernHudTheme.Warning : ModernHudTheme.TextGray, 11f);
         }

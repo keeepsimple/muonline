@@ -6,6 +6,7 @@ using Client.Main.Controllers;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Inventory;
 using Client.Main.Core.Client;
+using Client.Main.Core.Utilities;
 using Client.Main.Graphics;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
@@ -66,7 +67,10 @@ namespace Client.Main.Controls.UI.Game.Quest
 
         public static List<Row> BuildRows(QuestLog log) => log.ActiveQuests.Values
             .OrderBy(q => q.Id.Group)
-            .Select(q => new Row(q.Id, $"Quest {q.Id.Group}/{q.Id.Number}", Ready(q) ? "Ready" : $"Step {q.Id.Number}", Ready(q)))
+            .Select(q => new Row(q.Id,
+                UiLanguage.Vietnamese ? $"Nhiệm vụ {q.Id.Group}/{q.Id.Number}" : $"Quest {q.Id.Group}/{q.Id.Number}",
+                Ready(q) ? UiLanguage.T("Ready", "Sẵn sàng") : UiLanguage.Vietnamese ? $"Bước {q.Id.Number}" : $"Step {q.Id.Number}",
+                Ready(q)))
             .ToList();
 
         public static List<Line> ConditionLines(QuestLog.Quest quest) => quest.Conditions
@@ -108,10 +112,10 @@ namespace Client.Main.Controls.UI.Game.Quest
         private void ConfirmCancel(QuestLog.QuestId id)
         {
             RequestDialog.Show(
-                $"Cancel quest {id.Group}/{id.Number}?\nIts progress will be lost.",
+                UiLanguage.Vietnamese ? $"Hủy nhiệm vụ {id.Group}/{id.Number}?\nTiến độ sẽ bị mất." : $"Cancel quest {id.Group}/{id.Number}?\nIts progress will be lost.",
                 onAccept: () => _ = MuGame.Network?.GetCharacterService()?.SendQuestCancelRequestAsync(id.Number, id.Group),
-                acceptText: "Cancel quest",
-                rejectText: "Keep");
+                acceptText: UiLanguage.T("Cancel quest", "Hủy nhiệm vụ"),
+                rejectText: UiLanguage.T("Keep", "Giữ lại"));
         }
 
         private Rectangle Translate(Rectangle local)
@@ -184,13 +188,13 @@ namespace Client.Main.Controls.UI.Game.Quest
             try
             {
                 PlayerShopUi.DrawWindow(sb, DisplayRectangle, Alpha);
-                PlayerShopUi.DrawHeader(sb, Translate(new Rectangle(0, 0, WindowWidth, HeaderHeight)), "QUESTS", rows.Count > 0 ? $"{rows.Count} active" : null, Alpha);
+                PlayerShopUi.DrawHeader(sb, Translate(new Rectangle(0, 0, WindowWidth, HeaderHeight)), UiLanguage.T("QUESTS", "NHIỆM VỤ"), rows.Count > 0 ? (UiLanguage.Vietnamese ? $"{rows.Count} đang làm" : $"{rows.Count} active") : null, Alpha);
                 PlayerShopUi.DrawCloseButton(sb, Translate(CloseLocal), _closeHovered, Alpha);
 
                 var list = Translate(ListLocal);
                 PlayerShopUi.DrawPanel(sb, list, ModernHudTheme.BgDarkest, Alpha);
                 if (rows.Count == 0)
-                    PlayerShopUi.DrawTextCentered(sb, "No active quests.", new Rectangle(list.X, list.Y + list.Height / 2 - 9, list.Width, 18), ModernHudTheme.TextGray, 12f, Alpha);
+                    PlayerShopUi.DrawTextCentered(sb, UiLanguage.T("No active quests.", "Không có nhiệm vụ nào đang làm."), new Rectangle(list.X, list.Y + list.Height / 2 - 9, list.Width, 18), ModernHudTheme.TextGray, 12f, Alpha);
 
                 for (int i = 0; i < VisibleRows && _scroll + i < rows.Count; i++)
                 {
@@ -211,7 +215,7 @@ namespace Client.Main.Controls.UI.Game.Quest
                 PlayerShopUi.DrawPanel(sb, detail, ModernHudTheme.BgDarkest, Alpha);
                 if (selected != null) DrawDetail(sb, detail, selected);
 
-                PlayerShopUi.DrawButton(sb, Translate(CancelLocal), "CANCEL QUEST", _cancelHovered, selected != null, ModernHudTheme.Danger, Alpha, 13f);
+                PlayerShopUi.DrawButton(sb, Translate(CancelLocal), UiLanguage.T("CANCEL QUEST", "HỦY NHIỆM VỤ"), _cancelHovered, selected != null, ModernHudTheme.Danger, Alpha, 13f);
             }
             finally
             {
@@ -225,7 +229,7 @@ namespace Client.Main.Controls.UI.Game.Quest
         {
             float y = body.Y + 8;
             float maxWidth = body.Width - 80;
-            PlayerShopUi.DrawText(sb, "Conditions", new Vector2(body.X + 10, y), ModernHudTheme.TextGold, 12f, Alpha);
+            PlayerShopUi.DrawText(sb, UiLanguage.T("Conditions", "Điều kiện"), new Vector2(body.X + 10, y), ModernHudTheme.TextGold, 12f, Alpha);
             y += 20;
             var conditions = ConditionLines(quest);
             if (conditions.Count == 0)
@@ -245,7 +249,7 @@ namespace Client.Main.Controls.UI.Game.Quest
             y += 6;
             sb.Draw(GraphicsManager.Instance.Pixel, new Rectangle(body.X + 10, (int)y, body.Width - 20, 1), ModernHudTheme.BorderInner * 0.35f * Alpha);
             y += 6;
-            PlayerShopUi.DrawText(sb, "Rewards", new Vector2(body.X + 10, y), ModernHudTheme.TextGold, 12f, Alpha);
+            PlayerShopUi.DrawText(sb, UiLanguage.T("Rewards", "Phần thưởng"), new Vector2(body.X + 10, y), ModernHudTheme.TextGold, 12f, Alpha);
             y += 20;
             var rewards = RewardLines(quest);
             if (rewards.Count == 0)

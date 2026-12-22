@@ -30,6 +30,9 @@ namespace Client.Main.Controls.UI.Ornate
         }
 
         public string Title { get; set; }
+
+        /// <summary>Vietnamese <see cref="Title"/>, drawn instead of it while the interface language is Vietnamese. Null: always <see cref="Title"/>.</summary>
+        public string TitleVi { get; set; }
         public int TitlePlateHeight { get; set; } = 40;
         public bool ShowCloseButton { get; set; }
 
@@ -144,8 +147,9 @@ namespace Client.Main.Controls.UI.Ornate
             DrawContent(sb, alpha);
             if (ShowCloseButton)
                 OrnateWidgets.CloseButton(sb, CloseButtonBounds, Clicks.IsHover(HitClose), alpha);
-            if (!string.IsNullOrEmpty(Title))
-                OrnateDraw.TitlePlaque(sb, Title, frame.Center.X, frame.Y + 2, TitlePlateHeight, alpha);
+            string title = Core.Utilities.UiLanguage.Vietnamese && TitleVi != null ? TitleVi : Title;
+            if (!string.IsNullOrEmpty(title))
+                OrnateDraw.TitlePlaque(sb, title, frame.Center.X, frame.Y + 2, TitlePlateHeight, alpha);
 
             base.Draw(gameTime);
         }

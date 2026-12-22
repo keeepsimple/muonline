@@ -7,6 +7,7 @@ using Client.Main.Models;
 using Client.Main.Objects.Player;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using Client.Main.Core.Utilities;
 
 namespace Client.Main.Scenes
 {
@@ -40,6 +41,7 @@ namespace Client.Main.Scenes
             _playerMenuHint = new LabelControl
             {
                 Text = "ALT + RMB: player menu",
+                TextVi = "ALT + chuột phải: menu người chơi",
                 FontSize = 11f,
                 Padding = new Margin { Left = 6, Right = 6, Top = 4, Bottom = 4 },
                 BackgroundColor = new Color(0, 0, 0, 180),

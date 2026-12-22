@@ -326,23 +326,23 @@ namespace Client.Main.Core.Client
 
         public static string GetStateName(SiegeState state) => state switch
         {
-            SiegeState.RegisterGuild => "Guild registration",
-            SiegeState.RegisterMark => "Sign of Lord registration",
-            SiegeState.Notify => "Announcement",
-            SiegeState.Ready => "Preparation",
-            SiegeState.Start => "Battle in progress",
-            SiegeState.End => "Battle ended",
-            SiegeState.EndCycle => "Cycle ended",
-            _ => "Truce",
+            SiegeState.RegisterGuild => Utilities.UiLanguage.T("Guild registration", "Đăng ký bang hội"),
+            SiegeState.RegisterMark => Utilities.UiLanguage.T("Sign of Lord registration", "Đăng ký Dấu Chúa"),
+            SiegeState.Notify => Utilities.UiLanguage.T("Announcement", "Thông báo"),
+            SiegeState.Ready => Utilities.UiLanguage.T("Preparation", "Chuẩn bị"),
+            SiegeState.Start => Utilities.UiLanguage.T("Battle in progress", "Đang giao chiến"),
+            SiegeState.End => Utilities.UiLanguage.T("Battle ended", "Trận chiến kết thúc"),
+            SiegeState.EndCycle => Utilities.UiLanguage.T("Cycle ended", "Chu kỳ kết thúc"),
+            _ => Utilities.UiLanguage.T("Truce", "Đình chiến"),
         };
 
         public static string GetSideName(JoinSide side) => side switch
         {
-            JoinSide.Defense => "Defense",
-            JoinSide.Attack1 => "Attack 1",
-            JoinSide.Attack2 => "Attack 2",
-            JoinSide.Attack3 => "Attack 3",
-            _ => "None",
+            JoinSide.Defense => Utilities.UiLanguage.T("Defense", "Phòng thủ"),
+            JoinSide.Attack1 => Utilities.UiLanguage.T("Attack 1", "Tấn công 1"),
+            JoinSide.Attack2 => Utilities.UiLanguage.T("Attack 2", "Tấn công 2"),
+            JoinSide.Attack3 => Utilities.UiLanguage.T("Attack 3", "Tấn công 3"),
+            _ => Utilities.UiLanguage.T("None", "Không"),
         };
     }
 }

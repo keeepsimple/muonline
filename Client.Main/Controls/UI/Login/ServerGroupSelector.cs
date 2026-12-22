@@ -1,4 +1,5 @@
-﻿using Client.Main.Graphics;
+﻿using Client.Main.Core.Utilities;
+using Client.Main.Graphics;
 using Client.Main.Models;
 using Client.Main.Controllers;
 using Client.Main.Controls.UI.Common;
@@ -56,7 +57,7 @@ namespace Client.Main.Controls.UI.Login
             ApplyThemeLayout();
         }
 
-        public void AddServer(byte index, string name)
+        public void AddServer(byte index, string name, string nameVi = null)
         {
             if (!Visible) Visible = true;
 
@@ -64,6 +65,7 @@ namespace Client.Main.Controls.UI.Login
             {
                 Index = index,
                 Name = name,
+                NameVi = nameVi,
             };
 
             button.Click += ServerGroupButton_Click;
@@ -164,7 +166,7 @@ namespace Client.Main.Controls.UI.Login
                 ModernHudTheme.BorderHighlight, withGlow: true,
                 glowColor: ModernHudTheme.AccentGlow * 0.35f);
 
-            string title = IsEventList ? "EVENT SERVERS" : "SERVERS";
+            string title = IsEventList ? UiLanguage.T("EVENT SERVERS", "MÁY CHỦ SỰ KIỆN") : UiLanguage.T("SERVERS", "MÁY CHỦ");
             SpriteFont font = GraphicsManager.GetUiFont(12f, out float scale) ?? GraphicsManager.Instance.Font;
             if (font != null)
             {

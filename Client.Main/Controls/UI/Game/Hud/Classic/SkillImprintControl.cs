@@ -302,16 +302,16 @@ namespace Client.Main.Controls.UI.Game.Hud
         // tooltips do RealMU não traz texto. IDs = SkillNumber do OpenMU (S6).
         private static string FallbackDescription(ushort skillId) => skillId switch
         {
-            18  => "Temporarily increases your defense.",
-            67  => "Stuns the target, preventing it from moving for a short time.",
-            68  => "Removes the stun effect.",
-            69  => "Temporarily increases the mana of you and your party members.",
-            70  => "Turns you invisible to monsters for a short time.",
-            71  => "Removes the invisibility effect.",
-            210 => "Party buff that grants a protective shield.",
-            211 => "Restricts the target's movement.",
-            212 => "Reveals and pursues the target.",
-            213 => "Burns the target's shield with holy fire.",
+            18  => UiLanguage.T("Temporarily increases your defense.", "Tạm thời tăng phòng thủ của bạn."),
+            67  => UiLanguage.T("Stuns the target, preventing it from moving for a short time.", "Làm choáng mục tiêu, khiến nó không thể di chuyển trong thời gian ngắn."),
+            68  => UiLanguage.T("Removes the stun effect.", "Gỡ hiệu ứng choáng."),
+            69  => UiLanguage.T("Temporarily increases the mana of you and your party members.", "Tạm thời tăng Mana của bạn và đồng đội trong nhóm."),
+            70  => UiLanguage.T("Turns you invisible to monsters for a short time.", "Khiến quái vật không nhìn thấy bạn trong thời gian ngắn."),
+            71  => UiLanguage.T("Removes the invisibility effect.", "Gỡ hiệu ứng tàng hình."),
+            210 => UiLanguage.T("Party buff that grants a protective shield.", "Hiệu ứng nhóm tạo lá chắn bảo vệ."),
+            211 => UiLanguage.T("Restricts the target's movement.", "Hạn chế di chuyển của mục tiêu."),
+            212 => UiLanguage.T("Reveals and pursues the target.", "Lộ diện và truy đuổi mục tiêu."),
+            213 => UiLanguage.T("Burns the target's shield with holy fire.", "Thiêu cháy lá chắn của mục tiêu bằng lửa thánh."),
             _   => null,
         };
 
@@ -611,9 +611,9 @@ namespace Client.Main.Controls.UI.Game.Hud
             // (Setas laterais de troca de set REMOVIDAS — só as abas Set 1/Set 2 alternam.)
             // Abas Set 1 / Set 2 (arte de aba vermelha + texto, ativa destacada).
             if (ImprintLayout.SetTab1Enabled)
-                DrawTab(sb, pixel, font, _setTab1Rect, "Set 1", !_set2Selected, ImprintLayout.SetTab1Font);
+                DrawTab(sb, pixel, font, _setTab1Rect, UiLanguage.T("Set 1", "Bộ 1"), !_set2Selected, ImprintLayout.SetTab1Font);
             if (ImprintLayout.SetTab2Enabled)
-                DrawTab(sb, pixel, font, _setTab2Rect, "Set 2", _set2Selected, ImprintLayout.SetTab2Font);
+                DrawTab(sb, pixel, font, _setTab2Rect, UiLanguage.T("Set 2", "Bộ 2"), _set2Selected, ImprintLayout.SetTab2Font);
 
             // Molduras da 1ª janela (Rect2/Rect3) — sempre visíveis, não dependem da 2ª.
             if (ImprintLayout.Rect2Enabled && Tex(_texRect)) Draw9Slice(sb, _texRect, _rect2Rect);
@@ -629,9 +629,9 @@ namespace Client.Main.Controls.UI.Game.Hud
                 // Borda da 2ª janela: só ela aparece enquanto as duas estão abertas.
                 if (ImprintLayout.ExpBorder2Enabled && Tex(_texExpBorder)) sb.Draw(_texExpBorder, _expBorder2Rect, Color.White);
                 if (ImprintLayout.Title2Enabled)
-                    DrawCenteredText(sb, font, "Skill Info", _title2Rect, new Color(230, 200, 120), ImprintLayout.Title2Font / 25f * _scale);
+                    DrawCenteredText(sb, font, UiLanguage.T("Skill Info", "Thông tin kỹ năng"), _title2Rect, new Color(230, 200, 120), ImprintLayout.Title2Font / 25f * _scale);
                 if (ImprintLayout.Title3Enabled)
-                    DrawCenteredText(sb, font, "Description", _title3Rect, new Color(230, 200, 120), ImprintLayout.Title3Font / 25f * _scale);
+                    DrawCenteredText(sb, font, UiLanguage.T("Description", "Mô tả"), _title3Rect, new Color(230, 200, 120), ImprintLayout.Title3Font / 25f * _scale);
 
                 // Conteúdo do Skill Info: ícone grande + nome (área _skillBgRect), e a
                 // descrição (tooltip) na área "Description" (_rect1Rect).
@@ -665,12 +665,12 @@ namespace Client.Main.Controls.UI.Game.Hud
             }
 
             // Abas.
-            if (ImprintLayout.TabBasicEnabled) DrawTab(sb, pixel, font, _tabBasicRect, "Basic Skill", !_tabSpecial, ImprintLayout.TabBasicFont);
-            if (ImprintLayout.TabSpecialEnabled) DrawTab(sb, pixel, font, _tabSpecialRect, "Special Skill", _tabSpecial, ImprintLayout.TabSpecialFont);
+            if (ImprintLayout.TabBasicEnabled) DrawTab(sb, pixel, font, _tabBasicRect, UiLanguage.T("Basic Skill", "Kỹ năng cơ bản"), !_tabSpecial, ImprintLayout.TabBasicFont);
+            if (ImprintLayout.TabSpecialEnabled) DrawTab(sb, pixel, font, _tabSpecialRect, UiLanguage.T("Special Skill", "Kỹ năng đặc biệt"), _tabSpecial, ImprintLayout.TabSpecialFont);
 
             // Título: só o TEXTO (a barra vermelha já vem no painel-template).
             if (ImprintLayout.TitleEnabled)
-                DrawCenteredText(sb, font, "Skill Imprint", _titleRect, new Color(230, 200, 120), ImprintLayout.TitleFont / 25f * _scale);
+                DrawCenteredText(sb, font, UiLanguage.T("Skill Imprint", "Thiết lập kỹ năng"), _titleRect, new Color(230, 200, 120), ImprintLayout.TitleFont / 25f * _scale);
 
             // Botão de fechar (arte). Troca pra variação hover quando o mouse está em cima.
             if (ImprintLayout.CloseEnabled)
@@ -681,8 +681,8 @@ namespace Client.Main.Controls.UI.Game.Hud
             }
 
             // Botões Save/Cancel (arte padrão ok_cancel).
-            if (ImprintLayout.SaveEnabled) DrawOkButton(sb, font, _saveRect, "Save", ImprintLayout.SaveFont, false);
-            if (ImprintLayout.CancelEnabled) DrawOkButton(sb, font, _cancelRect, "Cancel", ImprintLayout.CancelFont, true);
+            if (ImprintLayout.SaveEnabled) DrawOkButton(sb, font, _saveRect, UiLanguage.T("Save", "Lưu"), ImprintLayout.SaveFont, false);
+            if (ImprintLayout.CancelEnabled) DrawOkButton(sb, font, _cancelRect, UiLanguage.T("Cancel", "Hủy"), ImprintLayout.CancelFont, true);
 
             // Ícone "fantasma" que segue o cursor enquanto arrasta uma skill pro slot.
             if (_dragSkill && _dragSkillId != 0)
@@ -844,7 +844,7 @@ namespace Client.Main.Controls.UI.Game.Hud
             if (Tex(_texHoleGlow)) sb.Draw(_texHoleGlow, ShrinkToSquare(iconRect, 0.92f), Color.White);
 
             // Nome logo abaixo do aro (centrado na largura do aro).
-            string name = SkillDatabase.GetSkillName(selId);
+            string name = UiLanguage.Name(SkillDatabase.GetSkillName(selId));
             float nsc = 15f / 25f * _scale;
             var nsz = font.MeasureString(name) * nsc;
             var npos = new Vector2(bg.X + (bg.Width - nsz.X) / 2f, bg.Bottom - nsz.Y - 8 * _scale);

@@ -5,6 +5,7 @@ using Client.Main.Controllers;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Friends;
 using Client.Main.Controls.UI.Game.Inventory;
+using Client.Main.Core.Utilities;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -29,7 +30,7 @@ namespace Client.Main.Controls.UI.Game
 
         private readonly List<Entry> _entries = new();
         private int _ownRank;
-        private string _title = "EVENT RESULT";
+        private string? _title; // null: the default title
         private bool _closeHovered;
 
         public MiniGameScoreWindow() : base(Width, Height)
@@ -37,8 +38,8 @@ namespace Client.Main.Controls.UI.Game
             Align = ControlAlign.HorizontalCenter | ControlAlign.VerticalCenter;
         }
 
-        protected override string Title => _title;
-        protected override string? Subtitle => _ownRank > 0 ? $"Your rank: {_ownRank}" : null;
+        protected override string Title => _title ?? UiLanguage.T("EVENT RESULT", "KẾT QUẢ SỰ KIỆN");
+        protected override string? Subtitle => _ownRank > 0 ? (UiLanguage.Vietnamese ? $"Hạng của bạn: {_ownRank}" : $"Your rank: {_ownRank}") : null;
 
         public void ShowResults(string title, int ownRank, IEnumerable<Entry> entries)
         {
@@ -68,13 +69,13 @@ namespace Client.Main.Controls.UI.Game
             sb.Draw(pixel, header, ModernHudTheme.BgMid * Alpha);
             int rankX = list.X + 8, nameX = list.X + 34, scoreX = list.X + 140, expX = list.X + 210, zenX = list.X + 290;
             PlayerShopUi.DrawText(sb, "#", new Vector2(rankX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
-            PlayerShopUi.DrawText(sb, "Name", new Vector2(nameX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
-            PlayerShopUi.DrawText(sb, "Score", new Vector2(scoreX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
-            PlayerShopUi.DrawText(sb, "Exp", new Vector2(expX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
+            PlayerShopUi.DrawText(sb, UiLanguage.T("Name", "Tên"), new Vector2(nameX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
+            PlayerShopUi.DrawText(sb, UiLanguage.T("Score", "Điểm"), new Vector2(scoreX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
+            PlayerShopUi.DrawText(sb, UiLanguage.T("Exp", "EXP"), new Vector2(expX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
             PlayerShopUi.DrawText(sb, "Zen", new Vector2(zenX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
 
             if (_entries.Count == 0)
-                PlayerShopUi.DrawTextCentered(sb, "No results.", new Rectangle(list.X, list.Y + list.Height / 2 - 8, list.Width, 16), ModernHudTheme.TextGray, 12f, Alpha);
+                PlayerShopUi.DrawTextCentered(sb, UiLanguage.T("No results.", "Không có kết quả."), new Rectangle(list.X, list.Y + list.Height / 2 - 8, list.Width, 16), ModernHudTheme.TextGray, 12f, Alpha);
 
             for (int i = 0; i < _entries.Count && i < MaxRows; i++)
             {
@@ -91,7 +92,7 @@ namespace Client.Main.Controls.UI.Game
                 PlayerShopUi.DrawText(sb, PlayerShopUi.FormatZenShort(entry.Money), new Vector2(zenX, row.Y + 3), ModernHudTheme.TextGold, 12f, Alpha);
             }
 
-            PlayerShopUi.DrawButton(sb, Translate(CloseButtonLocal), "CLOSE", _closeHovered, true, ModernHudTheme.Accent, Alpha, 13f);
+            PlayerShopUi.DrawButton(sb, Translate(CloseButtonLocal), UiLanguage.T("CLOSE", "ĐÓNG"), _closeHovered, true, ModernHudTheme.Accent, Alpha, 13f);
         }
     }
 }

@@ -43,7 +43,7 @@ namespace Client.Main.Controls.UI.Loading
 
             var info = worldType.GetCustomAttribute<WorldInfoAttribute>();
             if (!string.IsNullOrWhiteSpace(info?.DisplayName))
-                return info.DisplayName;
+                return UiLanguage.Name(info.DisplayName);
 
             string name = worldType.Name;
             return name.EndsWith("World", StringComparison.Ordinal) ? name[..^5] : name;
@@ -64,5 +64,24 @@ namespace Client.Main.Controls.UI.Loading
             "If the game runs slowly, lower Render Scale or Shadow Quality in Settings.",
             "Switch between the Modern and Classic interface in Settings > Interface.",
         };
+
+        /// <summary>Vietnamese <see cref="Tips"/>, same order and count.</summary>
+        public static IReadOnlyList<string> TipsVi { get; } = new[]
+        {
+            "Nhấn ESC để mở menu game, cài đặt và chọn lại nhân vật.",
+            "Nhấn Space để nhặt vật phẩm gần nhất trong tầm với.",
+            "Giữ Alt để làm nổi bật các vật phẩm nằm trên mặt đất.",
+            "Nhấn I hoặc V để mở túi đồ và C để xem thông tin nhân vật.",
+            "Nhấn M để mở danh sách di chuyển và đi lại giữa các bản đồ.",
+            "Nhấn Tab để bật hoặc tắt bản đồ nhỏ.",
+            "Nhấn Enter để trò chuyện. F5 hiện hoặc ẩn khung chat, F4 đổi kích thước khung.",
+            "Nhấn G để mở Bang hội và F để mở danh sách bạn bè.",
+            "Nhấp đúp vào nhân vật hoặc nhấn Enter ở màn hình chọn để vào thế giới.",
+            "Nếu game chạy chậm, hãy giảm Tỉ lệ dựng hình hoặc Chất lượng bóng đổ trong Cài đặt.",
+            "Đổi giữa giao diện Hiện đại và Cổ điển trong Cài đặt > Giao diện.",
+        };
+
+        /// <summary>Tip number <paramref name="index"/> in the current interface language.</summary>
+        public static string Tip(int index) => UiLanguage.Vietnamese ? TipsVi[index] : Tips[index];
     }
 }

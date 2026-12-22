@@ -7,7 +7,7 @@ using Microsoft.Xna.Framework.Graphics;
 namespace Client.Main.Controls.UI.Ornate
 {
     /// <summary>One button of an <see cref="OrnateMenuWindow"/>.</summary>
-    public sealed record OrnateMenuEntry(string Label, string Icon, Action OnClick, bool Danger = false);
+    public sealed record OrnateMenuEntry(string Label, string Icon, Action OnClick, bool Danger = false, string LabelVi = null);
 
     /// <summary>
     /// Vertical menu of large icon buttons with an optional info line under the title and a footer hint.
@@ -37,9 +37,13 @@ namespace Client.Main.Controls.UI.Ornate
 
         public string Footer { get; set; }
 
+        /// <summary>Vietnamese <see cref="Footer"/>; null shows <see cref="Footer"/>.</summary>
+        public string FooterVi { get; set; }
+
         /// <summary>While busy the buttons are dimmed, ignore input and the footer shows <see cref="BusyFooter"/>.</summary>
         public bool Busy { get; set; }
         public string BusyFooter { get; set; } = "Please wait...";
+        public string BusyFooterVi { get; set; } = "Vui lòng chờ...";
 
         protected override IEnumerable<string> PreloadPaths => _entries.Select(e => "Icons/" + e.Icon);
         protected override bool InputEnabled => !Busy;
@@ -83,15 +87,18 @@ namespace Client.Main.Controls.UI.Ornate
 
             int footerTop = ButtonTop + _entries.Count * ButtonStep;
             OrnateDraw.Divider(sb, At(24, footerTop - 4, frame.Width - 48, 26), alpha);
-            OrnateDraw.TextCentered(sb, Busy ? BusyFooter : Footer, At(0, footerTop + 26, frame.Width, 24), 12f, OrnateStyle.TextMuted, alpha);
+            OrnateDraw.TextCentered(sb, Busy ? Pick(BusyFooter, BusyFooterVi) : Pick(Footer, FooterVi), At(0, footerTop + 26, frame.Width, 24), 12f, OrnateStyle.TextMuted, alpha);
         }
+
+        private static string Pick(string english, string vietnamese) =>
+            Core.Utilities.UiLanguage.Vietnamese && vietnamese != null ? vietnamese : english;
 
         private void DrawEntry(SpriteBatch sb, int index, float alpha)
         {
             OrnateMenuEntry entry = _entries[index];
             int id = FirstHitId + index;
             var state = new WidgetState(Hover: Clicks.IsHover(id), Pressed: Clicks.IsPressed(id), Disabled: Busy);
-            OrnateWidgets.MenuButton(sb, ButtonBounds(index), entry.Label, entry.Icon, state, alpha, entry.Danger);
+            OrnateWidgets.MenuButton(sb, ButtonBounds(index), Pick(entry.Label, entry.LabelVi), entry.Icon, state, alpha, entry.Danger);
         }
     }
 }

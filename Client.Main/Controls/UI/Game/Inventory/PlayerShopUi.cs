@@ -117,9 +117,9 @@ namespace Client.Main.Controls.UI.Game.Inventory
 
         public static string GetItemDisplayName(InventoryItem item)
         {
-            string name = item.Definition?.Name ?? "Unknown item";
-            if (item.Details.IsExcellent) name = "Excellent " + name;
-            else if (item.Details.IsAncient) name = "Ancient " + name;
+            string name = UiLanguage.Name(item.Definition?.Name) ?? "Unknown item";
+            if (item.Details.IsExcellent) name = UiLanguage.T("Excellent ", "Hoàn hảo ") + name;
+            else if (item.Details.IsAncient) name = UiLanguage.T("Ancient ", "Thần ") + name;
             if (item.Details.Level > 0) name += $" +{item.Details.Level}";
             return name;
         }
@@ -276,7 +276,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
             var pixel = GraphicsManager.Instance.Pixel;
             if (pixel == null) return;
 
-            string text = price.HasValue ? FormatZenShort(price.Value) : "NO PRICE";
+            string text = price.HasValue ? FormatZenShort(price.Value) : UiLanguage.T("NO PRICE", "CHƯA CÓ GIÁ");
             Color color = overrideColor ?? (price.HasValue ? GetPriceColor(price.Value) : ModernHudTheme.Danger);
             const float size = 9f;
             var measured = Measure(text, size);

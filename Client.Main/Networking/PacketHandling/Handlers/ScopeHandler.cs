@@ -833,7 +833,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
         }
 
         /// <summary>Summoned monsters and transformed players spawned through the NPC queue: masked id → shown name.</summary>
-        private static readonly System.Collections.Concurrent.ConcurrentDictionary<ushort, (string Name, bool IsPlayer)> _monsterNameOverrides = new();
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<ushort, (string Name, bool IsPlayer, string Owner)> _monsterNameOverrides = new();
 
         /// <summary>
         /// AddSummonedMonstersToScope (C2 0x1F): monsters summoned by players (Elf / Summoner skills).
@@ -866,7 +866,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 ushort maskedId = (ushort)(rawId & 0x7FFF);
                 string monster = NpcDatabase.GetNpcName(type);
                 string name = string.IsNullOrEmpty(owner) ? monster : $"{monster} ({owner})";
-                _monsterNameOverrides[maskedId] = (name, false);
+                _monsterNameOverrides[maskedId] = (null, false, owner); // monster name comes from the class (translated at draw), owner appended
                 _scopeManager.AddOrUpdateNpcInScope(maskedId, rawId, x, y, type, name, isSummoned: true);
                 QueueNpcSpawn(maskedId, rawId, x, y, direction, type, name, mapId);
             }
@@ -906,7 +906,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 if (maskedId == _characterState.Id)
                     continue; // the hero keeps its own player model
 
-                _monsterNameOverrides[maskedId] = (name, true);
+                _monsterNameOverrides[maskedId] = (name, true, null);
                 _scopeManager.AddOrUpdateNpcInScope(maskedId, rawId, x, y, skin, name);
                 QueueNpcSpawn(maskedId, rawId, x, y, direction, skin, name, mapId);
                 _logger.LogDebug("Transformed player {Name} ({Id:X4}) shown as monster {Skin}.", name, maskedId, skin);
@@ -1238,6 +1238,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             if (obj is MonsterObject named && _monsterNameOverrides.TryGetValue(maskedId, out var nameOverride))
             {
                 named.DisplayNameOverride = nameOverride.Name;
+                named.SummonOwner = nameOverride.Owner;
                 named.IsTransformedPlayer = nameOverride.IsPlayer;
             }
             obj.Location = new Vector2(x, y);
@@ -1782,7 +1783,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                     if (totalDmg == 0)
                     {
                         dmgColor = Color.White;
-                        dmgText = "Miss";
+                        dmgText = UiLanguage.T("Miss", "Trượt");
                     }
                     else
                     {

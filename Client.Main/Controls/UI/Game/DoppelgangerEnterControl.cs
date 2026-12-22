@@ -1,5 +1,6 @@
 #nullable enable
 using System.Collections.Generic;
+using Client.Main.Core.Utilities;
 
 namespace Client.Main.Controls.UI.Game
 {
@@ -15,23 +16,24 @@ namespace Client.Main.Controls.UI.Game
 
         private DoppelgangerEnterControl() : base(110, 1)
         {
-            AddButton(0, 0, 2, () => "ENTER", () => !EnterLocked,
+            AddButton(0, 0, 2, () => UiLanguage.T("ENTER", "VÀO"), () => !EnterLocked,
                 () => _ = MuGame.Network?.GetCharacterService()?.SendDoppelgangerEnterRequestAsync());
             AddCloseButton(0, 1, 2);
         }
 
         public static DoppelgangerEnterControl Instance => _instance ??= new DoppelgangerEnterControl();
 
-        protected override string Title => "DOPPELGANGER";
+        protected override string Title => "DOPPELGANGER"; // event name, kept in both languages
         protected override string? Subtitle => "Lugard";
 
         public bool EnterLocked { get; private set; }
 
         public override IReadOnlyList<string> BodyLines =>
         [
-            _minutes == 0 ? "You may now enter." : $"The entrance opens in {_minutes} minute(s).",
-            "Ticket: Mirror of Dimensions or Doppelganger Free Ticket.",
-            "Stop the monsters before they reach the magic circle.",
+            _minutes == 0 ? UiLanguage.T("You may now enter.", "Bạn có thể vào ngay.")
+                : UiLanguage.Vietnamese ? $"Cổng vào mở sau {_minutes} phút." : $"The entrance opens in {_minutes} minute(s).",
+            UiLanguage.Vietnamese ? "Vé: Gương Không Gian hoặc Vé Miễn Phí Doppelganger." : "Ticket: Mirror of Dimensions or Doppelganger Free Ticket.",
+            UiLanguage.T("Stop the monsters before they reach the magic circle.", "Ngăn quái vật trước khi chúng tới vòng tròn ma thuật."),
         ];
 
         public void ShowEntry(byte minutesUntilOpen)

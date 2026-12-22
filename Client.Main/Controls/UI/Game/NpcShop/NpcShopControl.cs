@@ -110,6 +110,7 @@ namespace Client.Main.Controls.UI.Game
 
         private RenderTarget2D _staticSurface;
         private bool _staticSurfaceDirty = true;
+        private int _staticLanguageVersion = -1; // the static surface holds the title
 
         private Texture2D _s6Panel;
         private Texture2D _s6Rect;
@@ -534,8 +535,9 @@ namespace Client.Main.Controls.UI.Game
 
         private void EnsureStaticSurface()
         {
-            if (!_staticSurfaceDirty && _staticSurface != null && !_staticSurface.IsDisposed)
+            if (!_staticSurfaceDirty && _staticSurface != null && !_staticSurface.IsDisposed && _staticLanguageVersion == UiLanguage.Version)
                 return;
+            _staticLanguageVersion = UiLanguage.Version;
 
             var gd = GraphicsManager.Instance?.GraphicsDevice;
             if (gd == null) return;
@@ -609,7 +611,7 @@ namespace Client.Main.Controls.UI.Game
 
             if (_font != null)
             {
-                string title = "Merchant";
+                string title = UiLanguage.T("Merchant", "Thương nhân");
                 float scale = 13f / 25f;
                 Vector2 size = _font.MeasureString(title) * scale;
                 Vector2 pos = new((WINDOW_WIDTH - size.X) / 2f, 65f - size.Y / 2f);
@@ -686,7 +688,7 @@ namespace Client.Main.Controls.UI.Game
             UiDrawHelper.DrawPanel(spriteBatch, repairRect, repairBg, repairBorder, Theme.BorderOuter);
 
             // Draw "Repair item" text for Repair
-            string repairText = "Repair item";
+            string repairText = UiLanguage.T("Repair item", "Sửa đồ");
             float scale = 0.4f;
             Vector2 textSize = _font.MeasureString(repairText) * scale;
             Vector2 textPos = new(repairRect.X + (repairRect.Width - textSize.X) / 2,
@@ -702,7 +704,7 @@ namespace Client.Main.Controls.UI.Game
             UiDrawHelper.DrawPanel(spriteBatch, repairAllRect, Theme.BgLight, repairAllBorder, Theme.BorderOuter);
 
             // Draw "Repair all" text for Repair All
-            string allText = "Repair all";
+            string allText = UiLanguage.T("Repair all", "Sửa tất cả");
             scale = 0.4f;
             textSize = _font.MeasureString(allText) * scale;
             textPos = new(repairAllRect.X + (repairAllRect.Width - textSize.X) / 2,

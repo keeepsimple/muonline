@@ -36,6 +36,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
         public CharacterRosterWindow() : base(new Point(WindowWidth, WindowHeight))
         {
             Title = "CHARACTERS";
+            TitleVi = "NHÂN VẬT";
             Align = ControlAlign.Right | ControlAlign.VerticalCenter;
             Margin = new Margin { Right = 34 };
         }
@@ -161,10 +162,10 @@ namespace Client.Main.Controls.UI.SelectCharacter
                 DrawSlot(sb, SelectedIndex, a);
 
             Rectangle footer = At(CardX + 4, FooterTop + 6, CardWidth - 160, 38);
-            OrnateDraw.TextLeft(sb, $"{_slots.Count} / {MaxSlots} characters", footer, 12.5f, OrnateStyle.TextMuted, a);
+            OrnateDraw.TextLeft(sb, UiLanguage.T($"{_slots.Count} / {MaxSlots} characters", $"{_slots.Count} / {MaxSlots} nhân vật"), footer, 12.5f, OrnateStyle.TextMuted, a);
 
             var deleteState = new WidgetState(Clicks.IsHover(HitDelete), Clicks.IsPressed(HitDelete), Disabled: !HasSelection || Busy);
-            OrnateWidgets.Button(sb, DeleteBounds, "Delete", deleteState, a);
+            OrnateWidgets.Button(sb, DeleteBounds, UiLanguage.T("Delete", "Xóa"), deleteState, a);
         }
 
         private void DrawSlot(SpriteBatch sb, int index, float a)
@@ -176,7 +177,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
             {
                 Rectangle emptySocket = OrnateWidgets.Card(sb, card, new WidgetState(Hover: hover), a * (hover ? 0.95f : 0.7f));
                 OrnateWidgets.SocketEmblem(sb, "create", emptySocket, a * (hover ? 1f : 0.55f));
-                OrnateDraw.TextLeft(sb, "Create Character", TextArea(card, emptySocket), 15f,
+                OrnateDraw.TextLeft(sb, UiLanguage.T("Create Character", "Tạo nhân vật"), TextArea(card, emptySocket), 15f,
                     hover ? OrnateStyle.Gold : OrnateStyle.TextMuted, a);
                 return;
             }
@@ -190,9 +191,9 @@ namespace Client.Main.Controls.UI.SelectCharacter
             Rectangle nameLine = new(text.X, card.Y + 6, text.Width, card.Height / 2 - 4);
             Rectangle classLine = new(text.X, card.Center.Y + 1, text.Width, card.Height / 2 - 6);
             OrnateDraw.TextLeft(sb, slot.Name, nameLine, 17f, selected ? OrnateStyle.Gold : OrnateStyle.TextLight, a, bold: true);
-            OrnateDraw.TextLeft(sb, CharacterClassDatabase.GetClassName(slot.Class), classLine, 12.5f,
+            OrnateDraw.TextLeft(sb, UiLanguage.Name(CharacterClassDatabase.GetClassName(slot.Class)), classLine, 12.5f,
                 selected ? OrnateStyle.GoldDim : OrnateStyle.TextMuted, a);
-            OrnateDraw.TextRight(sb, $"Lv. {slot.Level}", new Rectangle(text.X, card.Y, text.Width - 6, card.Height), 14f,
+            OrnateDraw.TextRight(sb, UiLanguage.T($"Lv. {slot.Level}", $"Cấp {slot.Level}"), new Rectangle(text.X, card.Y, text.Width - 6, card.Height), 14f,
                 selected ? Color.White : OrnateStyle.GoldDim, a, bold: selected);
         }
 

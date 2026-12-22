@@ -1,3 +1,4 @@
+using Client.Main.Core.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -47,6 +48,12 @@ namespace Client.Main.Controls.UI.Loading
 
         /// <summary>Small caption above <see cref="Title"/>.</summary>
         public string Subtitle { get; set; } = "Entering";
+
+        /// <summary>Vietnamese <see cref="Subtitle"/>; null shows <see cref="Subtitle"/>.</summary>
+        public string SubtitleVi { get; set; } = "Đang vào";
+
+        /// <summary>Vietnamese <see cref="Title"/> for a fixed title; null shows <see cref="Title"/>.</summary>
+        public string TitleVi { get; set; }
 
         public bool ShowStats { get; set; }
         public string SizeText { get; set; } = string.Empty;
@@ -179,16 +186,18 @@ namespace Client.Main.Controls.UI.Loading
 
         private void DrawTitle(SpriteBatch sb, int barY, float a)
         {
-            if (string.IsNullOrEmpty(Title))
+            string title = UiLanguage.Vietnamese && TitleVi != null ? TitleVi : Title;
+            if (string.IsNullOrEmpty(title))
                 return;
+            string subtitle = UiLanguage.Vietnamese && SubtitleVi != null ? SubtitleVi : Subtitle;
 
             // Slides up slightly while fading in.
             float rise = (1f - a) * 12f;
             int x = 64;
             int y = barY - 116 + (int)rise;
-            OrnateDraw.Text(sb, Subtitle?.ToUpperInvariant(), new Vector2(x + 2, y), 12.5f, OrnateStyle.GoldDim, a);
-            OrnateDraw.Text(sb, Title, new Vector2(x, y + 16), 32f, OrnateStyle.Gold, a, bold: true);
-            float titleWidth = OrnateDraw.Measure(Title, 32f).X;
+            OrnateDraw.Text(sb, subtitle?.ToUpperInvariant(), new Vector2(x + 2, y), 12.5f, OrnateStyle.GoldDim, a);
+            OrnateDraw.Text(sb, title, new Vector2(x, y + 16), 32f, OrnateStyle.Gold, a, bold: true);
+            float titleWidth = OrnateDraw.Measure(title, 32f).X;
             OrnateDraw.Divider(sb, new Rectangle(x - 30, y + 54, (int)titleWidth + 120, 22), a);
         }
 
@@ -304,11 +313,12 @@ namespace Client.Main.Controls.UI.Loading
             // Tip with a cross-fade at each change.
             float phase = _time % TipSeconds;
             float tipAlpha = MathHelper.Clamp(Math.Min(phase, TipSeconds - phase) / 0.5f, 0f, 1f) * a;
-            string tip = LoadingArt.Tips[(_firstTip + (int)(_time / TipSeconds)) % LoadingArt.Tips.Count];
+            string tip = LoadingArt.Tip((_firstTip + (int)(_time / TipSeconds)) % LoadingArt.Tips.Count);
             Vector2 tipSize = OrnateDraw.Measure(tip, 13f);
-            Vector2 labelSize = OrnateDraw.Measure("TIP", 13f);
+            string tipLabel = UiLanguage.T("TIP", "MẸO");
+            Vector2 labelSize = OrnateDraw.Measure(tipLabel, 13f);
             float start = row.Center.X - (tipSize.X + labelSize.X + 10) / 2f;
-            OrnateDraw.Text(sb, "TIP", new Vector2(start, row.Y), 13f, OrnateStyle.Gold, tipAlpha, bold: true);
+            OrnateDraw.Text(sb, tipLabel, new Vector2(start, row.Y), 13f, OrnateStyle.Gold, tipAlpha, bold: true);
             OrnateDraw.Text(sb, tip, new Vector2(start + labelSize.X + 10, row.Y), 13f, OrnateStyle.TextLight, tipAlpha);
         }
     }

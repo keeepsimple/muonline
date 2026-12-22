@@ -145,7 +145,7 @@ namespace Client.Main.Controls.UI.Game.Map
 
         private void RefreshData()
         {
-            _mapName = MapDatabase.GetMapName(_characterState.MapId);
+            _mapName = UiLanguage.Name(MapDatabase.GetMapName(_characterState.MapId));
         }
 
         private void DrawBar(SpriteBatch spriteBatch)

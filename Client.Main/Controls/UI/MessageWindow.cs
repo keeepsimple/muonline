@@ -1,5 +1,6 @@
 ﻿using Client.Main.Models;
 using Client.Main.Controllers;
+using Client.Main.Core.Utilities;
 using Client.Main.Helpers;
 using Client.Main.Controls.UI.Common;
 using Client.Main.Controls.UI.Game.Common;
@@ -166,7 +167,7 @@ namespace Client.Main.Controls.UI
                     SpriteFont font = GraphicsManager.GetUiFont(12f, out float scale) ?? GraphicsManager.Instance.Font;
                     if (font != null)
                     {
-                        const string text = "OK";
+                        string text = UiLanguage.T("OK", "Đồng ý");
                         Vector2 size = font.MeasureString(text) * scale;
                         Vector2 position = new(button.X + (button.Width - size.X) * 0.5f,
                             button.Y + (button.Height - size.Y) * 0.5f);
@@ -195,7 +196,7 @@ namespace Client.Main.Controls.UI
                 if (_okButton != null)
                 {
                     var state = new WidgetState(_okButton.IsMouseOver, _okButton.IsMouseOver && _okButton.IsMousePressed);
-                    OrnateWidgets.Button(sprite, _okButton.DisplayRectangle, "OK", state, 1f);
+                    OrnateWidgets.Button(sprite, _okButton.DisplayRectangle, UiLanguage.T("OK", "Đồng ý"), state, 1f);
                 }
             }
         }

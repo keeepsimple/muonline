@@ -640,7 +640,7 @@ namespace Client.Main.Core.Client
                     case ScopeObjectType.Monster:
                         var npcObject = (NpcScopeObject)scopeObject;
                         // Use NpcDatabase primarily
-                        name = NpcDatabase.GetNpcName(npcObject.TypeNumber);
+                        name = UiLanguage.Name(NpcDatabase.GetNpcName(npcObject.TypeNumber));
                         // Fallback to Name property if DB fails but Name exists (though unlikely needed now)
                         if (name.StartsWith("Unknown") && !string.IsNullOrWhiteSpace(npcObject.Name))
                         {
@@ -648,7 +648,7 @@ namespace Client.Main.Core.Client
                         }
                         return true;
                     case ScopeObjectType.Item:
-                        name = ((ItemScopeObject)scopeObject).ItemDescription;
+                        name = UiLanguage.Name(((ItemScopeObject)scopeObject).ItemDescription);
                         return true;
                     case ScopeObjectType.Money:
                         name = $"Zen ({((MoneyScopeObject)scopeObject).Amount})";

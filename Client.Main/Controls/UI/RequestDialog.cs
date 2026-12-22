@@ -10,6 +10,7 @@ using System.Text;
 using Client.Main.Controls.UI.Common;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controllers;
+using Client.Main.Core.Utilities;
 
 namespace Client.Main.Controls.UI
 {
@@ -112,7 +113,7 @@ namespace Client.Main.Controls.UI
             Controls.Add(_label);
 
             _acceptButton = MakeButton(
-                text: "Accept",
+                text: "Accept", textVi: "Đồng ý",
                 bg: Theme.BgDarkest,
                 bgH: Color.Lerp(Theme.BgLight, Theme.AccentDim, 0.35f),
                 bgP: Color.Lerp(Theme.BgDarkest, Theme.AccentDim, 0.55f),
@@ -124,7 +125,7 @@ namespace Client.Main.Controls.UI
             Controls.Add(_acceptButton);
 
             _rejectButton = MakeButton(
-                text: "Reject",
+                text: "Reject", textVi: "Từ chối",
                 bg: Theme.BgDarkest,
                 bgH: Color.Lerp(Theme.BgLight, Theme.Danger, 0.25f),
                 bgP: Color.Lerp(Theme.BgDarkest, Theme.Danger, 0.45f),
@@ -148,6 +149,7 @@ namespace Client.Main.Controls.UI
             if (!string.IsNullOrWhiteSpace(acceptText) && !_acceptButton.Text.Equals(acceptText, StringComparison.Ordinal))
             {
                 _acceptButton.Text = acceptText;
+                _acceptButton.TextVi = null;
                 AdjustButtonSize(_acceptButton);
                 layoutNeedsUpdate = true;
             }
@@ -155,6 +157,7 @@ namespace Client.Main.Controls.UI
             if (!string.IsNullOrWhiteSpace(rejectText) && !_rejectButton.Text.Equals(rejectText, StringComparison.Ordinal))
             {
                 _rejectButton.Text = rejectText;
+                _rejectButton.TextVi = null;
                 AdjustButtonSize(_rejectButton);
                 layoutNeedsUpdate = true;
             }
@@ -174,7 +177,7 @@ namespace Client.Main.Controls.UI
             }
 
             float scale = button.FontSize / Constants.BASE_FONT_SIZE;
-            float width = font.MeasureString(button.Text ?? string.Empty).X * scale;
+            float width = font.MeasureString((UiLanguage.Vietnamese ? button.TextVi : null) ?? button.Text ?? string.Empty).X * scale;
             int paddedWidth = (int)Math.Ceiling(width) + 24;
             int height = button.ViewSize.Y;
             int finalWidth = Math.Max(paddedWidth, button.ViewSize.X);
@@ -186,6 +189,7 @@ namespace Client.Main.Controls.UI
         {
             _infoOnly = true;
             _acceptButton.Text = "OK";
+            _acceptButton.TextVi = "Đồng ý";
             AdjustButtonSize(_acceptButton);
             _rejectButton.Visible = false;
             AdjustSizeAndLayout();
@@ -265,13 +269,14 @@ namespace Client.Main.Controls.UI
             _label.Text = sb.ToString();
         }
 
-        private static ButtonControl MakeButton(string text,
+        private static ButtonControl MakeButton(string text, string textVi,
                                                 Color bg, Color bgH, Color bgP,
                                                 Color border,
                                                 Color textColor, Color hoverTextColor, Color disabledTextColor)
             => new ButtonControl
             {
                 Text = text,
+                TextVi = textVi,
                 FontSize = 12f,
                 ViewSize = new Point(70, 30),
                 ControlSize = new Point(70, 30),

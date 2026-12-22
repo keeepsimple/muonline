@@ -4,6 +4,7 @@ using Client.Main.Controllers;
 using Client.Main.Controls.UI;
 using Client.Main.Controls.UI.Common;
 using Client.Main.Controls.UI.Game.Common;
+using Client.Main.Core.Utilities;
 using Client.Main.Helpers;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
@@ -151,8 +152,16 @@ namespace Client.Main.Controls.UI.Game
             _closePressed = false;
         }
 
+        private int _languageVersion;
+
         private void EnsureStaticSurface()
         {
+            if (_languageVersion != UiLanguage.Version)
+            {
+                _languageVersion = UiLanguage.Version;
+                _staticSurfaceDirty = true;
+            }
+
             if (!_staticSurfaceDirty && _staticSurface != null && !_staticSurface.IsDisposed)
             {
                 return;
@@ -203,7 +212,7 @@ namespace Client.Main.Controls.UI.Game
             float y = rect.Y + 20;
 
             // Title
-            string title = _chaosCastleKills == null ? "BLOOD CASTLE RESULT" : "CHAOS CASTLE RESULT";
+            string title = _chaosCastleKills == null ? UiLanguage.T("BLOOD CASTLE RESULT", "KẾT QUẢ HUYẾT LÂU") : UiLanguage.T("CHAOS CASTLE RESULT", "KẾT QUẢ HỖN NGUYÊN LÂU");
             Vector2 titleSize = _font.MeasureString(title) * FONT_SCALE_TITLE;
             float titleX = rect.X + (rect.Width - titleSize.X) / 2f;
             DrawTextWithShadow(sb, _font, title, titleX, y, FONT_SCALE_TITLE, Theme.TextWhite);
@@ -211,10 +220,10 @@ namespace Client.Main.Controls.UI.Game
 
             // Success/Failure message
             Color resultColor = _success ? Theme.Success : Theme.Failure;
-            string line1 = _success ? "Mission Complete!" : "Mission Failed!";
+            string line1 = _success ? UiLanguage.T("Mission Complete!", "Hoàn thành nhiệm vụ!") : UiLanguage.T("Mission Failed!", "Nhiệm vụ thất bại!");
             string line2 = _chaosCastleKills != null
-                ? (_success ? "You are the last one standing." : "You did not survive the Chaos Castle.")
-                : (_success ? "You have successfully protected the Saint." : "The Saint has been slain.");
+                ? (_success ? UiLanguage.T("You are the last one standing.", "Bạn là người sống sót cuối cùng.") : UiLanguage.T("You did not survive the Chaos Castle.", "Bạn không sống sót qua Hỗn Nguyên Lâu."))
+                : (_success ? UiLanguage.T("You have successfully protected the Saint.", "Bạn đã bảo vệ Thánh nhân thành công.") : UiLanguage.T("The Saint has been slain.", "Thánh nhân đã bị sát hại."));
 
             Vector2 line1Size = _font.MeasureString(line1) * FONT_SCALE_BODY;
             float line1X = rect.X + (rect.Width - line1Size.X) / 2f;
@@ -227,7 +236,7 @@ namespace Client.Main.Controls.UI.Game
             y += line2Size.Y + 20;
 
             // Experience
-            string expText = $"Experience Gained: {_experience:N0}";
+            string expText = UiLanguage.Vietnamese ? $"Kinh nghiệm nhận được: {_experience:N0}" : $"Experience Gained: {_experience:N0}";
             Vector2 expSize = _font.MeasureString(expText) * FONT_SCALE_BODY;
             float expX = rect.X + (rect.Width - expSize.X) / 2f;
             DrawTextWithShadow(sb, _font, expText, expX, y, FONT_SCALE_BODY, Theme.ExpColor);
@@ -236,7 +245,7 @@ namespace Client.Main.Controls.UI.Game
             // Zen (only on success)
             if (_success && _chaosCastleKills == null)
             {
-                string zenText = $"Zen Gained: {_zen:N0}";
+                string zenText = UiLanguage.Vietnamese ? $"Zen nhận được: {_zen:N0}" : $"Zen Gained: {_zen:N0}";
                 Vector2 zenSize = _font.MeasureString(zenText) * FONT_SCALE_BODY;
                 float zenX = rect.X + (rect.Width - zenSize.X) / 2f;
                 DrawTextWithShadow(sb, _font, zenText, zenX, y, FONT_SCALE_BODY, Theme.ZenColor);
@@ -245,8 +254,8 @@ namespace Client.Main.Controls.UI.Game
 
             // Score
             string scoreText = _chaosCastleKills is { } kills
-                ? $"Monsters killed: {kills.Monsters:N0}   Players killed: {kills.Players:N0}"
-                : $"Score: {_score:N0}";
+                ? (UiLanguage.Vietnamese ? $"Quái đã giết: {kills.Monsters:N0}   Người chơi đã giết: {kills.Players:N0}" : $"Monsters killed: {kills.Monsters:N0}   Players killed: {kills.Players:N0}")
+                : (UiLanguage.Vietnamese ? $"Điểm: {_score:N0}" : $"Score: {_score:N0}");
             Vector2 scoreSize = _font.MeasureString(scoreText) * FONT_SCALE_BODY;
             float scoreX = rect.X + (rect.Width - scoreSize.X) / 2f;
             DrawTextWithShadow(sb, _font, scoreText, scoreX, y, FONT_SCALE_BODY, Theme.ScoreColor);

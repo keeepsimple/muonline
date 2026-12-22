@@ -1,4 +1,5 @@
 ﻿using Client.Main.Controllers;
+using Client.Main.Core.Utilities;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -28,6 +29,8 @@ namespace Client.Main.Controls.UI
         private string _text;
         private object[] _textArgs = Array.Empty<object>();
         private string _renderedText;
+        private string _textVi;
+        private int _languageVersion;
         private float _fontSize = 12f;
         private float _scaleFactor;
         private Vector2 _baseTextSize;
@@ -67,6 +70,26 @@ namespace Client.Main.Controls.UI
                 }
             }
         }
+
+        /// <summary>
+        /// Vietnamese text of a fixed label, shown instead of <see cref="Text"/> while the interface language is Vietnamese.
+        /// Null: always show <see cref="Text"/>. Not for text that is a player name or chat.
+        /// </summary>
+        public string TextVi
+        {
+            get => _textVi;
+            set
+            {
+                if (_textVi != value)
+                {
+                    _textVi = value;
+                    OnChangeText();
+                }
+            }
+        }
+
+        /// <summary>The text (before formatting) in the current interface language.</summary>
+        public string DisplayText => UiLanguage.Vietnamese && _textVi != null ? _textVi : Text;
 
         /// <summary>
         /// Format arguments.
@@ -131,6 +154,9 @@ namespace Client.Main.Controls.UI
         // Methods
         public override void Draw(GameTime gameTime)
         {
+            if (Visible && _textVi != null && _languageVersion != UiLanguage.Version)
+                OnChangeText();
+
             if (!Visible || string.IsNullOrEmpty(_renderedText) || _renderFont == null)
                 return;
 
@@ -229,7 +255,9 @@ namespace Client.Main.Controls.UI
 
         private void OnChangeText()
         {
-            if (string.IsNullOrEmpty(Text) || GraphicsManager.Instance?.Font == null)
+            _languageVersion = UiLanguage.Version;
+            string text = DisplayText;
+            if (string.IsNullOrEmpty(text) || GraphicsManager.Instance?.Font == null)
             {
                 _renderedText = string.Empty;
                 _baseTextSize = Vector2.Zero;
@@ -237,7 +265,7 @@ namespace Client.Main.Controls.UI
                 return;
             }
 
-            _renderedText = SafeFormat(Text, TextArgs).Normalize(NormalizationForm.FormC);
+            _renderedText = SafeFormat(text, TextArgs).Normalize(NormalizationForm.FormC);
             _renderFont = GraphicsManager.GetUiFont(FontSize, out _scaleFactor);
 
             _baseTextSize = _renderFont.MeasureString(_renderedText) * _scaleFactor;

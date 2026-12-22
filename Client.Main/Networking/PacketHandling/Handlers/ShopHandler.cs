@@ -68,7 +68,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             _characterState.RemoveInventoryItem(slot);
             MuGame.ScheduleOnMainThread(() =>
                 (MuGame.Instance?.ActiveScene as GameScene)?.ChatLog?.AddMessage(
-                    "System", $"Your shop item was sold to {buyer}.", Models.MessageType.Info));
+                    "System", UiLanguage.T($"Your shop item was sold to {buyer}.", $"Vật phẩm trong cửa hàng của bạn đã được bán cho {buyer}."), Models.MessageType.Info));
             return Task.CompletedTask;
         }
 
@@ -114,7 +114,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 return Task.CompletedTask;
             }
             if (data[4] == 1) _characterState.SetPlayerShopOpen(true);
-            else MuGame.ScheduleOnMainThread(() => RequestDialog.ShowInfo("The server rejected opening your shop."));
+            else MuGame.ScheduleOnMainThread(() => RequestDialog.ShowInfo(UiLanguage.T("The server rejected opening your shop.", "Máy chủ đã từ chối mở cửa hàng của bạn.")));
             return Task.CompletedTask;
         }
 
@@ -142,7 +142,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             if (!PlayerShopListParser.TryParse(packet.Span, _targetVersion == TargetProtocolVersion.Season6, out var shop))
             {
                 _logger.LogWarning("Invalid or unsupported player shop list ({Length} bytes).", packet.Length);
-                MuGame.ScheduleOnMainThread(() => RequestDialog.ShowInfo("Could not read the player shop offer."));
+                MuGame.ScheduleOnMainThread(() => RequestDialog.ShowInfo(UiLanguage.T("Could not read the player shop offer.", "Không đọc được mặt hàng của cửa hàng người chơi.")));
                 return Task.CompletedTask;
             }
 
@@ -184,7 +184,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             if (!PlayerShopBuyResultParser.TryParse(packet.Span, _targetVersion == TargetProtocolVersion.Season6, out var result))
             {
                 _logger.LogWarning("Invalid player shop purchase response ({Length} bytes).", packet.Length);
-                MuGame.ScheduleOnMainThread(() => RequestDialog.ShowInfo("Could not read the purchase response. Check your inventory before trying again."));
+                MuGame.ScheduleOnMainThread(() => RequestDialog.ShowInfo(UiLanguage.T("Could not read the purchase response. Check your inventory before trying again.", "Không đọc được phản hồi mua hàng. Hãy kiểm tra túi đồ trước khi thử lại.")));
                 return Task.CompletedTask;
             }
 
@@ -195,7 +195,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             {
                 (MuGame.Instance?.ActiveScene as GameScene)?.PlayerShop?.PurchaseFinished(result.SellerId, result.Success);
                 if (!result.Success)
-                    RequestDialog.ShowInfo($"Purchase failed (server result {result.Result}).");
+                    RequestDialog.ShowInfo(UiLanguage.T($"Purchase failed (server result {result.Result}).", $"Mua hàng thất bại (kết quả máy chủ {result.Result})."));
             });
             return Task.CompletedTask;
         }
@@ -486,16 +486,16 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                     var scene = MuGame.Instance?.ActiveScene as GameScene;
                     string msg = res.Result switch
                     {
-                        ItemCraftingResult.CraftingResult.Success => "Mix succeeded.",
-                        ItemCraftingResult.CraftingResult.Failed => "Mix failed.",
-                        ItemCraftingResult.CraftingResult.NotEnoughMoney => "Not enough Zen.",
-                        ItemCraftingResult.CraftingResult.TooManyItems => "Too many items in mix box.",
-                        ItemCraftingResult.CraftingResult.CharacterLevelTooLow => "Character level too low.",
-                        ItemCraftingResult.CraftingResult.LackingMixItems => "Missing required items.",
-                        ItemCraftingResult.CraftingResult.IncorrectMixItems => "Incorrect mix items.",
-                        ItemCraftingResult.CraftingResult.InvalidItemLevel => "Invalid item level.",
-                        ItemCraftingResult.CraftingResult.CharacterClassTooLow => "Character class too low.",
-                        _ => $"Mix result: {res.Result}"
+                        ItemCraftingResult.CraftingResult.Success => UiLanguage.T("Mix succeeded.", "Ghép thành công."),
+                        ItemCraftingResult.CraftingResult.Failed => UiLanguage.T("Mix failed.", "Ghép thất bại."),
+                        ItemCraftingResult.CraftingResult.NotEnoughMoney => UiLanguage.T("Not enough Zen.", "Không đủ Zen."),
+                        ItemCraftingResult.CraftingResult.TooManyItems => UiLanguage.T("Too many items in mix box.", "Quá nhiều vật phẩm trong ô ghép."),
+                        ItemCraftingResult.CraftingResult.CharacterLevelTooLow => UiLanguage.T("Character level too low.", "Cấp nhân vật quá thấp."),
+                        ItemCraftingResult.CraftingResult.LackingMixItems => UiLanguage.T("Missing required items.", "Thiếu vật phẩm cần thiết."),
+                        ItemCraftingResult.CraftingResult.IncorrectMixItems => UiLanguage.T("Incorrect mix items.", "Vật phẩm ghép không đúng."),
+                        ItemCraftingResult.CraftingResult.InvalidItemLevel => UiLanguage.T("Invalid item level.", "Cấp vật phẩm không hợp lệ."),
+                        ItemCraftingResult.CraftingResult.CharacterClassTooLow => UiLanguage.T("Character class too low.", "Nghề của nhân vật chưa đủ cấp."),
+                        _ => UiLanguage.T($"Mix result: {res.Result}", $"Kết quả ghép: {res.Result}")
                     };
 
                     scene?.ChatLog?.AddMessage("System", msg, Client.Main.Models.MessageType.System);
@@ -545,7 +545,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                         string reason = ChatMessageHandler.TryGetRecentBlueSystemMessage(2000);
                         if (string.IsNullOrWhiteSpace(reason))
                         {
-                            reason = "Purchase failed. Please check Zen or space.";
+                            reason = UiLanguage.T("Purchase failed. Please check Zen or space.", "Mua hàng thất bại. Hãy kiểm tra Zen hoặc chỗ trống.");
                         }
                         RequestDialog.ShowInfo(reason);
                     });

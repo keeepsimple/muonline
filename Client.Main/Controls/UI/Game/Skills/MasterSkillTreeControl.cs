@@ -57,7 +57,7 @@ namespace Client.Main.Controls.UI.Game.Skills
             sb.Draw(pixel, rect, BackgroundColor * Alpha);
 
             // Title
-            var title = "Master Skill Tree";
+            var title = UiLanguage.T("Master Skill Tree", "Cây kỹ năng Master");
             var tsz = _font.MeasureString(title) * 0.7f;
             sb.DrawString(_font, title, new Vector2(rect.Center.X - tsz.X / 2, rect.Y + 8),
                 ModernHudTheme.TextGold * Alpha, 0f, Vector2.Zero, 0.7f, SpriteEffects.None, 0f);
@@ -87,10 +87,11 @@ namespace Client.Main.Controls.UI.Game.Skills
                 sb.Draw(pixel, nodeRect, bg * Alpha);
                 sb.Draw(pixel, new Rectangle(nodeRect.X, nodeRect.Y, nodeRect.Width, 1), ModernHudTheme.AccentDim * Alpha);
 
-                var nameSize = _font.MeasureString(node.Name) * 0.35f;
+                string nodeName = UiLanguage.Name(node.Name);
+                var nameSize = _font.MeasureString(nodeName) * 0.35f;
                 float nx = nodeRect.X + (nodeRect.Width - nameSize.X) / 2f;
                 float ny = nodeRect.Y + (nodeRect.Height - nameSize.Y) / 2f;
-                sb.DrawString(_font, node.Name, new Vector2(nx, ny), ModernHudTheme.TextWhite * Alpha, 0f, Vector2.Zero, 0.35f, SpriteEffects.None, 0f);
+                sb.DrawString(_font, nodeName, new Vector2(nx, ny), ModernHudTheme.TextWhite * Alpha, 0f, Vector2.Zero, 0.35f, SpriteEffects.None, 0f);
             }
         }
 

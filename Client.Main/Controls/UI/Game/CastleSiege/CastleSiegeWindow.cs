@@ -53,8 +53,8 @@ namespace Client.Main.Controls.UI.Game.CastleSiege
 
         private static CastleSiegeManager? Siege => MuGame.Network?.GetCastleSiegeManager();
 
-        protected override string Title => "CASTLE SIEGE";
-        protected override string? Subtitle => Siege is { HasStatus: true } s ? GetStateName(s.State) : "Loading...";
+        protected override string Title => UiLanguage.T("CASTLE SIEGE", "CÔNG THÀNH");
+        protected override string? Subtitle => Siege is { HasStatus: true } s ? GetStateName(s.State) : UiLanguage.T("Loading...", "Đang tải...");
 
         public override void Show()
         {
@@ -94,10 +94,10 @@ namespace Client.Main.Controls.UI.Game.CastleSiege
             bool registered = siege?.IsRegistered == true;
             return new List<ButtonSpec>(4)
             {
-                new("REGISTER", !known || (state == SiegeState.RegisterGuild && !registered), ModernHudTheme.Accent, ConfirmRegister),
-                new("SIGN OF LORD", !known || (state == SiegeState.RegisterMark && registered), ModernHudTheme.Accent, RegisterSign),
-                new("GIVE UP", !known || (state == SiegeState.RegisterGuild && registered), ModernHudTheme.Danger, ConfirmGiveUp),
-                new("REFRESH", true, ModernHudTheme.Accent, RequestData),
+                new(UiLanguage.T("REGISTER", "ĐĂNG KÝ"), !known || (state == SiegeState.RegisterGuild && !registered), ModernHudTheme.Accent, ConfirmRegister),
+                new(UiLanguage.T("SIGN OF LORD", "DẤU CHÚA"), !known || (state == SiegeState.RegisterMark && registered), ModernHudTheme.Accent, RegisterSign),
+                new(UiLanguage.T("GIVE UP", "BỎ CUỘC"), !known || (state == SiegeState.RegisterGuild && registered), ModernHudTheme.Danger, ConfirmGiveUp),
+                new(UiLanguage.T("REFRESH", "LÀM MỚI"), true, ModernHudTheme.Accent, RequestData),
             };
         }
 
@@ -108,11 +108,11 @@ namespace Client.Main.Controls.UI.Game.CastleSiege
         }
 
         private static void ConfirmRegister()
-            => RequestDialog.Show("Register your guild for the next Castle Siege?",
+            => RequestDialog.Show(UiLanguage.T("Register your guild for the next Castle Siege?", "Đăng ký bang hội cho trận Công thành tiếp theo?"),
                 onAccept: () => _ = MuGame.Network?.GetCastleSiegeService()?.SendRegisterGuildAsync());
 
         private static void ConfirmGiveUp()
-            => RequestDialog.Show("Give up your guild's Castle Siege registration? Registered Signs of Lord are lost.",
+            => RequestDialog.Show(UiLanguage.T("Give up your guild's Castle Siege registration? Registered Signs of Lord are lost.", "Hủy đăng ký Công thành của bang hội? Các Dấu Chúa đã đăng ký sẽ mất."),
                 onAccept: () => _ = MuGame.Network?.GetCastleSiegeService()?.SendUnregisterGuildAsync());
 
         private static void RegisterSign()
@@ -131,7 +131,7 @@ namespace Client.Main.Controls.UI.Game.CastleSiege
                 return;
             }
 
-            RequestDialog.ShowInfo("You have no Sign of Lord in your inventory.");
+            RequestDialog.ShowInfo(UiLanguage.T("You have no Sign of Lord in your inventory.", "Bạn không có Dấu Chúa trong túi đồ."));
         }
 
         // ─────────────────────────────── Update ───────────────────────────────
@@ -186,20 +186,22 @@ namespace Client.Main.Controls.UI.Game.CastleSiege
             var info = Translate(new Rectangle(Pad, InfoY, Width - Pad * 2, InfoRows * InfoRowHeight + 4));
             PlayerShopUi.DrawPanel(sb, info, ModernHudTheme.BgDarkest, Alpha);
             float y = info.Y + 4;
-            string owner = string.IsNullOrEmpty(siege.OwnerGuild) ? "None"
+            string owner = string.IsNullOrEmpty(siege.OwnerGuild) ? UiLanguage.T("None", "Không")
                 : string.IsNullOrEmpty(siege.OwnerGuildMaster) ? siege.OwnerGuild : $"{siege.OwnerGuild} ({siege.OwnerGuildMaster})";
-            DrawInfo(sb, info, ref y, "Castle owner", owner, ModernHudTheme.TextGold);
-            DrawInfo(sb, info, ref y, "Current period", siege.HasStatus ? GetStateName(siege.State) : "-", ModernHudTheme.TextWhite);
-            DrawInfo(sb, info, ref y, "Period", siege.HasStatus ? $"{FormatDate(siege.StateStart)} - {FormatDate(siege.StateEnd)}" : "-", ModernHudTheme.TextWhite);
-            DrawInfo(sb, info, ref y, "Siege battle", siege.HasStatus ? FormatDate(siege.SiegeStart) : "-", ModernHudTheme.TextWhite);
-            DrawInfo(sb, info, ref y, "Time left", siege.HasStatus ? FormatTime(siege.Remaining) : "-", ModernHudTheme.TextWhite);
+            DrawInfo(sb, info, ref y, UiLanguage.T("Castle owner", "Chủ thành"), owner, ModernHudTheme.TextGold);
+            DrawInfo(sb, info, ref y, UiLanguage.T("Current period", "Giai đoạn hiện tại"), siege.HasStatus ? GetStateName(siege.State) : "-", ModernHudTheme.TextWhite);
+            DrawInfo(sb, info, ref y, UiLanguage.T("Period", "Thời gian"), siege.HasStatus ? $"{FormatDate(siege.StateStart)} - {FormatDate(siege.StateEnd)}" : "-", ModernHudTheme.TextWhite);
+            DrawInfo(sb, info, ref y, UiLanguage.T("Siege battle", "Trận công thành"), siege.HasStatus ? FormatDate(siege.SiegeStart) : "-", ModernHudTheme.TextWhite);
+            DrawInfo(sb, info, ref y, UiLanguage.T("Time left", "Còn lại"), siege.HasStatus ? FormatTime(siege.Remaining) : "-", ModernHudTheme.TextWhite);
             string own = siege.IsRegistered switch
             {
-                true => $"{siege.RegisteredGuildName}: rank {siege.RegistrationRank}, {siege.Marks} mark(s)",
-                false => "Not registered",
+                true => UiLanguage.Vietnamese
+                    ? $"{siege.RegisteredGuildName}: hạng {siege.RegistrationRank}, {siege.Marks} dấu"
+                    : $"{siege.RegisteredGuildName}: rank {siege.RegistrationRank}, {siege.Marks} mark(s)",
+                false => UiLanguage.T("Not registered", "Chưa đăng ký"),
                 _ => "-",
             };
-            DrawInfo(sb, info, ref y, "Your guild", own, siege.IsRegistered == true ? ModernHudTheme.Success : ModernHudTheme.TextGray);
+            DrawInfo(sb, info, ref y, UiLanguage.T("Your guild", "Bang hội bạn"), own, siege.IsRegistered == true ? ModernHudTheme.Success : ModernHudTheme.TextGray);
 
             DrawList(sb, siege);
 
@@ -231,14 +233,14 @@ namespace Client.Main.Controls.UI.Game.CastleSiege
             bool participants = siege.Participants.Count > 0;
             int rankX = list.X + 8, nameX = list.X + 34, valueX = list.X + 190, extraX = list.Right - 80;
             PlayerShopUi.DrawText(sb, "#", new Vector2(rankX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
-            PlayerShopUi.DrawText(sb, participants ? "Participating guild" : "Registered guild", new Vector2(nameX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
-            PlayerShopUi.DrawText(sb, participants ? "Side" : "Marks", new Vector2(valueX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
-            PlayerShopUi.DrawText(sb, participants ? "Score" : "", new Vector2(extraX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
+            PlayerShopUi.DrawText(sb, participants ? UiLanguage.T("Participating guild", "Bang hội tham chiến") : UiLanguage.T("Registered guild", "Bang hội đã đăng ký"), new Vector2(nameX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
+            PlayerShopUi.DrawText(sb, participants ? UiLanguage.T("Side", "Phe") : UiLanguage.T("Marks", "Dấu"), new Vector2(valueX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
+            PlayerShopUi.DrawText(sb, participants ? UiLanguage.T("Score", "Điểm") : "", new Vector2(extraX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
 
             int total = ListCount();
             if (total == 0)
             {
-                PlayerShopUi.DrawTextCentered(sb, "No guild has registered yet.", new Rectangle(list.X, list.Y + list.Height / 2 - 8, list.Width, 16),
+                PlayerShopUi.DrawTextCentered(sb, UiLanguage.T("No guild has registered yet.", "Chưa có bang hội nào đăng ký."), new Rectangle(list.X, list.Y + list.Height / 2 - 8, list.Width, 16),
                     ModernHudTheme.TextGray, 12f, Alpha);
                 return;
             }
@@ -259,7 +261,7 @@ namespace Client.Main.Controls.UI.Game.CastleSiege
                 else
                 {
                     var g = siege.RegisteredGuilds[index];
-                    name = g.IsGivingUp ? g.Name + " (gave up)" : g.Name;
+                    name = g.IsGivingUp ? g.Name + UiLanguage.T(" (gave up)", " (đã bỏ)") : g.Name;
                     value = g.Marks.ToString("N0");
                 }
 
@@ -293,6 +295,6 @@ namespace Client.Main.Controls.UI.Game.CastleSiege
         internal static string FormatDate(DateTime date) => date == DateTime.MinValue ? "-" : date.ToString("MM/dd HH:mm");
 
         internal static string FormatTime(TimeSpan time)
-            => time.TotalDays >= 1 ? $"{(int)time.TotalDays}d {time.Hours:D2}:{time.Minutes:D2}" : $"{(int)time.TotalHours:D2}:{time.Minutes:D2}:{time.Seconds:D2}";
+            => time.TotalDays >= 1 ? $"{(int)time.TotalDays}{UiLanguage.T("d", " ngày")} {time.Hours:D2}:{time.Minutes:D2}" : $"{(int)time.TotalHours:D2}:{time.Minutes:D2}:{time.Seconds:D2}";
     }
 }

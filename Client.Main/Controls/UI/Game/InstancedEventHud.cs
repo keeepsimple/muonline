@@ -4,6 +4,7 @@ using Client.Main.Controllers;
 using Client.Main.Controls.UI.Common;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Inventory;
+using Client.Main.Core.Utilities;
 using Client.Main.Helpers;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
@@ -278,26 +279,28 @@ namespace Client.Main.Controls.UI.Game
             {
                 case InstancedEventMode.IllusionTemple:
                     bool allied = _myTeam == 0;
-                    lines.Add(("ILLUSION TEMPLE", gold));
+                    lines.Add((UiLanguage.T("ILLUSION TEMPLE", "ĐỀN ẢO ẢNH"), gold));
                     lines.Add((TimeText(), TimeColor()));
-                    lines.Add(($"Allied {_alliedPoints}  :  {_illusionPoints} Illusion", white));
-                    lines.Add(($"Your team: {(allied ? "Allied Forces" : "Illusion Forces")}", allied ? ModernHudTheme.SecondaryBright : ModernHudTheme.Danger));
-                    lines.Add(($"Relic: {RelicText()}   SP: {_skillPoints}", white));
+                    lines.Add((UiLanguage.Vietnamese ? $"Đồng Minh {_alliedPoints}  :  {_illusionPoints} Ảo Ảnh" : $"Allied {_alliedPoints}  :  {_illusionPoints} Illusion", white));
+                    lines.Add((UiLanguage.Vietnamese ? $"Đội của bạn: {(allied ? "Quân Đồng Minh" : "Quân Ảo Ảnh")}" : $"Your team: {(allied ? "Allied Forces" : "Illusion Forces")}", allied ? ModernHudTheme.SecondaryBright : ModernHudTheme.Danger));
+                    lines.Add((UiLanguage.Vietnamese ? $"Thánh vật: {RelicText()}   SP: {_skillPoints}" : $"Relic: {RelicText()}   SP: {_skillPoints}", white));
                     break;
 
                 case InstancedEventMode.Doppelganger:
                     lines.Add(("DOPPELGANGER", gold));
                     lines.Add((TimeText(), TimeColor()));
-                    lines.Add(($"Monsters passed: {_goalCount} / {_goalMax}", _goalMax > 0 && _goalCount * 2 >= _goalMax ? ModernHudTheme.Danger : white));
-                    lines.Add(("Defend the magic circle", ModernHudTheme.TextGray));
-                    lines.Add((_iceWalkerPosition >= 0 ? "Ice Walker appeared!" : string.Empty, ModernHudTheme.SecondaryBright));
+                    lines.Add((UiLanguage.Vietnamese ? $"Quái đã qua: {_goalCount} / {_goalMax}" : $"Monsters passed: {_goalCount} / {_goalMax}", _goalMax > 0 && _goalCount * 2 >= _goalMax ? ModernHudTheme.Danger : white));
+                    lines.Add((UiLanguage.T("Defend the magic circle", "Bảo vệ vòng tròn ma thuật"), ModernHudTheme.TextGray));
+                    lines.Add((_iceWalkerPosition >= 0 ? UiLanguage.T("Ice Walker appeared!", "Ice Walker xuất hiện!") : string.Empty, ModernHudTheme.SecondaryBright));
                     break;
 
                 case InstancedEventMode.EmpireGuardian:
-                    lines.Add((_day > 0 ? $"EMPIRE GUARDIAN  -  Day {_day}, Zone {_zone}" : "EMPIRE GUARDIAN", gold));
+                    lines.Add((_day > 0
+                        ? (UiLanguage.Vietnamese ? $"HỘ VỆ HOÀNG GIA  -  Ngày {_day}, Khu {_zone}" : $"EMPIRE GUARDIAN  -  Day {_day}, Zone {_zone}")
+                        : UiLanguage.T("EMPIRE GUARDIAN", "HỘ VỆ HOÀNG GIA"), gold));
                     lines.Add((TimerLabel(), ModernHudTheme.TextGray));
                     lines.Add((TimeText(), TimeColor()));
-                    lines.Add(($"Monsters: {_monsterCount}", white));
+                    lines.Add((UiLanguage.Vietnamese ? $"Quái: {_monsterCount}" : $"Monsters: {_monsterCount}", white));
                     break;
             }
 
@@ -329,17 +332,17 @@ namespace Client.Main.Controls.UI.Game
 
         private string TimerLabel() => _timerType switch
         {
-            0 => "Loot time",
-            1 => "Monsters appear in",
-            2 => "Time attack",
+            0 => UiLanguage.T("Loot time", "Thời gian nhặt đồ"),
+            1 => UiLanguage.T("Monsters appear in", "Quái xuất hiện sau"),
+            2 => UiLanguage.T("Time attack", "Đua thời gian"),
             _ => string.Empty,
         };
 
         private string RelicText()
         {
             if (_relicCarrierId == 0xFFFF) return "--";
-            if (_relicCarrierId == _ownId) return "You";
-            return _relicNameId == _relicCarrierId && _relicName.Length > 0 ? _relicName : "carried";
+            if (_relicCarrierId == _ownId) return UiLanguage.T("You", "Bạn");
+            return _relicNameId == _relicCarrierId && _relicName.Length > 0 ? _relicName : UiLanguage.T("carried", "đang mang");
         }
     }
 }

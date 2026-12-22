@@ -260,7 +260,7 @@ namespace Client.Main.Controls.UI.Game.Hud
         {
             if (_state.MasterLevelUpPoints == 0)
             {
-                AddChat("No master points available.");
+                AddChat(UiLanguage.T("No master points available.", "Không còn điểm Master."));
                 return;
             }
 
@@ -270,12 +270,13 @@ namespace Client.Main.Controls.UI.Game.Hud
             int level = GetLevel(skillId);
             if (level >= node.Entry.MaxLevel)
             {
-                AddChat("This skill is already at maximum level.");
+                AddChat(UiLanguage.T("This skill is already at maximum level.", "Kỹ năng này đã đạt cấp tối đa."));
                 return;
             }
             if (node.Entry.Required != 0 && GetLevel(node.Entry.Required) < 10)
             {
-                AddChat($"Requires {ServerMasterSkills.All.First(e => e.Number == node.Entry.Required).Name} at level 10.");
+                string reqSkill = UiLanguage.Name(ServerMasterSkills.All.First(e => e.Number == node.Entry.Required).Name);
+                AddChat(UiLanguage.Vietnamese ? $"Cần {reqSkill} ở cấp 10." : $"Requires {reqSkill} at level 10.");
                 return;
             }
 
@@ -289,8 +290,12 @@ namespace Client.Main.Controls.UI.Game.Hud
             if (method?.Invoke(svc, new object[] { skillId }) is Task request)
                 _ = request;
             else
-                AddChat("Master skill allocation is not available on this protocol.");
+                AddChat(UiLanguage.T("Master skill allocation is not available on this protocol.", "Giao thức này không hỗ trợ cộng điểm kỹ năng Master."));
         }
+
+        // The layout (or the editor) may rename a column: only the built-in English titles are translated.
+        private static string ColTitle(string title, string vi) =>
+            UiLanguage.Vietnamese && (title == "Common Skills" || title == "Specialty I" || title == "Specialty II") ? vi : title;
 
         private static void AddChat(string msg)
         {
@@ -353,27 +358,27 @@ namespace Client.Main.Controls.UI.Game.Hud
             var gold = ModernHudTheme.TextGold;
             var white = ModernHudTheme.TextWhite;
 
-            string cls = CharacterClassDatabase.GetClassName(_state.Class);
+            string cls = UiLanguage.Name(CharacterClassDatabase.GetClassName(_state.Class));
             DrawCentered(sb, font, cls, MasteryLayout.ClassNameCX, MasteryLayout.TitleTextY,
                          MasteryLayout.TitleFont, gold);
 
             float expPct = _state.MasterExperienceForNextLevel > 0
                 ? MathHelper.Clamp((float)(_state.MasterExperience / (double)_state.MasterExperienceForNextLevel) * 100f, 0f, 100f)
                 : 0f;
-            DrawCentered(sb, font, $"Level: {_state.MasterLevel}", MasteryLayout.Field1CX,
+            DrawCentered(sb, font, (UiLanguage.Vietnamese ? $"Cấp: {_state.MasterLevel}" : $"Level: {_state.MasterLevel}"), MasteryLayout.Field1CX,
                          MasteryLayout.FieldTextY, MasteryLayout.FieldFont, white);
-            DrawCentered(sb, font, $"Points: {_state.MasterLevelUpPoints}", MasteryLayout.Field2CX,
+            DrawCentered(sb, font, (UiLanguage.Vietnamese ? $"Điểm: {_state.MasterLevelUpPoints}" : $"Points: {_state.MasterLevelUpPoints}"), MasteryLayout.Field2CX,
                          MasteryLayout.FieldTextY, MasteryLayout.FieldFont, white);
             DrawCentered(sb, font, $"EXP: {expPct:0.00}%", MasteryLayout.Field3CX,
                          MasteryLayout.FieldTextY, MasteryLayout.FieldFont, white);
 
-            DrawCentered(sb, font, MasteryLayout.ColTitleLeft,
+            DrawCentered(sb, font, ColTitle(MasteryLayout.ColTitleLeft, "Kỹ năng chung"),
                          MasteryLayout.Col1X + MasteryLayout.ColW / 2f, MasteryLayout.ColHeaderY,
                          MasteryLayout.ColHeaderFont, white);
-            DrawCentered(sb, font, MasteryLayout.ColTitleMiddle,
+            DrawCentered(sb, font, ColTitle(MasteryLayout.ColTitleMiddle, "Chuyên môn I"),
                          MasteryLayout.Col2X + MasteryLayout.ColW / 2f, MasteryLayout.ColHeaderY,
                          MasteryLayout.ColHeaderFont, white);
-            DrawCentered(sb, font, MasteryLayout.ColTitleRight,
+            DrawCentered(sb, font, ColTitle(MasteryLayout.ColTitleRight, "Chuyên môn II"),
                          MasteryLayout.Col3X + MasteryLayout.ColW / 2f, MasteryLayout.ColHeaderY,
                          MasteryLayout.ColHeaderFont, white);
         }
@@ -482,17 +487,17 @@ namespace Client.Main.Controls.UI.Game.Hud
             int level = GetLevel(node.Entry.Number);
             var lines = new List<(string Text, Color Color)>
             {
-                (node.Entry.Name, ModernHudTheme.TextGold),
-                ($"Level: {level} / {node.Entry.MaxLevel}", ModernHudTheme.TextWhite),
+                (UiLanguage.Name(node.Entry.Name), ModernHudTheme.TextGold),
+                (UiLanguage.Vietnamese ? $"Cấp: {level} / {node.Entry.MaxLevel}" : $"Level: {level} / {node.Entry.MaxLevel}", ModernHudTheme.TextWhite),
             };
             if (node.Entry.Required != 0)
             {
-                string reqName = ServerMasterSkills.All.First(e => e.Number == node.Entry.Required).Name;
+                string reqName = UiLanguage.Name(ServerMasterSkills.All.First(e => e.Number == node.Entry.Required).Name);
                 bool ok = GetLevel(node.Entry.Required) >= 10;
-                lines.Add(($"Requires: {reqName} Lv.10", ok ? ModernHudTheme.Success : ModernHudTheme.Danger));
+                lines.Add((UiLanguage.Vietnamese ? $"Cần: {reqName} Cấp 10" : $"Requires: {reqName} Lv.10", ok ? ModernHudTheme.Success : ModernHudTheme.Danger));
             }
             if (_state.MasterLevelUpPoints > 0 && level < node.Entry.MaxLevel)
-                lines.Add(("Click to learn (+1)", ModernHudTheme.TextGray));
+                lines.Add((UiLanguage.T("Click to learn (+1)", "Nhấn để học (+1)"), ModernHudTheme.TextGray));
 
             // Fonte maior pro TÍTULO; corpo na fonte do layout. Tudo medido antes.
             float scBody = MasteryLayout.TooltipFont / 25f * _scale;

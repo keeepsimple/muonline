@@ -23,6 +23,7 @@ using System.Text;
 using System.Net.NetworkInformation;
 using System.Threading;
 using System.Threading.Tasks;
+using Client.Main.Core.Utilities;
 
 namespace Client.Main.Networking
 {
@@ -193,7 +194,7 @@ namespace Client.Main.Networking
             if (characterName == "???" || characterName == "Unknown")
             {
                 _logger.LogWarning("Cannot send public chat message, character name not available yet.");
-                OnErrorOccurred("Cannot send chat message: Character data not loaded.");
+                OnErrorOccurred(UiLanguage.T("Cannot send chat message: Character data not loaded.", "Không gửi được tin nhắn: chưa tải dữ liệu nhân vật."));
                 return;
             }
 
@@ -207,7 +208,7 @@ namespace Client.Main.Networking
             catch (Exception ex)
             {
                 _logger.LogError(ex, "💥 Error sending public chat message.");
-                OnErrorOccurred("Error sending chat message.");
+                OnErrorOccurred(UiLanguage.T("Error sending chat message.", "Lỗi khi gửi tin nhắn."));
             }
         }
 
@@ -234,7 +235,7 @@ namespace Client.Main.Networking
             catch (Exception ex)
             {
                 _logger.LogError(ex, "💥 Error sending whisper message to {Receiver}.", receiver);
-                OnErrorOccurred($"Error sending whisper to {receiver}.");
+                OnErrorOccurred(UiLanguage.T($"Error sending whisper to {receiver}.", $"Lỗi khi gửi tin nhắn riêng tới {receiver}."));
             }
         }
 
@@ -269,7 +270,7 @@ namespace Client.Main.Networking
             if (!IsConnected || _currentState < ClientConnectionState.InGame)
             {
                 _logger.LogWarning("Cannot send warp request, not connected or not in game. State: {State}", _currentState);
-                OnErrorOccurred("Cannot warp: Not in game.");
+                OnErrorOccurred(UiLanguage.T("Cannot warp: Not in game.", "Không thể dịch chuyển: chưa vào game."));
                 return;
             }
 
@@ -280,7 +281,7 @@ namespace Client.Main.Networking
         {
             if (_connectionManager.IsConnected)
             {
-                OnErrorOccurred("Already connected. Disconnect first.");
+                OnErrorOccurred(UiLanguage.T("Already connected. Disconnect first.", "Đã kết nối. Hãy ngắt kết nối trước."));
                 return;
             }
 
@@ -302,7 +303,7 @@ namespace Client.Main.Networking
             }
             else
             {
-                OnErrorOccurred($"Connection to Connect Server {_settings.ConnectServerHost}:{_settings.ConnectServerPort} failed.");
+                OnErrorOccurred(UiLanguage.T($"Connection to Connect Server {_settings.ConnectServerHost}:{_settings.ConnectServerPort} failed.", $"Kết nối tới Connect Server {_settings.ConnectServerHost}:{_settings.ConnectServerPort} thất bại."));
                 UpdateState(ClientConnectionState.Disconnected);
             }
         }
@@ -352,7 +353,7 @@ namespace Client.Main.Networking
         {
             if (_currentState != ClientConnectionState.ConnectedToConnectServer && _currentState != ClientConnectionState.ReceivedServerList)
             {
-                OnErrorOccurred($"Cannot request server list in state: {_currentState}");
+                OnErrorOccurred(UiLanguage.T($"Cannot request server list in state: {_currentState}", $"Không thể yêu cầu danh sách máy chủ ở trạng thái: {_currentState}"));
                 return;
             }
             UpdateState(ClientConnectionState.RequestingServerList);
@@ -371,12 +372,12 @@ namespace Client.Main.Networking
 
             if (_currentState != ClientConnectionState.ReceivedServerList)
             {
-                OnErrorOccurred($"Cannot initiate game server connection request from state: {_currentState}");
+                OnErrorOccurred(UiLanguage.T($"Cannot initiate game server connection request from state: {_currentState}", $"Không thể bắt đầu kết nối máy chủ game từ trạng thái: {_currentState}"));
                 return;
             }
             if (!_connectionManager.IsConnected)
             {
-                OnErrorOccurred("Cannot request game server connection: Not connected to Connect Server.");
+                OnErrorOccurred(UiLanguage.T("Cannot request game server connection: Not connected to Connect Server.", "Không thể yêu cầu kết nối máy chủ game: chưa kết nối Connect Server."));
                 return;
             }
 
@@ -391,12 +392,12 @@ namespace Client.Main.Networking
 
             if (initiatedByUi && _currentState != ClientConnectionState.ConnectedToConnectServer && _currentState != ClientConnectionState.ReceivedServerList)
             {
-                OnErrorOccurred($"Cannot request server list in state: {_currentState}");
+                OnErrorOccurred(UiLanguage.T($"Cannot request server list in state: {_currentState}", $"Không thể yêu cầu danh sách máy chủ ở trạng thái: {_currentState}"));
                 return;
             }
             if (!_connectionManager.IsConnected)
             {
-                OnErrorOccurred("Cannot request server list: Not connected.");
+                OnErrorOccurred(UiLanguage.T("Cannot request server list: Not connected.", "Không thể yêu cầu danh sách máy chủ: chưa kết nối."));
                 return;
             }
 
@@ -416,7 +417,7 @@ namespace Client.Main.Networking
         {
             if (_currentState != ClientConnectionState.ConnectedToGameServer && _currentState != ClientConnectionState.Authenticating) // Allow retry in Authenticating state
             {
-                OnErrorOccurred($"Cannot send login request in state: {_currentState}");
+                OnErrorOccurred(UiLanguage.T($"Cannot send login request in state: {_currentState}", $"Không thể gửi yêu cầu đăng nhập ở trạng thái: {_currentState}"));
                 return;
             }
             _logger.LogInformation("Sending login request for user: {Username}", username);
@@ -428,7 +429,7 @@ namespace Client.Main.Networking
         {
             if (_currentState != ClientConnectionState.ConnectedToGameServer)
             {
-                OnErrorOccurred($"Cannot select character in state: {_currentState}");
+                OnErrorOccurred(UiLanguage.T($"Cannot select character in state: {_currentState}", $"Không thể chọn nhân vật ở trạng thái: {_currentState}"));
                 return;
             }
             _logger.LogInformation("Sending select character request for: {CharacterName}", characterName);
@@ -676,7 +677,7 @@ namespace Client.Main.Networking
             }
             else
             {
-                OnErrorOccurred($"Connection to Game Server {host}:{port} failed.");
+                OnErrorOccurred(UiLanguage.T($"Connection to Game Server {host}:{port} failed.", $"Kết nối tới máy chủ game {host}:{port} thất bại."));
                 UpdateState(ClientConnectionState.Disconnected);
             }
         }
@@ -710,7 +711,7 @@ namespace Client.Main.Networking
             {
                 string reasonString = result.ToString();
                 _logger.LogError("Login failed: {ReasonString}", reasonString);
-                OnErrorOccurred($"Login failed: {reasonString}");
+                OnErrorOccurred(UiLanguage.T($"Login failed: {reasonString}", $"Đăng nhập thất bại: {reasonString}"));
                 MuGame.ScheduleOnMainThread(() =>
                 {
                     _logger.LogDebug("NetworkManager: Invoking LoginFailed event with reason: {ResultEnum} (Value: {ResultByte})", result, (byte)result);

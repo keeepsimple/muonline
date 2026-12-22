@@ -1,3 +1,4 @@
+using Client.Main.Core.Utilities;
 using Client.Main.Controllers; // Needed for SoundController
 using Client.Main.Controls.UI;
 using Client.Main.Controls.UI.Login;
@@ -47,6 +48,7 @@ namespace Client.Main.Scenes
             _statusLabel = new LabelControl
             {
                 Text = "Status: Initializing...",
+                TextVi = "Trạng thái: Đang khởi tạo...",
                 X = 10,
                 Y = 10,
                 FontSize = 14,
@@ -100,12 +102,12 @@ namespace Client.Main.Scenes
             // Sound & UI checks are 70% to 90% (0.7 to 0.9 progress)
 
             DisableDayNightCycleForScene();
-            progressCallback?.Invoke("Initializing Network Manager...", 0.05f);
+            progressCallback?.Invoke(UiLanguage.T("Initializing Network Manager...", "Đang khởi tạo trình mạng..."), 0.05f);
             _networkManager = MuGame.Network ?? throw new InvalidOperationException("NetworkManager not initialized in MuGame");
             SubscribeToNetworkEvents();
-            progressCallback?.Invoke("Network Manager Ready.", 0.20f);
+            progressCallback?.Invoke(UiLanguage.T("Network Manager Ready.", "Trình mạng đã sẵn sàng."), 0.20f);
 
-            progressCallback?.Invoke("Loading Login World...", 0.21f);
+            progressCallback?.Invoke(UiLanguage.T("Loading Login World...", "Đang tải thế giới đăng nhập..."), 0.21f);
 
             World?.Dispose();
             var loginWorld = new NewLoginWorld { Visible = false };
@@ -132,14 +134,14 @@ namespace Client.Main.Scenes
                 MainThreadDispatcher.WorkPriority.Critical);
             loginWorld.Visible = true;
 
-            progressCallback?.Invoke("Login World Loaded.", 0.70f);
+            progressCallback?.Invoke(UiLanguage.T("Login World Loaded.", "Đã tải thế giới đăng nhập."), 0.70f);
 
-            progressCallback?.Invoke("Playing Login Theme...", 0.75f);
+            progressCallback?.Invoke(UiLanguage.T("Playing Login Theme...", "Đang phát nhạc đăng nhập..."), 0.75f);
             SoundController.Instance.PlayBackgroundMusic("Music/login_theme.mp3");
 
             UpdateStatusLabel(_networkManager.CurrentState);
 
-            progressCallback?.Invoke("Checking Connection State...", 0.80f);
+            progressCallback?.Invoke(UiLanguage.T("Checking Connection State...", "Đang kiểm tra trạng thái kết nối..."), 0.80f);
             if (_networkManager.CurrentState == ClientConnectionState.Initial ||
                 _networkManager.CurrentState == ClientConnectionState.Disconnected)
             {
@@ -159,7 +161,7 @@ namespace Client.Main.Scenes
 
                 EnsureServerListPopulatedFromCache();
             }
-            progressCallback?.Invoke("Login Scene Setup Complete.", 0.90f);
+            progressCallback?.Invoke(UiLanguage.T("Login Scene Setup Complete.", "Đã thiết lập xong màn hình đăng nhập."), 0.90f);
 
             // Prevent parent scene-finalization continuations from running inline in the world
             // activation dispatcher action.
@@ -207,7 +209,7 @@ namespace Client.Main.Scenes
                 Margin = new Margin { Left = -220 },
                 Visible = true // Initial visibility handled by HandleConnectionStateChange
             };
-            for (byte i = 0; i < 1; i++) _nonEventGroup.AddServer(i, $"Servers");
+            for (byte i = 0; i < 1; i++) _nonEventGroup.AddServer(i, "Servers", "Máy chủ");
 
             _eventGroup = new ServerGroupSelector(true)
             {
@@ -215,7 +217,7 @@ namespace Client.Main.Scenes
                 Margin = new Margin { Right = -220 },
                 Visible = true // Initial visibility handled by HandleConnectionStateChange
             };
-            for (byte i = 0; i < 1; i++) _eventGroup.AddServer(i, $"Events");
+            for (byte i = 0; i < 1; i++) _eventGroup.AddServer(i, "Events", "Sự kiện");
 
             _serverList = new ServerList
             {
@@ -340,9 +342,10 @@ namespace Client.Main.Scenes
 
                 if (showErrorAndExit)
                 {
-                    if (!Controls.OfType<MessageWindow>().Any(mw => mw.Text.Contains("Connection lost")))
+                    string connectionLost = UiLanguage.T("Connection lost to the server.", "Mất kết nối tới máy chủ.");
+                    if (!Controls.OfType<MessageWindow>().Any(mw => mw.Text == connectionLost))
                     {
-                        MessageWindow msg = MessageWindow.Show("Connection lost to the server.");
+                        MessageWindow msg = MessageWindow.Show(connectionLost);
                         if (msg != null)
                         {
                             msg.Closed += (s, e) =>
@@ -414,7 +417,7 @@ namespace Client.Main.Scenes
                 string password = _loginDialog.Password;
                 if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
                 {
-                    MessageWindow.Show("Please enter Username and Password.");
+                    MessageWindow.Show(UiLanguage.T("Please enter Username and Password.", "Vui lòng nhập tài khoản và mật khẩu."));
                     return;
                 }
                 _logger.LogInformation("Login attempt from dialog for user: {Username}", username);
@@ -423,7 +426,7 @@ namespace Client.Main.Scenes
             else
             {
                 _logger.LogWarning("Login attempt ignored, invalid state: {State}", _networkManager.CurrentState);
-                MessageWindow.Show($"Cannot login in state: {_networkManager.CurrentState}");
+                MessageWindow.Show(UiLanguage.T($"Cannot login in state: {_networkManager.CurrentState}", $"Không thể đăng nhập ở trạng thái: {_networkManager.CurrentState}"));
             }
         }
 
@@ -520,14 +523,14 @@ namespace Client.Main.Scenes
                     catch (Exception ex)
                     {
                         _logger.LogError(ex, "!!! Exception DURING scene creation or ChangeScene call.");
-                        MessageWindow.Show("Error preparing character selection scene.");
+                        MessageWindow.Show(UiLanguage.T("Error preparing character selection scene.", "Lỗi khi chuẩn bị màn hình chọn nhân vật."));
                         _networkManager?.UpdateState(ClientConnectionState.ConnectedToGameServer);
                     }
                 }
                 else
                 {
                     _logger.LogError("<<< Received null character list reference.");
-                    MessageWindow.Show("Error receiving character list data.");
+                    MessageWindow.Show(UiLanguage.T("Error receiving character list data.", "Lỗi khi nhận danh sách nhân vật."));
                     _networkManager?.UpdateState(ClientConnectionState.ConnectedToGameServer);
                 }
                 _logger.LogInformation("<<< HandleCharacterListReceived (UI Thread) finished.");
@@ -539,7 +542,7 @@ namespace Client.Main.Scenes
             MuGame.ScheduleOnMainThread(() =>
             {
                 _logger.LogInformation("UI received LoginSuccess.");
-                if (_statusLabel != null) _statusLabel.Text = "Status: Logged In - Requesting Characters...";
+                if (_statusLabel != null) SetStatus("Status: Logged In - Requesting Characters...", "Trạng thái: Đã đăng nhập - Đang yêu cầu danh sách nhân vật...");
             });
         }
 
@@ -548,11 +551,11 @@ namespace Client.Main.Scenes
             MuGame.ScheduleOnMainThread(() =>
             {
                 _logger.LogWarning("UI received LoginFailed. Reason: {Reason} (Value: {ReasonByte})", reason, (byte)reason);
-                if (_statusLabel != null) _statusLabel.Text = "Status: Login Failed!";
+                if (_statusLabel != null) SetStatus("Status: Login Failed!", "Trạng thái: Đăng nhập thất bại!");
 
                 string messageToShow = reason == LoginResponse.LoginResult.AccountAlreadyConnected
-                    ? "Account is already connected."
-                    : "Login Failed. Check credentials or server status.";
+                    ? UiLanguage.T("Account is already connected.", "Tài khoản đang được kết nối.")
+                    : UiLanguage.T("Login Failed. Check credentials or server status.", "Đăng nhập thất bại. Hãy kiểm tra tài khoản hoặc trạng thái máy chủ.");
                 MessageWindow.Show(messageToShow);
                 // Visibility of login dialog, etc., is handled by HandleConnectionStateChange after state update
             });
@@ -563,7 +566,7 @@ namespace Client.Main.Scenes
             MuGame.ScheduleOnMainThread(() =>
             {
                 _logger.LogError("UI received NetworkError: {Error}", errorMessage);
-                MessageWindow.Show($"Network Error: {errorMessage}");
+                MessageWindow.Show(UiLanguage.T($"Network Error: {errorMessage}", $"Lỗi mạng: {errorMessage}"));
                 UpdateStatusLabel(ClientConnectionState.Disconnected); // This will trigger UI updates via HandleConnectionStateChange
             });
         }
@@ -589,7 +592,7 @@ namespace Client.Main.Scenes
                     foreach (var server in currentServerList)
                     {
                         // The current server list is shared by the regular group.
-                        _serverList.AddServer((byte)server.ServerId, $"Server {server.ServerId}", server.LoadPercentage);
+                        _serverList.AddServer((byte)server.ServerId, $"Server {server.ServerId}", server.LoadPercentage, $"Máy chủ {server.ServerId}");
                     }
                     _serverList.Visible = true;
                     if (_loginDialog != null) _loginDialog.Visible = false;
@@ -622,7 +625,7 @@ namespace Client.Main.Scenes
                     foreach (var server in currentServerList)
                     {
                         // The current server list is shared by the event group.
-                        _serverList.AddServer((byte)server.ServerId, $"Event Srv {server.ServerId}", server.LoadPercentage);
+                        _serverList.AddServer((byte)server.ServerId, $"Event Srv {server.ServerId}", server.LoadPercentage, $"Máy chủ sự kiện {server.ServerId}");
                     }
                     _serverList.Visible = true;
                     if (_loginDialog != null) _loginDialog.Visible = false;
@@ -639,7 +642,11 @@ namespace Client.Main.Scenes
         {
             _logger.LogInformation("Server selected: ID={ServerId}, Name={ServerName}. Requesting connection info...",
                 e.Index, e.Name);
-            if (_loginDialog != null) _loginDialog.ServerName = e.Name;
+            if (_loginDialog != null)
+            {
+                _loginDialog.ServerName = e.Name;
+                _loginDialog.ServerNameVi = e.NameVi;
+            }
 
             // UI visibility will be handled by HandleConnectionStateChange when state changes to RequestingConnectionInfo
             _ = _networkManager.RequestGameServerConnectionAsync(e.Index);
@@ -662,11 +669,18 @@ namespace Client.Main.Scenes
         }
 
         // --- Helper Methods ---
+        private void SetStatus(string english, string vietnamese)
+        {
+            if (_statusLabel == null) return;
+            _statusLabel.TextVi = vietnamese;
+            _statusLabel.Text = english;
+        }
+
         private void UpdateStatusLabel(ClientConnectionState state)
         {
             MuGame.ScheduleOnMainThread(() =>
             {
-                if (_statusLabel != null) _statusLabel.Text = $"Status: {state}";
+                SetStatus($"Status: {state}", $"Trạng thái: {state}");
             });
         }
     }

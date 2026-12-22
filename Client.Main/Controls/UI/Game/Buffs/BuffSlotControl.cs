@@ -1,5 +1,6 @@
 #nullable enable
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Client.Main.Content;
 using Client.Main.Controls.UI.Common;
@@ -127,13 +128,13 @@ namespace Client.Main.Controls.UI.Game.Buffs
             if (spriteBatch == null || pixel == null || font == null)
                 return;
 
-            string name = string.IsNullOrEmpty(_buff.Name)
+            string name = Client.Main.Core.Utilities.UiLanguage.Name(string.IsNullOrEmpty(_buff.Name)
                 ? BuffManager.GetBuffName((BuffEffectId)_buff.EffectId)
-                : _buff.Name;
+                : _buff.Name);
             string timeText = FormatBuffTime(_buff);
             string tooltip = string.IsNullOrWhiteSpace(_buff.ValueText)
                 ? $"{name}\n{timeText}"
-                : $"{name}\n{_buff.ValueText}\n{timeText}";
+                : $"{name}\n{TranslateValueText(_buff.ValueText)}\n{timeText}";
 
             float scale = 0.52f;
             Vector2 textSize = font.MeasureString(tooltip) * scale;
@@ -229,6 +230,46 @@ namespace Client.Main.Controls.UI.Game.Buffs
         /// Draws a thin colored bar at the bottom of the slot showing buff age.
         /// Full = just applied, shrinking = aging.
         /// </summary>
+        // English descriptions of BuffDefinitionRegistry; unknown text (e.g. from the server) is shown as it is.
+        private static readonly Dictionary<string, string> s_valueTextVi = new()
+        {
+            ["AG recovery increased"] = "Tăng hồi AG",
+            ["Arrows are not consumed"] = "Không tiêu hao tên",
+            ["Asleep"] = "Đang ngủ",
+            ["Attack and defense increased"] = "Tăng tấn công và phòng thủ",
+            ["Attack decreased"] = "Giảm tấn công",
+            ["Attack increased"] = "Tăng tấn công",
+            ["Attack speed and AG recovery increased"] = "Tăng tốc độ đánh và hồi AG",
+            ["Attack success rate decreased"] = "Giảm tỉ lệ tấn công thành công",
+            ["Bleeding"] = "Đang chảy máu",
+            ["Burning"] = "Đang bị thiêu đốt",
+            ["Critical damage increased"] = "Tăng sát thương chí mạng",
+            ["Damage absorbed by mana"] = "Sát thương được Mana hấp thụ",
+            ["Damage to castle objects increased"] = "Tăng sát thương lên công trình thành",
+            ["Defense decreased"] = "Giảm phòng thủ",
+            ["Defense increased"] = "Tăng phòng thủ",
+            ["Defense rate increased"] = "Tăng tỉ lệ phòng thủ",
+            ["Hidden from monsters"] = "Ẩn khỏi quái vật",
+            ["Ignores part of the enemy defense"] = "Bỏ qua một phần phòng thủ của địch",
+            ["Maximum HP increased"] = "Tăng HP tối đa",
+            ["Maximum health increased"] = "Tăng sinh lực tối đa",
+            ["Maximum mana increased"] = "Tăng Mana tối đa",
+            ["Movement speed reduced"] = "Giảm tốc độ di chuyển",
+            ["Reflects received damage"] = "Phản lại sát thương nhận vào",
+            ["Taking poison damage"] = "Đang chịu sát thương độc",
+            ["Unable to move"] = "Không thể di chuyển",
+            ["Wizardry decreased"] = "Giảm sát thương phép",
+            ["Wizardry increased"] = "Tăng sát thương phép",
+            ["Wizardry increased, defense reduced"] = "Tăng sát thương phép, giảm phòng thủ",
+        };
+
+        private static string TranslateValueText(string text)
+        {
+            if (!Client.Main.Core.Utilities.UiLanguage.Vietnamese)
+                return text;
+            return s_valueTextVi.TryGetValue(text, out var vi) ? vi : Client.Main.Core.Utilities.UiLanguage.Name(text);
+        }
+
         private static string FormatBuffTime(ActiveBuffState buff)
         {
             var remaining = buff.GetRemainingTime(DateTime.UtcNow);
@@ -237,13 +278,16 @@ namespace Client.Main.Controls.UI.Game.Buffs
                 var value = remaining.Value;
                 string approx = buff.DurationFromServer ? string.Empty : "~";
                 if (!buff.DurationFromServer && value <= TimeSpan.Zero)
-                    return "Ending soon";
-                return value.TotalSeconds < 60
-                    ? $"{approx}{Math.Ceiling(value.TotalSeconds)}s remaining"
-                    : $"{approx}{(int)value.TotalMinutes}m {value.Seconds:00}s remaining";
+                    return Client.Main.Core.Utilities.UiLanguage.T("Ending soon", "Sắp hết");
+                bool vi = Client.Main.Core.Utilities.UiLanguage.Vietnamese;
+                if (value.TotalSeconds < 60)
+                    return vi ? $"{approx}còn {Math.Ceiling(value.TotalSeconds)}s" : $"{approx}{Math.Ceiling(value.TotalSeconds)}s remaining";
+                return vi ? $"{approx}còn {(int)value.TotalMinutes}m {value.Seconds:00}s" : $"{approx}{(int)value.TotalMinutes}m {value.Seconds:00}s remaining";
             }
 
             var elapsed = DateTime.UtcNow - buff.ActivatedAt;
+            if (Client.Main.Core.Utilities.UiLanguage.Vietnamese)
+                return elapsed.TotalSeconds < 60 ? $"đã kích hoạt {(int)elapsed.TotalSeconds}s" : $"đã kích hoạt {(int)elapsed.TotalMinutes}m";
             return elapsed.TotalSeconds < 60
                 ? $"{(int)elapsed.TotalSeconds}s active"
                 : $"{(int)elapsed.TotalMinutes}m active";

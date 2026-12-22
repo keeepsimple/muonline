@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Client.Main.Controllers;
 using Client.Main.Controls.UI.Common;
 using Client.Main.Controls.UI.Game.Common;
+using Client.Main.Core.Utilities;
 using Client.Main.Graphics;
 using Client.Main.Helpers;
 using Client.Main.Models;
@@ -256,11 +257,11 @@ public sealed class ClassicCharacterSelectionControl : UIControl
             if (i < _entries.Count)
                 DrawEntry(sprite, font, rect, _entries[i]);
             else
-                DrawCentered(sprite, font, "Vacant Character Slot", rect, ModernHudTheme.TextGray, 0.42f);
+                DrawCentered(sprite, font, UiLanguage.T("Vacant Character Slot", "Ô nhân vật trống"), rect, ModernHudTheme.TextGray, 0.42f);
         }
 
         DrawButton(sprite, pixel, font, _startTexture, _startRect, StartSource,
-            CanEnter, "START GAME", ModernHudTheme.Success);
+            CanEnter, UiLanguage.T("START GAME", "VÀO GAME"), ModernHudTheme.Success);
         DrawButton(sprite, pixel, font, _backTexture, _backRect, BackSource,
             true, "", ModernHudTheme.Accent);
         DrawButton(sprite, pixel, font, _deleteTexture, _deleteRect, DeleteSource,
@@ -269,10 +270,10 @@ public sealed class ClassicCharacterSelectionControl : UIControl
 
     private void DrawEntry(SpriteBatch sprite, SpriteFont font, Rectangle rect, Entry entry)
     {
-        string className = ClassName(entry.Class);
+        string className = UiLanguage.Name(ClassName(entry.Class));
         DrawString(sprite, font, className, new Rectangle(rect.X + 14, rect.Y - 4, rect.Width - 28, rect.Height),
             ModernHudTheme.TextWhite, 0.36f, right: false);
-        DrawString(sprite, font, "Commoner", new Rectangle(rect.X + 14, rect.Y - 4, rect.Width - 28, rect.Height),
+        DrawString(sprite, font, UiLanguage.T("Commoner", "Thường dân"), new Rectangle(rect.X + 14, rect.Y - 4, rect.Width - 28, rect.Height),
             ModernHudTheme.TextWhite, 0.36f, right: true);
         DrawString(sprite, font, entry.Name, new Rectangle(rect.X + 14, rect.Y + 14, rect.Width - 28, rect.Height),
             ModernHudTheme.TextGold, 0.48f, right: false);

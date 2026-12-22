@@ -9,6 +9,7 @@ using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Friends;
 using Client.Main.Controls.UI.Game.Inventory;
 using Client.Main.Core.Client.CashShop;
+using Client.Main.Core.Utilities;
 using Client.Main.Models;
 using Client.Main.Networking.Services;
 using Microsoft.Xna.Framework;
@@ -41,7 +42,13 @@ namespace Client.Main.Controls.UI.Game.CashShop
         private const int NameLength = 10;
         private const int GiftTextLength = 199;
 
-        private static readonly string[] TabNames = { "SHOP", "STORAGE", "GIFTS" };
+        private const int TabCount = 3;
+        private static string TabName(int index) => index switch
+        {
+            0 => UiLanguage.T("SHOP", "CỬA HÀNG"),
+            1 => UiLanguage.T("STORAGE", "KHO"),
+            _ => UiLanguage.T("GIFTS", "QUÀ TẶNG"),
+        };
         private static readonly Rectangle ListLocal = new(Pad, ListY, Width - Pad * 2, ListHeight);
         private static readonly Rectangle PrevLocal = new(Pad, SelectorY, 32, SelectorHeight);
         private static readonly Rectangle NextLocal = new(Width - Pad - 32, SelectorY, 32, SelectorHeight);
@@ -56,6 +63,7 @@ namespace Client.Main.Controls.UI.Game.CashShop
         private int? _selectedPackage, _selectedStorage;
         private bool _opening;
         private string? _status;
+        private bool _selfGiftError; // "cannot gift yourself": shown in the current language
         private bool _statusIsError;
         private int _hoveredTab = -1, _hoveredRow = -1, _hoveredButton = -1, _hoveredArrow = -1;
 
@@ -76,10 +84,10 @@ namespace Client.Main.Controls.UI.Game.CashShop
             base.Dispose();
         }
 
-        protected override string Title => "CASH SHOP";
+        protected override string Title => UiLanguage.T("CASH SHOP", "CỬA HÀNG CASH");
 
         protected override string? Subtitle
-            => $"WCoin(C) {Format(_shop.WCoinC)}   WCoin(P) {Format(_shop.WCoinP)}   Goblin Points {Format(_shop.GoblinPoints)}";
+            => $"WCoin(C) {Format(_shop.WCoinC)}   WCoin(P) {Format(_shop.WCoinP)}   {UiLanguage.T("Goblin Points", "Điểm Goblin")} {Format(_shop.GoblinPoints)}";
 
         private static string Format(double value) => value.ToString("N0", CultureInfo.InvariantCulture);
 
@@ -98,7 +106,7 @@ namespace Client.Main.Controls.UI.Game.CashShop
 
             if (!_shop.IsAvailable)
             {
-                RequestDialog.ShowInfo("The cash shop is not available on this server.");
+                RequestDialog.ShowInfo(UiLanguage.T("The cash shop is not available on this server.", "Máy chủ này không có cửa hàng cash."));
                 return;
             }
 
@@ -112,11 +120,12 @@ namespace Client.Main.Controls.UI.Game.CashShop
             _opening = false;
             if (!allowed)
             {
-                RequestDialog.ShowInfo("The cash shop can only be opened in a safe zone, while not trading or talking to an NPC.");
+                RequestDialog.ShowInfo(UiLanguage.T("The cash shop can only be opened in a safe zone, while not trading or talking to an NPC.", "Chỉ mở được cửa hàng cash trong khu an toàn, khi không giao dịch hoặc nói chuyện với NPC."));
                 return;
             }
 
             _status = null;
+            _selfGiftError = false;
             Show();
             _ = Service?.SendPointInfoRequestAsync();
             RequestStorage(_tab == Tab.Gifts, 1);
@@ -135,6 +144,7 @@ namespace Client.Main.Controls.UI.Game.CashShop
         private void OnResult(bool success, string message)
         {
             _status = message;
+            _selfGiftError = false;
             _statusIsError = !success;
             if (!success || !Visible) return;
             // The client asks for the points after every purchase and use, and the storage changed.
@@ -177,7 +187,7 @@ namespace Client.Main.Controls.UI.Game.CashShop
 
         private string DescribeOption(CashShopPackage package)
         {
-            if (package.IsBundle) return $"Bundle - {package.Price}";
+            if (package.IsBundle) return UiLanguage.Vietnamese ? $"Gói - {package.Price}" : $"Bundle - {package.Price}";
             int priceSeq = package.PriceSeqs[Math.Clamp(_optionIndex, 0, package.PriceSeqs.Length - 1)];
             return _shop.Catalog!.DescribePriceOption(priceSeq);
         }
@@ -190,7 +200,7 @@ namespace Client.Main.Controls.UI.Game.CashShop
         }
 
         private string StorageName(CashShopStorageEntry entry)
-            => _shop.Catalog?.GetProductName(entry.ProductSeq) ?? $"Product #{entry.ProductSeq}";
+            => UiLanguage.Name(_shop.Catalog?.GetProductName(entry.ProductSeq)) ?? (UiLanguage.Vietnamese ? $"Sản phẩm #{entry.ProductSeq}" : $"Product #{entry.ProductSeq}");
 
         // ─────────────────────────────── Actions ───────────────────────────────
 
@@ -203,16 +213,16 @@ namespace Client.Main.Controls.UI.Game.CashShop
                 var package = SelectedPackage;
                 return new List<ButtonSpec>
                 {
-                    new("BUY", package != null, ModernHudTheme.Success, () => Buy(package!)),
-                    new("GIFT", package?.IsGiftable == true && _receiver.Value.Trim().Length > 0, ModernHudTheme.Accent, () => Gift(package!)),
+                    new(UiLanguage.T("BUY", "MUA"), package != null, ModernHudTheme.Success, () => Buy(package!)),
+                    new(UiLanguage.T("GIFT", "TẶNG"), package?.IsGiftable == true && _receiver.Value.Trim().Length > 0, ModernHudTheme.Accent, () => Gift(package!)),
                 };
             }
 
             var entry = SelectedStorage;
             return new List<ButtonSpec>
             {
-                new("USE", entry != null, ModernHudTheme.Success, () => Use(entry!)),
-                new("REFRESH", true, ModernHudTheme.Accent, () => RequestStorage(_tab == Tab.Gifts, _shop.StoragePage)),
+                new(UiLanguage.T("USE", "DÙNG"), entry != null, ModernHudTheme.Success, () => Use(entry!)),
+                new(UiLanguage.T("REFRESH", "LÀM MỚI"), true, ModernHudTheme.Accent, () => RequestStorage(_tab == Tab.Gifts, _shop.StoragePage)),
             };
         }
 
@@ -220,7 +230,9 @@ namespace Client.Main.Controls.UI.Game.CashShop
         {
             int category = Category?.Seq ?? 0;
             int priceSeq = SelectedPriceSeq(package);
-            RequestDialog.Show($"Buy {package.Name} ({DescribeOption(package)}) for {PriceOf(package)} {CashShopCatalog.CoinName(package.CashType)}?",
+            RequestDialog.Show(UiLanguage.Vietnamese
+                    ? $"Mua {UiLanguage.Name(package.Name)} ({DescribeOption(package)}) với giá {PriceOf(package)} {CashShopCatalog.CoinName(package.CashType)}?"
+                    : $"Buy {UiLanguage.Name(package.Name)} ({DescribeOption(package)}) for {PriceOf(package)} {CashShopCatalog.CoinName(package.CashType)}?",
                 onAccept: () => _ = Service?.SendBuyRequestAsync(package.Seq, category, priceSeq, package.CashType));
         }
 
@@ -229,7 +241,8 @@ namespace Client.Main.Controls.UI.Game.CashShop
             string receiver = _receiver.Value.Trim();
             if (string.Equals(receiver, MuGame.Network?.GetCharacterState()?.Name, StringComparison.OrdinalIgnoreCase))
             {
-                _status = "You cannot send a gift to yourself.";
+                _status = null;
+                _selfGiftError = true;
                 _statusIsError = true;
                 return;
             }
@@ -237,12 +250,14 @@ namespace Client.Main.Controls.UI.Game.CashShop
             int category = Category?.Seq ?? 0;
             int priceSeq = SelectedPriceSeq(package);
             string message = _giftText.Value.Trim();
-            RequestDialog.Show($"Send {package.Name} ({DescribeOption(package)}) to {receiver} for {PriceOf(package)} {CashShopCatalog.CoinName(package.CashType)}?",
+            RequestDialog.Show(UiLanguage.Vietnamese
+                    ? $"Tặng {UiLanguage.Name(package.Name)} ({DescribeOption(package)}) cho {receiver} với giá {PriceOf(package)} {CashShopCatalog.CoinName(package.CashType)}?"
+                    : $"Send {UiLanguage.Name(package.Name)} ({DescribeOption(package)}) to {receiver} for {PriceOf(package)} {CashShopCatalog.CoinName(package.CashType)}?",
                 onAccept: () => _ = Service?.SendGiftRequestAsync(package.Seq, category, priceSeq, package.CashType, receiver, message));
         }
 
         private void Use(CashShopStorageEntry entry)
-            => RequestDialog.Show($"Move {StorageName(entry)} into your inventory?",
+            => RequestDialog.Show(UiLanguage.T($"Move {StorageName(entry)} into your inventory?", $"Chuyển {StorageName(entry)} vào túi đồ?"),
                 onAccept: () => _ = Service?.SendUseStorageItemAsync(entry.StorageIndex, entry.ItemSequence, entry.ItemType));
 
         private void Step(int arrow)
@@ -296,7 +311,7 @@ namespace Client.Main.Controls.UI.Game.CashShop
             _scroll = Math.Clamp(_scroll, 0, Math.Max(0, total - VisibleRows));
 
             _hoveredTab = -1;
-            for (int i = 0; i < TabNames.Length; i++)
+            for (int i = 0; i < TabCount; i++)
                 if (Translate(TabLocal(i)).Contains(MousePosition)) _hoveredTab = i;
 
             _hoveredRow = -1;
@@ -360,16 +375,18 @@ namespace Client.Main.Controls.UI.Game.CashShop
         {
             var pixel = GraphicsManager.Instance.Pixel;
 
-            for (int i = 0; i < TabNames.Length; i++)
+            for (int i = 0; i < TabCount; i++)
             {
                 bool active = (int)_tab == i;
-                PlayerShopUi.DrawButton(sb, Translate(TabLocal(i)), TabNames[i], _hoveredTab == i || active, true,
+                PlayerShopUi.DrawButton(sb, Translate(TabLocal(i)), TabName(i), _hoveredTab == i || active, true,
                     active ? ModernHudTheme.AccentBright : ModernHudTheme.Accent, Alpha, 12f);
             }
 
             string selector = _tab == Tab.Shop
-                ? Category?.Name ?? "-"
-                : $"Page {_shop.StoragePage} / {Math.Max(1, _shop.StorageTotalPages)}   ({_shop.StorageTotalItems} items)";
+                ? UiLanguage.Name(Category?.Name) ?? "-"
+                : UiLanguage.Vietnamese
+                    ? $"Trang {_shop.StoragePage} / {Math.Max(1, _shop.StorageTotalPages)}   ({_shop.StorageTotalItems} vật phẩm)"
+                    : $"Page {_shop.StoragePage} / {Math.Max(1, _shop.StorageTotalPages)}   ({_shop.StorageTotalItems} items)";
             DrawSelector(sb, 0, selector, SelectorY);
 
             var list = Translate(ListLocal);
@@ -383,17 +400,18 @@ namespace Client.Main.Controls.UI.Game.CashShop
             if (_tab == Tab.Shop)
             {
                 var package = SelectedPackage;
-                DrawSelector(sb, 2, package != null ? DescribeOption(package) : "Select an item", OptionY);
+                DrawSelector(sb, 2, package != null ? DescribeOption(package) : UiLanguage.T("Select an item", "Chọn một vật phẩm"), OptionY);
             }
             else if (_tab == Tab.Gifts && SelectedStorage is { } gift)
             {
-                string text = PlayerShopUi.Ellipsize($"From {gift.Sender}: {gift.Message}", 11f, Width - Pad * 2);
+                string text = PlayerShopUi.Ellipsize(UiLanguage.Vietnamese ? $"Từ {gift.Sender}: {gift.Message}" : $"From {gift.Sender}: {gift.Message}", 11f, Width - Pad * 2);
                 PlayerShopUi.DrawText(sb, text, Translate(new Rectangle(Pad, OptionY + 4, 0, 0)).Location.ToVector2(), ModernHudTheme.TextWhite, 11f, Alpha);
             }
 
-            if (_status != null)
-                PlayerShopUi.DrawTextCentered(sb, _status, Translate(new Rectangle(Pad, StatusY, Width - Pad * 2, 16)),
-                    _statusIsError ? ModernHudTheme.Danger : ModernHudTheme.TextGold, 11f, Alpha);
+            string? status = _selfGiftError ? UiLanguage.T("You cannot send a gift to yourself.", "Bạn không thể tặng quà cho chính mình.") : _status;
+            if (status != null)
+                PlayerShopUi.DrawTextCentered(sb, status, Translate(new Rectangle(Pad, StatusY, Width - Pad * 2, 16)),
+                    _statusIsError || _selfGiftError ? ModernHudTheme.Danger : ModernHudTheme.TextGold, 11f, Alpha);
 
             var buttons = GetButtons();
             for (int i = 0; i < buttons.Count; i++)
@@ -431,16 +449,18 @@ namespace Client.Main.Controls.UI.Game.CashShop
         private void DrawPackages(SpriteBatch sb, Rectangle list, Rectangle header)
         {
             int nameX = list.X + 10, priceX = list.Right - 190, coinX = list.Right - 110;
-            PlayerShopUi.DrawText(sb, "Item", new Vector2(nameX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
-            PlayerShopUi.DrawText(sb, "Price", new Vector2(priceX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
-            PlayerShopUi.DrawText(sb, "Coin", new Vector2(coinX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
+            PlayerShopUi.DrawText(sb, UiLanguage.T("Item", "Vật phẩm"), new Vector2(nameX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
+            PlayerShopUi.DrawText(sb, UiLanguage.T("Price", "Giá"), new Vector2(priceX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
+            PlayerShopUi.DrawText(sb, UiLanguage.T("Coin", "Loại xu"), new Vector2(coinX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
 
             if (_shop.Catalog == null)
             {
                 // OpenMU sends no catalog: names and prices only exist in the script of the original client.
                 string folder = _shop.ScriptVersion is { } v ? CashShopCatalog.ScriptFolder(v.SaleZone, v.Year, v.YearId) : "?";
-                DrawEmpty(sb, list, $"The shop catalog comes from the client script Data/InGameShopScript/{folder} " +
-                                    "(IBSCategory.txt, IBSPackage.txt, IBSProduct.txt), which is missing. The storage still works.");
+                DrawEmpty(sb, list, UiLanguage.Vietnamese
+                    ? $"Danh mục cửa hàng lấy từ script của client Data/InGameShopScript/{folder} (IBSCategory.txt, IBSPackage.txt, IBSProduct.txt) nhưng không tìm thấy. Kho vẫn dùng được."
+                    : $"The shop catalog comes from the client script Data/InGameShopScript/{folder} " +
+                      "(IBSCategory.txt, IBSPackage.txt, IBSProduct.txt), which is missing. The storage still works.");
                 return;
             }
 
@@ -450,7 +470,7 @@ namespace Client.Main.Controls.UI.Game.CashShop
                 var package = packages[_scroll + i];
                 var row = Translate(RowLocal(i));
                 DrawRowBackground(sb, row, _scroll + i, package.Seq == _selectedPackage);
-                PlayerShopUi.DrawText(sb, PlayerShopUi.Ellipsize(package.Name, 12f, priceX - nameX - 8), new Vector2(nameX, row.Y + 3), ModernHudTheme.TextWhite, 12f, Alpha);
+                PlayerShopUi.DrawText(sb, PlayerShopUi.Ellipsize(UiLanguage.Name(package.Name), 12f, priceX - nameX - 8), new Vector2(nameX, row.Y + 3), ModernHudTheme.TextWhite, 12f, Alpha);
                 PlayerShopUi.DrawText(sb, package.Price.ToString(CultureInfo.InvariantCulture), new Vector2(priceX, row.Y + 3), ModernHudTheme.TextGold, 12f, Alpha);
                 PlayerShopUi.DrawText(sb, CashShopCatalog.CoinName(package.CashType), new Vector2(coinX, row.Y + 3), ModernHudTheme.TextGray, 12f, Alpha);
             }
@@ -459,13 +479,13 @@ namespace Client.Main.Controls.UI.Game.CashShop
         private void DrawStorage(SpriteBatch sb, Rectangle list, Rectangle header)
         {
             int nameX = list.X + 10, extraX = list.Right - 150;
-            PlayerShopUi.DrawText(sb, "Item", new Vector2(nameX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
-            PlayerShopUi.DrawText(sb, _tab == Tab.Gifts ? "From" : "Option", new Vector2(extraX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
+            PlayerShopUi.DrawText(sb, UiLanguage.T("Item", "Vật phẩm"), new Vector2(nameX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
+            PlayerShopUi.DrawText(sb, _tab == Tab.Gifts ? UiLanguage.T("From", "Từ") : UiLanguage.T("Option", "Tùy chọn"), new Vector2(extraX, header.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
 
             var storage = _shop.Storage;
             if (storage.Count == 0)
             {
-                DrawEmpty(sb, list, _tab == Tab.Gifts ? "No gifts." : "Your cash shop storage is empty.");
+                DrawEmpty(sb, list, _tab == Tab.Gifts ? UiLanguage.T("No gifts.", "Không có quà tặng.") : UiLanguage.T("Your cash shop storage is empty.", "Kho cash của bạn trống."));
                 return;
             }
 
@@ -482,8 +502,8 @@ namespace Client.Main.Controls.UI.Game.CashShop
 
         protected override void DrawOverlay(SpriteBatch sb, GameTime gameTime)
         {
-            DrawPlaceholder(sb, _receiver, "Gift to (character)");
-            DrawPlaceholder(sb, _giftText, "Gift message");
+            DrawPlaceholder(sb, _receiver, UiLanguage.T("Gift to (character)", "Tặng cho (nhân vật)"));
+            DrawPlaceholder(sb, _giftText, UiLanguage.T("Gift message", "Lời nhắn"));
         }
     }
 }

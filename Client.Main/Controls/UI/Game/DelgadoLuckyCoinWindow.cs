@@ -1,6 +1,7 @@
 #nullable enable
 using System.Collections.Generic;
 using Client.Main.Core.Client;
+using Client.Main.Core.Utilities;
 
 namespace Client.Main.Controls.UI.Game
 {
@@ -16,27 +17,27 @@ namespace Client.Main.Controls.UI.Game
 
         private DelgadoLuckyCoinWindow() : base(110, 2)
         {
-            AddButton(0, 0, 2, () => "REGISTER", () => true,
+            AddButton(0, 0, 2, () => UiLanguage.T("REGISTER", "ĐĂNG KÝ"), () => true,
                 () => _ = MuGame.Network?.GetCharacterService()?.SendLuckyCoinRegistrationRequestAsync());
             AddCloseButton(0, 1, 2);
             for (int i = 0; i < ExchangeTiers.Length; i++)
             {
                 uint coins = ExchangeTiers[i];
-                AddButton(1, i, ExchangeTiers.Length, () => $"EXCHANGE {coins}", () => true,
+                AddButton(1, i, ExchangeTiers.Length, () => UiLanguage.Vietnamese ? $"ĐỔI {coins}" : $"EXCHANGE {coins}", () => true,
                     () => _ = MuGame.Network?.GetCharacterService()?.SendLuckyCoinExchangeRequestAsync(coins));
             }
         }
 
         public static DelgadoLuckyCoinWindow Instance => _instance ??= new DelgadoLuckyCoinWindow();
 
-        protected override string Title => "LUCKY COIN";
+        protected override string Title => UiLanguage.T("LUCKY COIN", "ĐỒNG XU MAY MẮN");
         protected override string? Subtitle => "Delgado";
 
         public override IReadOnlyList<string> BodyLines =>
         [
-            $"Registered Lucky Coins: {EventItemState.LuckyCoinsRegistered}",
-            "Register adds one Lucky Coin of your inventory.",
-            "Exchange trades 10, 20 or 30 Lucky Coins of your inventory for a reward.",
+            UiLanguage.Vietnamese ? $"Đồng Xu May Mắn đã đăng ký: {EventItemState.LuckyCoinsRegistered}" : $"Registered Lucky Coins: {EventItemState.LuckyCoinsRegistered}",
+            UiLanguage.T("Register adds one Lucky Coin of your inventory.", "Đăng ký sẽ thêm một Đồng Xu May Mắn trong túi đồ của bạn."),
+            UiLanguage.T("Exchange trades 10, 20 or 30 Lucky Coins of your inventory for a reward.", "Đổi 10, 20 hoặc 30 Đồng Xu May Mắn trong túi đồ lấy phần thưởng."),
         ];
 
         public void Open()

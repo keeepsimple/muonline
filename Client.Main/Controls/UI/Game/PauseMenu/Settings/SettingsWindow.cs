@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Client.Main.Controls.UI.Ornate;
+using Client.Main.Core.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -35,7 +36,7 @@ namespace Client.Main.Controls.UI.Game.PauseMenu.Settings
 
         public SettingsWindow() : base(new Point(WindowWidth, WindowHeight))
         {
-            Title = "SETTINGS";
+            Title = SettingsText.Tr("SETTINGS");
             ShowCloseButton = true;
             _categories = SettingsCatalog.Create(() => _rebuildRequested = true);
             SelectCategory(0);
@@ -91,6 +92,7 @@ namespace Client.Main.Controls.UI.Game.PauseMenu.Settings
 
         public override void Update(GameTime gameTime)
         {
+            Title = SettingsText.Tr("SETTINGS");
             if (_rebuildRequested && Visible)
             {
                 _rebuildRequested = false;
@@ -248,14 +250,14 @@ namespace Client.Main.Controls.UI.Game.PauseMenu.Settings
             for (int i = 0; i < _categories.Count; i++)
             {
                 var state = new WidgetState(Hover: Clicks.IsHover(HitTab + i), Selected: i == _category);
-                OrnateWidgets.Tab(sb, TabBounds(i), _categories[i].Name, _categories[i].Icon, state, a);
+                OrnateWidgets.Tab(sb, TabBounds(i), SettingsText.Tr(_categories[i].Name), _categories[i].Icon, state, a);
             }
-            OrnateDraw.TextCentered(sb, "ESC  -  Back", At(18, WindowHeight - 60, TabWidth + 24, 30), 12f, OrnateStyle.TextMuted, a);
+            OrnateDraw.TextCentered(sb, SettingsText.Tr("ESC  -  Back"), At(18, WindowHeight - 60, TabWidth + 24, 30), 12f, OrnateStyle.TextMuted, a);
 
             // Header
             SettingsCategory category = _categories[_category];
-            OrnateDraw.Text(sb, category.Name.ToUpperInvariant(), new Vector2(Frame.X + ContentX + 4, Frame.Y + 64), 22f, OrnateStyle.Gold, a, bold: true);
-            OrnateDraw.Text(sb, category.Subtitle, new Vector2(Frame.X + ContentX + 4, Frame.Y + 97), 12.5f, OrnateStyle.TextMuted, a);
+            OrnateDraw.Text(sb, SettingsText.Tr(category.Name).ToUpperInvariant(), new Vector2(Frame.X + ContentX + 4, Frame.Y + 64), 22f, OrnateStyle.Gold, a, bold: true);
+            OrnateDraw.Text(sb, SettingsText.Tr(category.Subtitle), new Vector2(Frame.X + ContentX + 4, Frame.Y + 97), 12.5f, OrnateStyle.TextMuted, a);
             OrnateDraw.Divider(sb, At(ContentX - 6, 116, ContentRight - ContentX + 12, 26), a);
 
             // Rows
@@ -268,12 +270,14 @@ namespace Client.Main.Controls.UI.Game.PauseMenu.Settings
             Rectangle info = InfoBounds;
             OrnateDraw.Inset(sb, info, a, 0.4f);
             SettingOption hovered = HoveredOption();
-            OrnateDraw.TextLeft(sb, hovered?.Description ?? "Hover over an option to see what it does.",
-                new Rectangle(info.X + 14, info.Y, info.Width - 28, info.Height), 12.5f,
+            string infoText = SettingsText.Tr(hovered?.Description ?? "Hover over an option to see what it does.");
+            // Vietnamese is longer: shrink to fit. English keeps its size.
+            float infoSize = UiLanguage.Vietnamese ? OrnateDraw.FitSize(infoText, 12.5f, info.Width - 28) : 12.5f;
+            OrnateDraw.TextLeft(sb, infoText, new Rectangle(info.X + 14, info.Y, info.Width - 28, info.Height), infoSize,
                 hovered != null ? OrnateStyle.TextLight : OrnateStyle.TextMuted, a);
 
-            OrnateWidgets.Button(sb, BackBounds, "Back", new WidgetState(Clicks.IsHover(HitBack), Clicks.IsPressed(HitBack)), a, overhang: 0.3f);
-            OrnateWidgets.Button(sb, ResumeBounds, "Resume Game", new WidgetState(Clicks.IsHover(HitResume), Clicks.IsPressed(HitResume)), a, overhang: 0.3f);
+            OrnateWidgets.Button(sb, BackBounds, SettingsText.Tr("Back"), new WidgetState(Clicks.IsHover(HitBack), Clicks.IsPressed(HitBack)), a, overhang: 0.3f);
+            OrnateWidgets.Button(sb, ResumeBounds, SettingsText.Tr("Resume Game"), new WidgetState(Clicks.IsHover(HitResume), Clicks.IsPressed(HitResume)), a, overhang: 0.3f);
         }
 
         private SettingOption HoveredOption()
@@ -288,7 +292,7 @@ namespace Client.Main.Controls.UI.Game.PauseMenu.Settings
             SettingOption option = _options[index];
             if (option is SettingHeader)
             {
-                OrnateWidgets.SectionHeader(sb, row, option.Label, a);
+                OrnateWidgets.SectionHeader(sb, row, SettingsText.Tr(option.Label), a);
                 return;
             }
 
@@ -297,7 +301,10 @@ namespace Client.Main.Controls.UI.Game.PauseMenu.Settings
             OrnateWidgets.RowBackground(sb, row, index, hovered, a);
 
             Color labelColor = !available ? OrnateStyle.TextDisabled : hovered ? Color.White : OrnateStyle.TextLight;
-            OrnateDraw.TextLeft(sb, option.Label, new Rectangle(row.X + 16, row.Y, row.Width - ControlWidth - 30, row.Height), 14f, labelColor, a);
+            string label = SettingsText.Tr(option.Label);
+            int labelWidth = row.Width - ControlWidth - 30;
+            float labelSize = UiLanguage.Vietnamese ? OrnateDraw.FitSize(label, 14f, labelWidth - 16) : 14f;
+            OrnateDraw.TextLeft(sb, label, new Rectangle(row.X + 16, row.Y, labelWidth, row.Height), labelSize, labelColor, a);
 
             float controlAlpha = (available ? 1f : 0.4f) * a;
             Rectangle control = ControlBounds(row);
@@ -312,7 +319,7 @@ namespace Client.Main.Controls.UI.Game.PauseMenu.Settings
                     break;
                 case SettingChoice choice:
                     int current = choice.GetIndex();
-                    string text = current >= 0 && current < choice.Choices.Count ? choice.Choices[current] : "Custom";
+                    string text = current >= 0 && current < choice.Choices.Count ? SettingsText.Tr(choice.Choices[current]) : SettingsText.Tr("Custom");
                     OrnateWidgets.Choice(sb, control, text,
                         canLeft: current != 0 && choice.Choices.Count > 0,
                         canRight: current < choice.Choices.Count - 1,

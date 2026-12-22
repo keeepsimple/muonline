@@ -5,6 +5,7 @@ using Client.Main.Controllers;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Inventory;
 using Client.Main.Core.Client;
+using Client.Main.Core.Utilities;
 using Client.Main.Graphics;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
@@ -114,13 +115,13 @@ namespace Client.Main.Controls.UI.Game.Gens
             if (!_gens.IsMember)
             {
                 var gens = _npcGens;
-                buttons.Add(new ButtonSpec($"JOIN {gens.ToString().ToUpperInvariant()}", ModernHudTheme.Accent, () => _ = service.SendGensJoinRequestAsync(gens)));
+                buttons.Add(new ButtonSpec(UiLanguage.Vietnamese ? $"THAM GIA {gens.ToString().ToUpperInvariant()}" : $"JOIN {gens.ToString().ToUpperInvariant()}", ModernHudTheme.Accent, () => _ = service.SendGensJoinRequestAsync(gens)));
             }
             else
             {
-                buttons.Add(new ButtonSpec("LEAVE GENS", ModernHudTheme.Danger, () => RequestDialog.Show("Do you really want to leave the gens?",
+                buttons.Add(new ButtonSpec(UiLanguage.T("LEAVE GENS", "RỜI GENS"), ModernHudTheme.Danger, () => RequestDialog.Show(UiLanguage.T("Do you really want to leave the gens?", "Bạn có chắc muốn rời Gens?"),
                     onAccept: () => _ = service.SendGensLeaveRequestAsync())));
-                buttons.Add(new ButtonSpec("GET REWARD", ModernHudTheme.Accent, () => _ = service.SendGensRewardRequestAsync(_gens.Gens)));
+                buttons.Add(new ButtonSpec(UiLanguage.T("GET REWARD", "NHẬN THƯỞNG"), ModernHudTheme.Accent, () => _ = service.SendGensRewardRequestAsync(_gens.Gens)));
             }
 
             return buttons;
@@ -192,17 +193,17 @@ namespace Client.Main.Controls.UI.Game.Gens
                 PlayerShopUi.DrawPanel(sb, body, ModernHudTheme.BgDarkest, Alpha);
                 if (!_gens.IsMember)
                 {
-                    PlayerShopUi.DrawTextCentered(sb, "You are not a member of a gens.", new Rectangle(body.X, body.Y + 40, body.Width, 18), ModernHudTheme.TextWhite, 13f, Alpha);
-                    PlayerShopUi.DrawTextCentered(sb, "Talk to Duprian or Vanert to join.", new Rectangle(body.X, body.Y + 64, body.Width, 16), ModernHudTheme.TextGray, 11f, Alpha);
+                    PlayerShopUi.DrawTextCentered(sb, UiLanguage.T("You are not a member of a gens.", "Bạn chưa thuộc Gens nào."), new Rectangle(body.X, body.Y + 40, body.Width, 18), ModernHudTheme.TextWhite, 13f, Alpha);
+                    PlayerShopUi.DrawTextCentered(sb, UiLanguage.T("Talk to Duprian or Vanert to join.", "Hãy gặp Duprian hoặc Vanert để tham gia."), new Rectangle(body.X, body.Y + 64, body.Width, 16), ModernHudTheme.TextGray, 11f, Alpha);
                 }
                 else
                 {
                     float y = body.Y + 12;
-                    DrawInfoLine(sb, body, ref y, "Family", _gens.Gens.ToString(), ModernHudTheme.TextGold);
-                    DrawInfoLine(sb, body, ref y, "Rank", _gens.Rank.ToString(), ModernHudTheme.TextWhite);
-                    DrawInfoLine(sb, body, ref y, "Ranking position", _gens.RankingPosition == 0 ? "-" : _gens.RankingPosition.ToString(), ModernHudTheme.TextWhite);
-                    DrawInfoLine(sb, body, ref y, "Contribution", _gens.Contribution.ToString(), ModernHudTheme.TextWhite);
-                    DrawInfoLine(sb, body, ref y, "Next rank needs", _gens.NextRankContribution == 0 ? "-" : _gens.NextRankContribution.ToString(), ModernHudTheme.TextGray);
+                    DrawInfoLine(sb, body, ref y, UiLanguage.T("Family", "Phe"), _gens.Gens.ToString(), ModernHudTheme.TextGold);
+                    DrawInfoLine(sb, body, ref y, UiLanguage.T("Rank", "Cấp bậc"), _gens.Rank.ToString(), ModernHudTheme.TextWhite);
+                    DrawInfoLine(sb, body, ref y, UiLanguage.T("Ranking position", "Thứ hạng"), _gens.RankingPosition == 0 ? "-" : _gens.RankingPosition.ToString(), ModernHudTheme.TextWhite);
+                    DrawInfoLine(sb, body, ref y, UiLanguage.T("Contribution", "Cống hiến"), _gens.Contribution.ToString(), ModernHudTheme.TextWhite);
+                    DrawInfoLine(sb, body, ref y, UiLanguage.T("Next rank needs", "Cần cho cấp bậc sau"), _gens.NextRankContribution == 0 ? "-" : _gens.NextRankContribution.ToString(), ModernHudTheme.TextGray);
                 }
 
                 if (_message.Length > 0)

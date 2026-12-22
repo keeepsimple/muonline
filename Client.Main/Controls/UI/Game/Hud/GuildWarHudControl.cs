@@ -4,6 +4,7 @@ using Client.Main.Controls.UI.Common;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Inventory;
 using Client.Main.Core.Client;
+using Client.Main.Core.Utilities;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
 using MUnique.OpenMU.Network.Packets.ServerToClient;
@@ -44,11 +45,11 @@ namespace Client.Main.Controls.UI.Game.Hud
         {
             string timer = guilds.SoccerRemainingSeconds > 0 ? $"{guilds.SoccerRemainingSeconds / 60}:{guilds.SoccerRemainingSeconds % 60:00}" : string.Empty;
             if (guilds.SoccerScoreVisible)
-                return new View("BATTLE SOCCER", guilds.SoccerRedTeam, guilds.SoccerBlueTeam, guilds.SoccerRedGoals, guilds.SoccerBlueGoals, timer);
+                return new View(UiLanguage.T("BATTLE SOCCER", "BÓNG ĐÁ CHIẾN"), guilds.SoccerRedTeam, guilds.SoccerBlueTeam, guilds.SoccerRedGoals, guilds.SoccerBlueGoals, timer);
             if (!guilds.IsInWar)
                 return null;
-            string own = guilds.OwnGuild?.Name is { Length: > 0 } name ? name : "Your guild";
-            return new View(guilds.WarType == GuildWarType.Soccer ? "BATTLE SOCCER" : "GUILD WAR",
+            string own = guilds.OwnGuild?.Name is { Length: > 0 } name ? name : UiLanguage.T("Your guild", "Bang hội bạn");
+            return new View(guilds.WarType == GuildWarType.Soccer ? UiLanguage.T("BATTLE SOCCER", "BÓNG ĐÁ CHIẾN") : UiLanguage.T("GUILD WAR", "CHIẾN TRANH BANG HỘI"),
                 own, guilds.WarEnemyGuild, guilds.WarOwnScore, guilds.WarEnemyScore, timer);
         }
 

@@ -180,6 +180,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
             public CharacterClassNumber Class;
             public string Name;
             public string Description;
+            public string DescriptionVi;
         }
 
         public CharacterCreationDialog()
@@ -190,43 +191,50 @@ namespace Client.Main.Controls.UI.SelectCharacter
                 { 
                     Class = CharacterClassNumber.DarkWizard, 
                     Name = "Dark Wizard",
-                    Description = "Masters of magical destruction.\nHigh magic damage, low defense."
+                    Description = "Masters of magical destruction.\nHigh magic damage, low defense.",
+                    DescriptionVi = "Bậc thầy hủy diệt bằng phép thuật.\nSát thương phép cao, phòng thủ thấp."
                 },
                 new CharacterClassInfo 
                 { 
                     Class = CharacterClassNumber.DarkKnight, 
                     Name = "Dark Knight",
-                    Description = "Warriors of strength and honor.\nHigh health and physical damage."
+                    Description = "Warriors of strength and honor.\nHigh health and physical damage.",
+                    DescriptionVi = "Chiến binh của sức mạnh và danh dự.\nMáu nhiều, sát thương vật lý cao."
                 },
                 new CharacterClassInfo 
                 { 
                     Class = CharacterClassNumber.FairyElf, 
                     Name = "Fairy Elf",
-                    Description = "Agile archers and healers.\nHigh agility, support abilities."
+                    Description = "Agile archers and healers.\nHigh agility, support abilities.",
+                    DescriptionVi = "Cung thủ và người chữa trị nhanh nhẹn.\nNhanh nhẹn cao, nhiều kỹ năng hỗ trợ."
                 },
                 new CharacterClassInfo 
                 { 
                     Class = CharacterClassNumber.MagicGladiator, 
                     Name = "Magic Gladiator",
-                    Description = "Hybrid warriors with magic.\nBalanced melee and magic skills."
+                    Description = "Hybrid warriors with magic.\nBalanced melee and magic skills.",
+                    DescriptionVi = "Chiến binh kết hợp phép thuật.\nKỹ năng cận chiến và phép thuật cân bằng."
                 },
                 new CharacterClassInfo 
                 { 
                     Class = CharacterClassNumber.DarkLord, 
                     Name = "Dark Lord",
-                    Description = "Commanders with dark powers.\nSummons pets and commands armies."
+                    Description = "Commanders with dark powers.\nSummons pets and commands armies.",
+                    DescriptionVi = "Chỉ huy mang sức mạnh bóng tối.\nTriệu hồi thú cưng và điều khiển quân đội."
                 },
                 new CharacterClassInfo 
                 { 
                     Class = CharacterClassNumber.Summoner, 
                     Name = "Summoner",
-                    Description = "Mystics with curse powers.\nCurses enemies and summons."
+                    Description = "Mystics with curse powers.\nCurses enemies and summons.",
+                    DescriptionVi = "Pháp sư huyền bí với sức mạnh nguyền rủa.\nNguyền rủa kẻ địch và triệu hồi."
                 },
                 new CharacterClassInfo 
                 { 
                     Class = CharacterClassNumber.RageFighter, 
                     Name = "Rage Fighter",
-                    Description = "Hand-to-hand combat masters.\nHighest HP, powerful combos."
+                    Description = "Hand-to-hand combat masters.\nHighest HP, powerful combos.",
+                    DescriptionVi = "Bậc thầy cận chiến tay không.\nHP cao nhất, chuỗi đòn mạnh mẽ."
                 }
             };
 
@@ -405,6 +413,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
             _titleLabel = new LabelControl
             {
                 Text = "CREATE CHARACTER",
+                TextVi = "TẠO NHÂN VẬT",
                 FontSize = 20f,
                 TextColor = Theme.TextGold,
                 Align = ControlAlign.Top | ControlAlign.HorizontalCenter,
@@ -416,6 +425,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
             _nameLabel = new LabelControl
             {
                 Text = "Character Name:",
+                TextVi = "Tên nhân vật:",
                 FontSize = 13f,
                 TextColor = Theme.TextWhite,
                 X = 50,
@@ -442,6 +452,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
             _classSectionLabel = new LabelControl
             {
                 Text = "Select Class:",
+                TextVi = "Chọn nghề:",
                 FontSize = 13f,
                 TextColor = Theme.TextWhite,
                 X = 50,
@@ -487,7 +498,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
             Controls.Add(_classDescriptionLabel);
 
             // Create button
-            _createButton = CreateModernButton("CREATE CHARACTER", Theme.Success);
+            _createButton = CreateModernButton("CREATE CHARACTER", "TẠO NHÂN VẬT", Theme.Success);
             _createButton.X = 50;
             _createButton.Y = 380;
             _createButton.ViewSize = new Point(260, 40);
@@ -495,7 +506,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
             Controls.Add(_createButton);
 
             // Cancel button
-            _cancelButton = CreateModernButton("CANCEL", Theme.BgLight);
+            _cancelButton = CreateModernButton("CANCEL", "HỦY", Theme.BgLight);
             _cancelButton.X = 340;
             _cancelButton.Y = 380;
             _cancelButton.ViewSize = new Point(260, 40);
@@ -523,11 +534,12 @@ namespace Client.Main.Controls.UI.SelectCharacter
             };
         }
 
-        private ButtonControl CreateModernButton(string text, Color baseColor)
+        private ButtonControl CreateModernButton(string text, string textVi, Color baseColor)
         {
             return new ButtonControl
             {
                 Text = text,
+                TextVi = textVi,
                 FontSize = 13f,
                 AutoViewSize = false,
                 BackgroundColor = baseColor,
@@ -554,8 +566,9 @@ namespace Client.Main.Controls.UI.SelectCharacter
         private void UpdateClassDisplay()
         {
             var selectedClass = _availableClasses[_selectedClassIndex];
-            _classLabel.Text = selectedClass.Name;
+            _classLabel.Text = UiLanguage.Name(selectedClass.Name);
             _classDescriptionLabel.Text = selectedClass.Description;
+            _classDescriptionLabel.TextVi = selectedClass.DescriptionVi;
             SelectionChanged?.Invoke(this, EventArgs.Empty);
         }
 
@@ -580,19 +593,19 @@ namespace Client.Main.Controls.UI.SelectCharacter
             
             if (string.IsNullOrWhiteSpace(characterName))
             {
-                MessageWindow.Show("Please enter a character name.");
+                MessageWindow.Show(UiLanguage.T("Please enter a character name.", "Vui lòng nhập tên nhân vật."));
                 return;
             }
 
             if (characterName.Length < 3)
             {
-                MessageWindow.Show("Character name must be at least 3 characters long.");
+                MessageWindow.Show(UiLanguage.T("Character name must be at least 3 characters long.", "Tên nhân vật phải có ít nhất 3 ký tự."));
                 return;
             }
 
             if (characterName.Length > 10)
             {
-                MessageWindow.Show("Character name must be 10 characters or less.");
+                MessageWindow.Show(UiLanguage.T("Character name must be 10 characters or less.", "Tên nhân vật tối đa 10 ký tự."));
                 return;
             }
 
@@ -742,7 +755,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
                     ? ClassicClassSelectedSource
                     : hover ? ClassicClassHoverSource : ClassicClassDefaultSource;
                 DrawPieceAspectFit(sprite, pixel, _s6ClassButton, rect, source);
-                DrawCentered(sprite, font, _availableClasses[i].Name, rect,
+                DrawCentered(sprite, font, UiLanguage.Name(_availableClasses[i].Name), rect,
                     selected ? ModernHudTheme.TextGold : ModernHudTheme.TextWhite, 0.42f);
 
             }
@@ -755,18 +768,18 @@ namespace Client.Main.Controls.UI.SelectCharacter
 
             DrawPiece(sprite, pixel, _s6NameInput, _classicNameInputRect, ClassicNameInputSource);
             DrawPiece(sprite, pixel, _s6NamePlate, _classicNamePlateRect, ClassicNamePlateSource);
-            DrawCentered(sprite, font, "Name", OffsetRect(
+            DrawCentered(sprite, font, UiLanguage.T("Name", "Tên"), OffsetRect(
                 _classicNamePlateRect, ClassicNamePlateTextDX, ClassicNamePlateTextDY),
                 ModernHudTheme.TextWhite, 0.42f);
             DrawString(sprite, font, _nameInput.Value, _classicNameTextRect,
                 ModernHudTheme.TextWhite, 0.45f);
 
-            DrawClassicButton(sprite, pixel, font, _classicOkRect, _createButton.Text,
+            DrawClassicButton(sprite, pixel, font, _classicOkRect, _createButton.DisplayText,
                 _createButton.IsMouseOver || _createButton.IsMousePressed);
-            DrawClassicButton(sprite, pixel, font, _classicCancelRect, _cancelButton.Text,
+            DrawClassicButton(sprite, pixel, font, _classicCancelRect, _cancelButton.DisplayText,
                 _cancelButton.IsMouseOver || _cancelButton.IsMousePressed);
 
-            DrawCentered(sprite, font, _titleLabel.Text,
+            DrawCentered(sprite, font, _titleLabel.DisplayText,
                 new Rectangle(0, 18, UiScaler.VirtualSize.X, 34),
                 ModernHudTheme.TextWhite, 0.58f);
         }
@@ -882,7 +895,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
 
         private void DrawClassicDescription(SpriteBatch sprite, SpriteFont font)
         {
-            string text = _classDescriptionLabel.Text;
+            string text = _classDescriptionLabel.DisplayText;
             if (string.IsNullOrWhiteSpace(text))
                 return;
 

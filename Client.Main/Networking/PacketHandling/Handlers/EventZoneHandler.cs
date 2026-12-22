@@ -87,7 +87,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 if (success)
                     KanturuGatewayWindow.Instance.Hide();
                 else
-                    RequestDialog.ShowInfo("You cannot enter Kanturu right now.");
+                    RequestDialog.ShowInfo(UiLanguage.T("You cannot enter Kanturu right now.", "Hiện tại bạn không thể vào Kanturu."));
             });
             return Task.CompletedTask;
         }
@@ -121,7 +121,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 try
                 {
                     if (ShowMayaWideAreaAttack(MuGame.Instance?.ActiveScene?.World, storm) == null)
-                        ShowSystemMessage(storm ? "Maya unleashes a storm!" : "Maya calls down a rain of stones!");
+                        ShowSystemMessage(storm ? UiLanguage.T("Maya unleashes a storm!", "Maya tung ra cơn bão!") : UiLanguage.T("Maya calls down a rain of stones!", "Maya triệu hồi mưa đá!"));
                 }
                 catch (Exception ex)
                 {
@@ -185,8 +185,8 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             int altar = BinaryPrimitives.ReadUInt16BigEndian(packet.Span[6..]) - 317;
             MuGame.ScheduleOnMainThread(() => CrywolfEventState.SetAltarState(altar, altarState));
             ShowSystemMessage(success
-                ? $"You are now the guardian of altar {altar + 1}. Pray to protect the Wolf Statue."
-                : $"The contract with altar {altar + 1} failed.");
+                ? UiLanguage.T($"You are now the guardian of altar {altar + 1}. Pray to protect the Wolf Statue.", $"Bạn là người bảo vệ bàn thờ {altar + 1}. Hãy cầu nguyện để bảo vệ Tượng Sói.")
+                : UiLanguage.T($"The contract with altar {altar + 1} failed.", $"Giao ước với bàn thờ {altar + 1} thất bại."));
             return Task.CompletedTask;
         }
 
@@ -319,7 +319,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             if (packet.Length < 5) return Task.CompletedTask;
             bool success = packet.Span[4] == 1;
             MuGame.ScheduleOnMainThread(() => RaklionEventState.SetBattleResult(success));
-            ShowSystemMessage(success ? "Selupan has been defeated!" : "The battle against Selupan has failed.");
+            ShowSystemMessage(success ? UiLanguage.T("Selupan has been defeated!", "Selupan đã bị đánh bại!") : UiLanguage.T("The battle against Selupan has failed.", "Trận chiến với Selupan đã thất bại."));
             return Task.CompletedTask;
         }
 
@@ -336,18 +336,18 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
         public static string DescribeLuckyCoinRegistration(byte result, uint count) => result switch
         {
-            1 => $"The Lucky Coin was registered. Registered Lucky Coins: {count}.",
-            0 => "You have no Lucky Coin in your inventory.",
-            100 => "This account has already applied.",
-            _ => $"The Lucky Coin registration failed ({result}).",
+            1 => UiLanguage.T($"The Lucky Coin was registered. Registered Lucky Coins: {count}.", $"Đã đăng ký Đồng Xu May Mắn. Số Đồng Xu May Mắn đã đăng ký: {count}."),
+            0 => UiLanguage.T("You have no Lucky Coin in your inventory.", "Bạn không có Đồng Xu May Mắn trong túi đồ."),
+            100 => UiLanguage.T("This account has already applied.", "Tài khoản này đã đăng ký rồi."),
+            _ => UiLanguage.T($"The Lucky Coin registration failed ({result}).", $"Đăng ký Đồng Xu May Mắn thất bại ({result})."),
         };
 
         public static string DescribeLuckyCoinExchange(byte result) => result switch
         {
-            1 => "The Lucky Coins were exchanged.",
-            0 => "You don't have enough Lucky Coins.",
-            2 => "Your inventory needs a free space of 2 x 4.",
-            _ => $"The Lucky Coin exchange failed ({result}).",
+            1 => UiLanguage.T("The Lucky Coins were exchanged.", "Đã đổi Đồng Xu May Mắn."),
+            0 => UiLanguage.T("You don't have enough Lucky Coins.", "Bạn không đủ Đồng Xu May Mắn."),
+            2 => UiLanguage.T("Your inventory needs a free space of 2 x 4.", "Túi đồ cần trống một ô 2 x 4."),
+            _ => UiLanguage.T($"The Lucky Coin exchange failed ({result}).", $"Đổi Đồng Xu May Mắn thất bại ({result})."),
         };
 
         // Season 6 gets LuckyCoinRegistrationResponse (enum result) from LuckyCoinViewPlugIn; the older

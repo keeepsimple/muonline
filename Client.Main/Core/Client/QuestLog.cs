@@ -59,17 +59,17 @@ namespace Client.Main.Core.Client
 
         public static string ConditionText(Condition c) => c.Type switch
         {
-            ConditionType.MonsterKills => $"Kill {NpcDatabase.GetNpcName(c.RequirementId)}",
-            ConditionType.Item => $"Bring {ItemName(c.RequirementId)}",
+            ConditionType.MonsterKills => UiLanguage.Vietnamese ? $"Tiêu diệt {UiLanguage.Name(NpcDatabase.GetNpcName(c.RequirementId))}" : $"Kill {UiLanguage.Name(NpcDatabase.GetNpcName(c.RequirementId))}",
+            ConditionType.Item => UiLanguage.Vietnamese ? $"Mang {ItemName(c.RequirementId)}" : $"Bring {ItemName(c.RequirementId)}",
             _ => c.Type.ToString(),
         };
 
         public static string RewardText(Reward r) => r.Type switch
         {
-            RewardType.Experience => $"{r.Count:N0} Exp",
+            RewardType.Experience => UiLanguage.Vietnamese ? $"{r.Count:N0} EXP" : $"{r.Count:N0} Exp",
             RewardType.Money => $"{r.Count:N0} Zen",
             RewardType.Item => r.Count > 1 ? $"{ItemName(r.RewardId)} x{r.Count}" : ItemName(r.RewardId),
-            RewardType.GensContribution => $"{r.Count} gens contribution",
+            RewardType.GensContribution => UiLanguage.Vietnamese ? $"{r.Count} điểm cống hiến Gens" : $"{r.Count} gens contribution",
             _ => $"{r.Type} {r.Count}",
         };
 
@@ -80,11 +80,11 @@ namespace Client.Main.Core.Client
             short number = (short)(itemType & 0x1FF);
             try
             {
-                return ItemDatabase.GetItemName(group, number) ?? $"item {group}/{number}";
+                return UiLanguage.Name(ItemDatabase.GetItemName(group, number)) ?? (UiLanguage.Vietnamese ? $"vật phẩm {group}/{number}" : $"item {group}/{number}");
             }
             catch (System.Exception)
             {
-                return $"item {group}/{number}";
+                return UiLanguage.Vietnamese ? $"vật phẩm {group}/{number}" : $"item {group}/{number}";
             }
         }
     }

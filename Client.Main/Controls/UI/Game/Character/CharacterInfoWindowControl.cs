@@ -51,6 +51,7 @@ namespace Client.Main.Controls.UI.Game.Character
         private static float[] s_statRowY => IsSeason6 ? s_season6StatRowY : s_classicStatRowY;
 
         private static readonly string[] s_statShortNames = { "STR", "AGI", "STA", "ENE", "CMD" };
+        private static readonly string[] s_statShortNamesVi = { "Sức mạnh", "Nhanh nhẹn", "Thể lực", "Năng lượng", "Chỉ huy" };
 
         private static readonly string[] s_additionalPreloadTextures =
         {
@@ -577,8 +578,8 @@ namespace Client.Main.Controls.UI.Game.Character
             for (int i = 0; i < BTN_STAT_COUNT; i++)
             {
                 string label = i == BTN_STAT_COUNT - 1 && !_lastIsDarkLordFamily
-                    ? "COMBAT"
-                    : s_statShortNames[i];
+                    ? UiLanguage.T("COMBAT", "CHIẾN ĐẤU")
+                    : (UiLanguage.Vietnamese ? s_statShortNamesVi : s_statShortNames)[i];
                 Vector2 position = new(23f, s_statRowY[i] - 1f);
                 spriteBatch.DrawString(font, label, position + Vector2.One, Color.Black * 0.6f,
                     0f, Vector2.Zero, labelScale, SpriteEffects.None, 0f);
@@ -986,6 +987,8 @@ namespace Client.Main.Controls.UI.Game.Character
             _hasCachedSnapshot = false;
         }
 
+        private int _cachedLanguageVersion = -1;
+
         private void UpdateDisplayData()
         {
             if (_characterState == null)
@@ -999,11 +1002,14 @@ namespace Client.Main.Controls.UI.Game.Character
             }
 
             var snapshot = CharacterInfoSnapshot.Create(_characterState);
-            if (_hasCachedSnapshot && snapshot.Equals(_cachedSnapshot))
+            if (_hasCachedSnapshot && snapshot.Equals(_cachedSnapshot) && _cachedLanguageVersion == UiLanguage.Version)
             {
                 return;
             }
 
+            if (_cachedLanguageVersion != UiLanguage.Version)
+                InvalidateStaticSurface(); // the static surface holds captions
+            _cachedLanguageVersion = UiLanguage.Version;
             ApplySnapshot(snapshot);
             _cachedSnapshot = snapshot;
             _hasCachedSnapshot = true;
@@ -1011,6 +1017,7 @@ namespace Client.Main.Controls.UI.Game.Character
 
         private void ApplySnapshot(CharacterInfoSnapshot snapshot)
         {
+            bool vi = UiLanguage.Vietnamese;
             // Check if class family changed - need to redraw static surface
             bool isDarkLordFamily = snapshot.IsDarkLordFamily;
             if (isDarkLordFamily != _lastIsDarkLordFamily)
@@ -1020,16 +1027,16 @@ namespace Client.Main.Controls.UI.Game.Character
             }
 
             _nameText.Text = snapshot.Name;
-            _classText.Text = $"({CharacterClassDatabase.GetClassName(snapshot.Class)})";
+            _classText.Text = $"({UiLanguage.Name(CharacterClassDatabase.GetClassName(snapshot.Class))})";
 
             if (snapshot.MasterLevel > 0)
             {
-                _levelText.Text = $"Master Lv. {snapshot.MasterLevel}";
+                _levelText.Text = vi ? $"Cấp Master {snapshot.MasterLevel}" : $"Master Lv. {snapshot.MasterLevel}";
                 _expText.Text = "----------";
                 if (snapshot.MasterLevelUpPoints > 0)
                 {
                     _statPointsText.Visible = true;
-                    _statPointsText.Text = $"Points: {snapshot.MasterLevelUpPoints}";
+                    _statPointsText.Text = vi ? $"Điểm: {snapshot.MasterLevelUpPoints}" : $"Points: {snapshot.MasterLevelUpPoints}";
                 }
                 else
                 {
@@ -1039,10 +1046,10 @@ namespace Client.Main.Controls.UI.Game.Character
             }
             else
             {
-                _levelText.Text = $"Level: {snapshot.Level}";
+                _levelText.Text = vi ? $"Cấp: {snapshot.Level}" : $"Level: {snapshot.Level}";
                 _expText.Text = $"Exp: {snapshot.Experience} / {snapshot.ExperienceForNextLevel}";
                 _statPointsText.Visible = snapshot.LevelUpPoints > 0;
-                _statPointsText.Text = snapshot.LevelUpPoints > 0 ? $"Points: {snapshot.LevelUpPoints}" : string.Empty;
+                _statPointsText.Text = snapshot.LevelUpPoints > 0 ? (vi ? $"Điểm: {snapshot.LevelUpPoints}" : $"Points: {snapshot.LevelUpPoints}") : string.Empty;
             }
 
             ushort usedFruitPoints = snapshot.Level > 9 ? snapshot.UsedFruitPoints : (ushort)0;
@@ -1053,8 +1060,8 @@ namespace Client.Main.Controls.UI.Game.Character
             int negativeProbability = GetFruitProbability(usedNegativeFruitPoints, maxNegativeFruitPoints);
             _fruitProbText.Text = $"[+]{positiveProbability}% | [-]{negativeProbability}%";
             _fruitStatsText.Text =
-                $"Create {usedFruitPoints}/{maxFruitPoints} | " +
-                $"Decrease {-usedNegativeFruitPoints}/{-maxNegativeFruitPoints}";
+                (vi ? "Tạo " : "Create ") + $"{usedFruitPoints}/{maxFruitPoints} | " +
+                (vi ? "Giảm " : "Decrease ") + $"{-usedNegativeFruitPoints}/{-maxNegativeFruitPoints}";
 
             for (int i = 0; i < BTN_STAT_COUNT; i++)
             {
@@ -1068,25 +1075,25 @@ namespace Client.Main.Controls.UI.Game.Character
             if (snapshot.HasPhysicalDamage)
             {
                 _strDetail1Text.Visible = true;
-                _strDetail1Text.Text = $"Attack Damage: {snapshot.PhysicalMin}~{snapshot.PhysicalMax}";
+                _strDetail1Text.Text = (vi ? "Sát thương: " : "Attack Damage: ") + $"{snapshot.PhysicalMin}~{snapshot.PhysicalMax}";
                 _strDetail2Text.Visible = true;
-                _strDetail2Text.Text = $"Attack Speed: +{snapshot.AttackSpeed}";
+                _strDetail2Text.Text = (vi ? "Tốc độ đánh: +" : "Attack Speed: +") + snapshot.AttackSpeed;
             }
             else
             {
                 ushort totalStr = (ushort)(snapshot.BaseStrength + snapshot.AddedStrength);
                 _strDetail1Text.Visible = true;
-                _strDetail1Text.Text = $"Strength: {totalStr}";
+                _strDetail1Text.Text = (vi ? "Sức mạnh: " : "Strength: ") + totalStr;
                 _strDetail2Text.Visible = false;
                 _strDetail2Text.Text = string.Empty;
             }
 
             _agiDetail1Text.Visible = true;
-            _agiDetail1Text.Text = $"Defense: +{snapshot.Defense}";
+            _agiDetail1Text.Text = (vi ? "Phòng thủ: +" : "Defense: +") + snapshot.Defense;
             _agiDetail2Text.Visible = true;
-            _agiDetail2Text.Text = $"Attack Rate: {snapshot.PvPAttackRate}%";
+            _agiDetail2Text.Text = (vi ? "Tỉ lệ tấn công: " : "Attack Rate: ") + $"{snapshot.PvPAttackRate}%";
             _agiDetail3Text.Visible = true;
-            _agiDetail3Text.Text = $"Defense Rate: {snapshot.PvPDefenseRate}%";
+            _agiDetail3Text.Text = (vi ? "Tỉ lệ phòng thủ: " : "Defense Rate: ") + $"{snapshot.PvPDefenseRate}%";
 
             _vitDetail1Text.Visible = true;
             _vitDetail1Text.Text = $"HP: {snapshot.CurrentHealth}/{snapshot.MaxHealth}";
@@ -1096,7 +1103,7 @@ namespace Client.Main.Controls.UI.Game.Character
             if (snapshot.HasMagicalDamage)
             {
                 _eneDetail1Text.Visible = true;
-                _eneDetail1Text.Text = $"Wizardry Damage: {snapshot.MagicalMin}~{snapshot.MagicalMax}";
+                _eneDetail1Text.Text = (vi ? "Sát thương phép: " : "Wizardry Damage: ") + $"{snapshot.MagicalMin}~{snapshot.MagicalMax}";
                 _eneDetail2Text.Visible = true;
                 _eneDetail2Text.Text = $"Mana: {snapshot.CurrentMana}/{snapshot.MaxMana}";
                 _eneDetail3Text.Visible = true;
@@ -1113,9 +1120,9 @@ namespace Client.Main.Controls.UI.Game.Character
             }
 
             _pvmInfo1Text.Visible = true;
-            _pvmInfo1Text.Text = $"PvM Attack Success Rate: {snapshot.PvMAttackRate}%";
+            _pvmInfo1Text.Text = (vi ? "Tỉ lệ tấn công PvM: " : "PvM Attack Success Rate: ") + $"{snapshot.PvMAttackRate}%";
             _pvmInfo2Text.Visible = true;
-            _pvmInfo2Text.Text = $"PvM Defense Success Rate: {snapshot.PvMDefenseRate}%";
+            _pvmInfo2Text.Text = (vi ? "Tỉ lệ phòng thủ PvM: " : "PvM Defense Success Rate: ") + $"{snapshot.PvMDefenseRate}%";
 
             // Show/hide Leadership (CMD) stat value text based on character class
             _statValueTexts[4].Visible = isDarkLordFamily;
@@ -1166,7 +1173,7 @@ namespace Client.Main.Controls.UI.Game.Character
             if (_networkManager == null || !_networkManager.IsConnected || _networkManager.CurrentState < ClientConnectionState.InGame)
             {
                 _logger.LogWarning("Cannot increase stat: Not connected to game server or invalid state.");
-                MessageWindow.Show("Cannot add stat points: Not connected to server or not in game.");
+                MessageWindow.Show(UiLanguage.T("Cannot add stat points: Not connected to server or not in game.", "Không thể cộng điểm: chưa kết nối máy chủ hoặc chưa vào game."));
                 return;
             }
 
@@ -1184,7 +1191,7 @@ namespace Client.Main.Controls.UI.Game.Character
                 !(_characterState.Class == CharacterClassNumber.DarkLord || _characterState.Class == CharacterClassNumber.LordEmperor))
             {
                 _logger.LogInformation("Cannot add Leadership points for non-Dark Lord character.");
-                MessageWindow.Show("Only Dark Lords can add Leadership points.");
+                MessageWindow.Show(UiLanguage.T("Only Dark Lords can add Leadership points.", "Chỉ Chúa Tể mới cộng được điểm Chỉ huy."));
                 return;
             }
 
@@ -1197,7 +1204,7 @@ namespace Client.Main.Controls.UI.Game.Character
             else
             {
                 _logger.LogError("CharacterService is null. Cannot send stat increase request.");
-                MessageWindow.Show("Internal error: Could not add points.");
+                MessageWindow.Show(UiLanguage.T("Internal error: Could not add points.", "Lỗi nội bộ: không thể cộng điểm."));
             }
         }
 

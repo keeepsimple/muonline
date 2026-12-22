@@ -68,16 +68,16 @@ namespace Client.Main.Controls.UI.Game
 
             if (_isRepairShop)
             {
-                OrnateItemUi.ActionButton(sb, Translate(_repairButtonRect), "repair", "Repair",
+                OrnateItemUi.ActionButton(sb, Translate(_repairButtonRect), "repair", UiLanguage.T("Repair", "Sửa"),
                     new WidgetState(Hover: _repairButtonHovered, Selected: repairing), alpha);
-                OrnateItemUi.ActionButton(sb, Translate(_repairAllButtonRect), "repair", "Repair All",
+                OrnateItemUi.ActionButton(sb, Translate(_repairAllButtonRect), "repair", UiLanguage.T("Repair All", "Sửa tất cả"),
                     new WidgetState(Hover: _repairAllButtonHovered), alpha);
             }
 
-            OrnateItemUi.ZenField(sb, Translate(_ornateZenRect), _characterState?.InventoryZen ?? 0, alpha, "Your Zen");
+            OrnateItemUi.ZenField(sb, Translate(_ornateZenRect), _characterState?.InventoryZen ?? 0, alpha, UiLanguage.T("Your Zen", "Zen của bạn"));
 
             OrnateWidgets.CloseButton(sb, Translate(_closeButtonRect), _closeHovered, alpha);
-            OrnateDraw.TitlePlaque(sb, repairing ? "Repair" : "Shop", frame.Center.X, frame.Y + 2, 32, alpha);
+            OrnateDraw.TitlePlaque(sb, repairing ? UiLanguage.T("Repair", "Sửa đồ") : UiLanguage.T("Shop", "Cửa hàng"), frame.Center.X, frame.Y + 2, 32, alpha);
         }
 
         private void DrawOrnateItems(SpriteBatch sb, Rectangle grid, float alpha)

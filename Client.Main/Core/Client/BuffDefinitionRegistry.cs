@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using Client.Main.Core.Utilities;
 
 namespace Client.Main.Core.Client
 {
@@ -83,7 +84,7 @@ namespace Client.Main.Core.Client
             return new BuffDefinition
             {
                 EffectId = effectId,
-                Name = $"Effect {(byte)effectId}",
+                Name = UiLanguage.T($"Effect {(byte)effectId}", $"Hiệu ứng {(byte)effectId}"),
             };
         }
 

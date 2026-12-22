@@ -928,6 +928,7 @@ namespace Client.Main.Controls.UI.Game.Hud
 
         private static string GetCompanionName(int itemId, string? defaultName)
         {
+            // English name: translated at draw time (the info is cached across language changes).
             return itemId switch
             {
                 0 => "Guardian Angel",
@@ -1019,7 +1020,7 @@ namespace Client.Main.Controls.UI.Game.Hud
                 sb.Draw(pixel, new Rectangle(fillRect.X, fillRect.Y, fillRect.Width, 1), info.FillColor * 0.65f);
             }
 
-            string text = $"{info.Name} {info.Current}/{info.Maximum}";
+            string text = $"{UiLanguage.Name(info.Name)} {info.Current}/{info.Maximum}";
             float scale = 0.32f;
             Vector2 size = _font!.MeasureString(text) * scale;
             Vector2 textPos = new(
@@ -1251,7 +1252,7 @@ namespace Client.Main.Controls.UI.Game.Hud
                 if (_font != null)
                 {
                     float nameScale = 0.36f;
-                    string displayName = candidate.Name;
+                    string displayName = UiLanguage.Name(candidate.Name);
                     float nameX = iconRect.Right + 5;
                     float nameY = rect.Y + (rect.Height - _font.MeasureString(displayName).Y * nameScale) / 2f;
 

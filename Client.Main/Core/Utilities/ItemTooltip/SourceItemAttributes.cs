@@ -92,7 +92,7 @@ namespace Client.Main.Core.Utilities.ItemTooltip
         {
             var p = new SourceItemAttribute();
             if (def == null) return p;
-            p.Name = def.Name ?? string.Empty;
+            p.Name = UiLanguage.Name(def.Name) ?? string.Empty;
             p.TwoHand = def.TwoHanded;
             p.Level = def.DropLevel;
             p.m_wSkillIndex = def.SkillIndex;

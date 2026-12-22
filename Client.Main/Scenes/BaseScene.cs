@@ -1,3 +1,4 @@
+using Client.Main.Core.Utilities;
 using Client.Main.Controllers;
 using Client.Main.Controls;
 using Client.Main.Controls.UI;
@@ -76,20 +77,20 @@ namespace Client.Main.Scenes
 
         public async Task ChangeWorldAsync<T>(Action<string, float> progressCallback = null) where T : WorldControl, new()
         {
-            progressCallback?.Invoke("Disposing previous world...", 0.0f * (progressCallback == null ? 1.0f : 1.0f)); // Progress for this step
+            progressCallback?.Invoke(UiLanguage.T("Disposing previous world...", "Đang giải phóng thế giới cũ..."), 0.0f * (progressCallback == null ? 1.0f : 1.0f)); // Progress for this step
             World?.Dispose();
 
-            progressCallback?.Invoke($"Creating World {typeof(T).Name}...", 0.1f * (progressCallback == null ? 1.0f : 1.0f));
+            progressCallback?.Invoke(UiLanguage.T($"Creating World {typeof(T).Name}...", $"Đang tạo thế giới {typeof(T).Name}..."), 0.1f * (progressCallback == null ? 1.0f : 1.0f));
             var newWorld = new T();
             Controls.Add(newWorld);
 
-            progressCallback?.Invoke($"Initializing World {typeof(T).Name}...", 0.2f * (progressCallback == null ? 1.0f : 1.0f));
+            progressCallback?.Invoke(UiLanguage.T($"Initializing World {typeof(T).Name}...", $"Đang khởi tạo thế giới {typeof(T).Name}..."), 0.2f * (progressCallback == null ? 1.0f : 1.0f));
             // If WorldControl needs fine-grained progress, it would need InitializeWithProgressReporting too.
             // For now, its Initialize() is treated as one block.
             await newWorld.Initialize();
 
             World = newWorld;
-            progressCallback?.Invoke($"World {typeof(T).Name} Ready.", 1.0f * (progressCallback == null ? 1.0f : 1.0f));
+            progressCallback?.Invoke(UiLanguage.T($"World {typeof(T).Name} Ready.", $"Thế giới {typeof(T).Name} đã sẵn sàng."), 1.0f * (progressCallback == null ? 1.0f : 1.0f));
 
             DebugPanel.Dispose();
         }
@@ -127,20 +128,20 @@ namespace Client.Main.Scenes
                 if (!usesReservedInitialization)
                     Status = GameControlStatus.Initializing;
 
-                Report($"Initializing {GetType().Name}...", 0.05f);
+                Report(UiLanguage.T($"Initializing {GetType().Name}...", $"Đang khởi tạo {GetType().Name}..."), 0.05f);
 
                 var controlsToInitialize = Controls
                     .Where(control => control.Status == GameControlStatus.NonInitialized)
                     .ToArray();
                 if (controlsToInitialize.Length > 0)
                 {
-                    Report($"Initializing UI Controls for {GetType().Name}...", 0.10f);
+                    Report(UiLanguage.T($"Initializing UI Controls for {GetType().Name}...", $"Đang khởi tạo giao diện của {GetType().Name}..."), 0.10f);
                     await InitializeControlsInBatchesAsync(controlsToInitialize, Report);
-                    Report($"UI Controls Initialized for {GetType().Name}.", 0.15f);
+                    Report(UiLanguage.T($"UI Controls Initialized for {GetType().Name}.", $"Đã khởi tạo giao diện của {GetType().Name}."), 0.15f);
                 }
                 else
                 {
-                    Report($"No new UI Controls to initialize for {GetType().Name}.", 0.15f);
+                    Report(UiLanguage.T($"No new UI Controls to initialize for {GetType().Name}.", $"Không có giao diện mới cần khởi tạo cho {GetType().Name}."), 0.15f);
                 }
 
                 await MuGame.YieldToNextFrameAsync(
@@ -156,11 +157,11 @@ namespace Client.Main.Scenes
                     $"SceneInit.{GetType().Name}.Finalize",
                     MainThreadDispatcher.WorkPriority.Critical);
 
-                Report($"Finalizing {GetType().Name}...", 0.95f);
+                Report(UiLanguage.T($"Finalizing {GetType().Name}...", $"Đang hoàn tất {GetType().Name}..."), 0.95f);
                 AfterLoad();
 
                 Status = GameControlStatus.Ready;
-                Report($"{GetType().Name} Ready.", 1.0f);
+                Report(UiLanguage.T($"{GetType().Name} Ready.", $"{GetType().Name} đã sẵn sàng."), 1.0f);
 
                 // Complete this workflow outside the current dispatcher action so the parent
                 // scene-change state machine cannot inherit the complete finalization cost.
@@ -170,7 +171,7 @@ namespace Client.Main.Scenes
             {
                 _logger?.LogDebug($"Error during InitializeWithProgressReporting for {GetType().Name}: {e.Message}{Environment.NewLine}{e.StackTrace}");
                 Status = GameControlStatus.Error;
-                Report($"Error initializing {GetType().Name}: {e.Message}", 1.0f);
+                Report(UiLanguage.T($"Error initializing {GetType().Name}: {e.Message}", $"Lỗi khi khởi tạo {GetType().Name}: {e.Message}"), 1.0f);
                 throw;
             }
         }
@@ -200,7 +201,7 @@ namespace Client.Main.Scenes
                     MainThreadDispatcher.WorkPriority.High);
 
                 report?.Invoke(
-                    $"Initializing UI Controls for {GetType().Name} ({initialized}/{controls.Length})...",
+                    UiLanguage.T($"Initializing UI Controls for {GetType().Name} ({initialized}/{controls.Length})...", $"Đang khởi tạo giao diện của {GetType().Name} ({initialized}/{controls.Length})..."),
                     0.10f + 0.05f * initialized / Math.Max(1, controls.Length));
             }
         }
@@ -208,9 +209,9 @@ namespace Client.Main.Scenes
         protected virtual async Task LoadSceneContentWithProgress(Action<string, float> progressCallback)
         {
             // Base implementation calls the old Load method and reports basic progress
-            progressCallback?.Invoke($"Loading content for {GetType().Name}...", 0.2f); // Generic start
+            progressCallback?.Invoke(UiLanguage.T($"Loading content for {GetType().Name}...", $"Đang tải nội dung của {GetType().Name}..."), 0.2f); // Generic start
             await Load(); // Calls existing Load method of the derived scene
-            progressCallback?.Invoke($"Content loaded for {GetType().Name}.", 0.9f); // Generic end
+            progressCallback?.Invoke(UiLanguage.T($"Content loaded for {GetType().Name}.", $"Đã tải nội dung của {GetType().Name}."), 0.9f); // Generic end
         }
 
         public override void Update(GameTime gameTime)

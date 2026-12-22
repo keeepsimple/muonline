@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using Client.Main.Core.Utilities;
 using Client.Main.Models;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Friends;
@@ -46,7 +47,7 @@ namespace Client.Main.Controls.UI.Game
             _buttons.Add((local, text, enabled, click));
         }
 
-        protected void AddCloseButton(int row, int column, int columns) => AddButton(row, column, columns, () => "CLOSE", () => true, Hide);
+        protected void AddCloseButton(int row, int column, int columns) => AddButton(row, column, columns, () => UiLanguage.T("CLOSE", "ĐÓNG"), () => true, Hide);
 
         public override void Hide()
         {

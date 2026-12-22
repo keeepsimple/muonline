@@ -804,6 +804,9 @@ namespace Client.Main.Controls.UI
             }
         }
 
+        private static readonly string[] s_labels = { "ALL", "PT", "G", "GEN", "W", "SYS", "LOG", "FR", "SZ", "A" };
+        private static readonly string[] s_labelsVi = { "TC", "NH", "BH", "GEN", "TT", "HT", "LOG", "KH", "CỠ", "MỜ" };
+
         private void DrawSeason6()
         {
             SpriteBatch spriteBatch = GraphicsManager.Instance.Sprite;
@@ -827,7 +830,7 @@ namespace Client.Main.Controls.UI
                 _whisperToggleButton, _systemToggleButton, _chatLogToggleButton,
                 _frameToggleButton, _sizeButton, _transparencyButton
             };
-            string[] labels = { "ALL", "PT", "G", "GEN", "W", "SYS", "LOG", "FR", "SZ", "A" };
+            string[] labels = Core.Utilities.UiLanguage.Vietnamese ? s_labelsVi : s_labels;
             for (int i = 0; i < buttons.Length; i++)
             {
                 if (!buttons[i].Visible)

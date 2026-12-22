@@ -848,7 +848,7 @@ namespace Client.Main.Controls.UI.Game
                 return;
             }
 
-            DrawCenteredText(spriteBatch, "Map unavailable", destination, OverlayTheme.Caption * 0.55f, 0.35f);
+            DrawCenteredText(spriteBatch, UiLanguage.T("Map unavailable", "Không có bản đồ"), destination, OverlayTheme.Caption * 0.55f, 0.35f);
         }
 
         private void DrawIsometricMapLayer(
@@ -896,7 +896,7 @@ namespace Client.Main.Controls.UI.Game
             }
 
             const float scale = 0.36f;
-            string caption = _worldName.ToUpperInvariant();
+            string caption = UiLanguage.Name(_worldName).ToUpperInvariant();
             Vector2 size = _font.MeasureString(caption) * scale;
             Rectangle mapRectangle = GetMapScreenRectangle();
             Vector2 position = new(
@@ -936,7 +936,7 @@ namespace Client.Main.Controls.UI.Game
                     ? ProceduralMarkerKind.Npc
                     : ProceduralMarkerKind.Portal;
                 DrawProceduralMarker(spriteBatch, localPosition, kind);
-                AddHoverTarget(localPosition, string.IsNullOrWhiteSpace(marker.Name) ? kind.ToString() : marker.Name);
+                AddHoverTarget(localPosition, string.IsNullOrWhiteSpace(marker.Name) ? (kind == ProceduralMarkerKind.Npc ? "NPC" : UiLanguage.T("Portal", "Cổng dịch chuyển")) : UiLanguage.Name(marker.Name));
             }
         }
 
@@ -970,12 +970,12 @@ namespace Client.Main.Controls.UI.Game
                 else if (walker is MonsterObject)
                 {
                     kind = ProceduralMarkerKind.Monster;
-                    category = "Monster";
+                    category = UiLanguage.T("Monster", "Quái");
                 }
                 else if (walker is PlayerObject)
                 {
                     kind = ProceduralMarkerKind.Player;
-                    category = "Player";
+                    category = UiLanguage.T("Player", "Người chơi");
                 }
                 else
                 {
@@ -1015,7 +1015,7 @@ namespace Client.Main.Controls.UI.Game
                 if (!TryGetLocalMapPosition(new Vector2(x, y), source, drawScale, center, out Vector2 position))
                     continue;
                 DrawProceduralMarker(spriteBatch, position, ProceduralMarkerKind.Npc);
-                AddHoverTarget(position, isGate ? "Castle Gate" : "Guardian Statue");
+                AddHoverTarget(position, isGate ? UiLanguage.T("Castle Gate", "Cổng Thành") : UiLanguage.T("Guardian Statue", "Tượng Hộ Vệ"));
             }
         }
 

@@ -116,6 +116,7 @@ namespace Client.Main.Controls.UI.Game
             _titleLabel = new LabelControl
             {
                 Text = "Warp Command Window",
+                TextVi = "Cửa sổ dịch chuyển",
                 Align = ControlAlign.Top | ControlAlign.HorizontalCenter,
                 X = 0,
                 Y = PADDING_TITLE_TOP,
@@ -144,6 +145,7 @@ namespace Client.Main.Controls.UI.Game
             _closeButton = new ButtonControl
             {
                 Text = "Close",
+                TextVi = "Đóng",
                 X = (ControlSize.X - 60) / 2,
                 Y = ControlSize.Y - PADDING_BOTTOM - (ITEM_HEIGHT + 2), // Na samym dole
                 ViewSize = new Point(60, ITEM_HEIGHT + 2),
@@ -163,6 +165,13 @@ namespace Client.Main.Controls.UI.Game
             ApplyTheme();
             LoadMapData();
             _ = OrnateAssets.PreloadAsync(OrnateItemUi.PreloadPaths);
+            Core.Utilities.UiLanguage.Changed += RefreshMapListUI; // map names
+        }
+
+        public override void Dispose()
+        {
+            Core.Utilities.UiLanguage.Changed -= RefreshMapListUI;
+            base.Dispose();
         }
 
         /// <summary>Modern: ornate window without the child controls; Classic: the original labels and scrollbar.</summary>
@@ -293,7 +302,7 @@ namespace Client.Main.Controls.UI.Game
                 {
                     X = PADDING_LEFT + COL_MAP_NAME_X,
                     Y = currentY,
-                    Text = mapInfo.DisplayName,
+                    Text = Core.Utilities.UiLanguage.Name(mapInfo.DisplayName),
                     FontSize = 9.5f,
                     TextColor = nameColor,
                     ControlSize = new Point(COL_LEVEL_X - COL_MAP_NAME_X - 5, ITEM_HEIGHT - 1)
@@ -637,8 +646,8 @@ namespace Client.Main.Controls.UI.Game
             var header = new Rectangle(rows.X + 10, frame.Y + ORNATE_HEADER_Y, rows.Width - 20, 20);
             int zenRight = header.Right;
             int levelRight = zenRight - ORNATE_ZEN_COLUMN;
-            OrnateDraw.TextLeft(sb, "MAP", header, 11f, OrnateStyle.GoldDim, alpha, bold: true);
-            OrnateDraw.TextRight(sb, "LEVEL", new Rectangle(header.X, header.Y, levelRight - header.X, header.Height), 11f, OrnateStyle.GoldDim, alpha, bold: true);
+            OrnateDraw.TextLeft(sb, Core.Utilities.UiLanguage.T("MAP", "BẢN ĐỒ"), header, 11f, OrnateStyle.GoldDim, alpha, bold: true);
+            OrnateDraw.TextRight(sb, Core.Utilities.UiLanguage.T("LEVEL", "CẤP"), new Rectangle(header.X, header.Y, levelRight - header.X, header.Height), 11f, OrnateStyle.GoldDim, alpha, bold: true);
             OrnateDraw.TextRight(sb, "ZEN", header, 11f, OrnateStyle.GoldDim, alpha, bold: true);
 
             Rectangle list = OrnateListRect;
@@ -663,7 +672,7 @@ namespace Client.Main.Controls.UI.Game
 
                 var text = new Rectangle(row.X + 10, row.Y, row.Width - 20, row.Height);
                 var levelArea = new Rectangle(text.X, text.Y, levelRight - text.X, text.Height);
-                OrnateDraw.TextLeft(sb, map.DisplayName, new Rectangle(text.X, text.Y, levelRight - text.X - ORNATE_LEVEL_COLUMN, text.Height),
+                OrnateDraw.TextLeft(sb, Core.Utilities.UiLanguage.Name(map.DisplayName), new Rectangle(text.X, text.Y, levelRight - text.X - ORNATE_LEVEL_COLUMN, text.Height),
                     12f, name, alpha, bold: hover && map.CanMove);
                 OrnateDraw.TextRight(sb, level.ToString(), levelArea, 12f, levelOk ? OrnateStyle.TextMuted : OrnateStyle.Danger, alpha);
                 string zen = map.RequiredZen == 0 ? "-" : OrnateItemUi.FormatZenShort(map.RequiredZen);
@@ -682,7 +691,7 @@ namespace Client.Main.Controls.UI.Game
             OrnateItemUi.ZenField(sb, zenField, state?.InventoryZen ?? 0, alpha, "Zen");
 
             OrnateWidgets.CloseButton(sb, OrnateCloseRect, _ornateCloseHovered, alpha);
-            OrnateDraw.TitlePlaque(sb, "Warp", frame.Center.X, frame.Y + 2, 40, alpha);
+            OrnateDraw.TitlePlaque(sb, Core.Utilities.UiLanguage.T("Warp", "Dịch chuyển"), frame.Center.X, frame.Y + 2, 40, alpha);
         }
 
         public void ProcessKeyInput(Keys key, bool isRepeated)

@@ -794,7 +794,7 @@ namespace Client.Main.Scenes
             {
                 bar.ArmedSkill = 0;
                 Networking.PacketHandling.Handlers.EventZoneHandler.ShowSystemMessage(
-                    $"Not enough kill points for {Networking.PacketHandling.Handlers.InstancedEventHandler.IllusionTempleSkillName(skill)}.");
+                    UiLanguage.T($"Not enough kill points for {Networking.PacketHandling.Handlers.InstancedEventHandler.IllusionTempleSkillName(skill)}.", $"Không đủ điểm tiêu diệt cho {Networking.PacketHandling.Handlers.InstancedEventHandler.IllusionTempleSkillName(skill)}."));
                 return false;
             }
 

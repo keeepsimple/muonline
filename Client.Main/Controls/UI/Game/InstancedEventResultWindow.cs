@@ -4,6 +4,7 @@ using Client.Main.Controllers;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Friends;
 using Client.Main.Controls.UI.Game.Inventory;
+using Client.Main.Core.Utilities;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -25,7 +26,7 @@ namespace Client.Main.Controls.UI.Game
 
         private static InstancedEventResultWindow? _instance;
 
-        private string _title = "EVENT RESULT";
+        private string? _title; // null: the default title
         private string _headline = string.Empty;
         private Color _headlineColor = ModernHudTheme.TextWhite;
         private List<string> _details = new();
@@ -42,7 +43,7 @@ namespace Client.Main.Controls.UI.Game
         public override bool NonDisposable => true;
         public static InstancedEventResultWindow Instance => _instance ??= new InstancedEventResultWindow();
 
-        protected override string Title => _title;
+        protected override string Title => _title ?? UiLanguage.T("EVENT RESULT", "KẾT QUẢ SỰ KIỆN");
 
         public string Headline => _headline;
         public int RowCount => _rows.Count;
@@ -104,7 +105,7 @@ namespace Client.Main.Controls.UI.Game
                 PlayerShopUi.DrawPanel(sb, table, ModernHudTheme.BgDarkest, Alpha);
                 int nameX = table.X + 8, detailX = table.X + 160, valueX = table.X + 260;
                 sb.Draw(pixel, new Rectangle(table.X + 1, table.Y + 1, table.Width - 2, RowHeight - 2), ModernHudTheme.BgMid * Alpha);
-                PlayerShopUi.DrawText(sb, "Name", new Vector2(nameX, table.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
+                PlayerShopUi.DrawText(sb, UiLanguage.T("Name", "Tên"), new Vector2(nameX, table.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
                 PlayerShopUi.DrawText(sb, _detailHeader, new Vector2(detailX, table.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
                 PlayerShopUi.DrawText(sb, _valueHeader, new Vector2(valueX, table.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
 
@@ -121,7 +122,7 @@ namespace Client.Main.Controls.UI.Game
                 }
             }
 
-            PlayerShopUi.DrawButton(sb, Translate(CloseButtonLocal), "CLOSE", _closeHovered, true, ModernHudTheme.Accent, Alpha, 13f);
+            PlayerShopUi.DrawButton(sb, Translate(CloseButtonLocal), UiLanguage.T("CLOSE", "ĐÓNG"), _closeHovered, true, ModernHudTheme.Accent, Alpha, 13f);
         }
     }
 }

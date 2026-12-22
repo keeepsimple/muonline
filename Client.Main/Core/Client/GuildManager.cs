@@ -331,10 +331,10 @@ namespace Client.Main.Core.Client
         /// <summary>Role caption as in the original client (GlobalText 1300-1302, 1330).</summary>
         public static string GetRoleName(GuildMemberRole role) => role switch
         {
-            GuildMemberRole.GuildMaster => "Guild Master",
-            (GuildMemberRole)64 => "Assistant G.M.",
-            GuildMemberRole.BattleMaster => "Battle Master",
-            GuildMemberRole.NormalMember => "Guild Member",
+            GuildMemberRole.GuildMaster => Utilities.UiLanguage.T("Guild Master", "Bang chủ"),
+            (GuildMemberRole)64 => Utilities.UiLanguage.T("Assistant G.M.", "Phó Bang chủ"),
+            GuildMemberRole.BattleMaster => Utilities.UiLanguage.T("Battle Master", "Trưởng chiến"),
+            GuildMemberRole.NormalMember => Utilities.UiLanguage.T("Guild Member", "Thành viên"),
             _ => string.Empty,
         };
     }

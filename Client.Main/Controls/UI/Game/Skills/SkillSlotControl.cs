@@ -290,7 +290,7 @@ namespace Client.Main.Controls.UI.Game.Skills
                     DrawCenteredText(
                         spriteBatch,
                         font,
-                        "EMPTY",
+                        UiLanguage.T("EMPTY", "TRỐNG"),
                         iconArea,
                         ModernHudTheme.TextDark * Alpha,
                         textScale);
@@ -470,21 +470,24 @@ namespace Client.Main.Controls.UI.Game.Skills
             }
 
             var skillDef = SkillDatabase.GetSkillDefinition(_skill.SkillId);
-            string skillName = SkillDatabase.GetSkillName(_skill.SkillId);
+            string skillName = UiLanguage.Name(SkillDatabase.GetSkillName(_skill.SkillId));
             ushort manaCost = SkillDatabase.GetSkillManaCost(_skill.SkillId);
             ushort agCost = SkillDatabase.GetSkillAGCost(_skill.SkillId);
             uint range = SkillDatabase.GetSkillRange(_skill.SkillId);
             var skillType = SkillDatabase.GetSkillType(_skill.SkillId);
 
+            bool vi = UiLanguage.Vietnamese;
             string typeText = skillType switch
             {
-                SkillType.Area => "Area",
-                SkillType.Target => "Target",
-                SkillType.Self => "Self",
-                _ => "Unknown"
+                SkillType.Area => vi ? "Diện rộng" : "Area",
+                SkillType.Target => vi ? "Mục tiêu" : "Target",
+                SkillType.Self => vi ? "Bản thân" : "Self",
+                _ => vi ? "Không rõ" : "Unknown"
             };
 
-            var tooltip = $"{skillName}\nType: {typeText}  •  Lv {_skill.SkillLevel}";
+            var tooltip = vi
+                ? $"{skillName}\nLoại: {typeText}  •  Cấp {_skill.SkillLevel}"
+                : $"{skillName}\nType: {typeText}  •  Lv {_skill.SkillLevel}";
 
             if (manaCost > 0 || agCost > 0)
             {
@@ -496,13 +499,13 @@ namespace Client.Main.Controls.UI.Game.Skills
             if (skillDef != null)
             {
                 if (skillDef.Damage > 0)
-                    tooltip += $"\nDamage: {skillDef.Damage}";
+                    tooltip += (vi ? "\nSát thương: " : "\nDamage: ") + skillDef.Damage;
 
                 if (range > 0)
-                    tooltip += $"\nRange: {range}";
+                    tooltip += (vi ? "\nTầm đánh: " : "\nRange: ") + range;
 
                 if (skillDef.RequiredLevel > 0)
-                    tooltip += $"\nRequired Lv: {skillDef.RequiredLevel}";
+                    tooltip += (vi ? "\nCấp yêu cầu: " : "\nRequired Lv: ") + skillDef.RequiredLevel;
 
                 // Stat requirements (SourceMain: DemendConditionCheckSkill display)
                 bool hasStats = skillDef.RequiredStrength > 0 || skillDef.RequiredDexterity > 0
@@ -511,20 +514,20 @@ namespace Client.Main.Controls.UI.Game.Skills
                 {
                     tooltip += "\n---";
                     if (skillDef.RequiredStrength > 0)
-                        tooltip += $"\nStr: {skillDef.RequiredStrength}";
+                        tooltip += (vi ? "\nSức mạnh: " : "\nStr: ") + skillDef.RequiredStrength;
                     if (skillDef.RequiredDexterity > 0)
-                        tooltip += $"\nDex: {skillDef.RequiredDexterity}";
+                        tooltip += (vi ? "\nNhanh nhẹn: " : "\nDex: ") + skillDef.RequiredDexterity;
                     if (skillDef.RequiredEnergy > 0)
-                        tooltip += $"\nEne: {skillDef.RequiredEnergy}"; // checked as is (SkillManager.GetUnmetDemand)
+                        tooltip += (vi ? "\nNăng lượng: " : "\nEne: ") + skillDef.RequiredEnergy; // checked as is (SkillManager.GetUnmetDemand)
                     if (skillDef.RequiredLeadership > 0)
-                        tooltip += $"\nCmd: {skillDef.RequiredLeadership}";
+                        tooltip += (vi ? "\nChỉ huy: " : "\nCmd: ") + skillDef.RequiredLeadership;
                 }
 
                 if (skillDef.Delay > 0)
-                    tooltip += $"\nCooldown: {skillDef.Delay / 1000f:F1}s";
+                    tooltip += (vi ? "\nHồi chiêu: " : "\nCooldown: ") + $"{skillDef.Delay / 1000f:F1}s";
 
                 if (skillDef.MasteryType > 0)
-                    tooltip += $"\nMastery: Tier {skillDef.MasteryType}";
+                    tooltip += (vi ? "\nThông thạo: Bậc " : "\nMastery: Tier ") + skillDef.MasteryType;
             }
 
             _tooltipText = tooltip;

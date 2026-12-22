@@ -1,6 +1,7 @@
 using System;
 using Client.Main.Content;
 using Client.Main.Controllers;
+using Client.Main.Core.Utilities;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -130,9 +131,10 @@ namespace Client.Main.Controls.UI.Game.Common
 
             if (font != null && item.Definition.Name != null)
             {
-                string shortName = item.Definition.Name.Length > 5
-                    ? item.Definition.Name[..5] + ".."
-                    : item.Definition.Name;
+                string fullName = UiLanguage.Name(item.Definition.Name);
+                string shortName = fullName.Length > 5
+                    ? fullName[..5] + ".."
+                    : fullName;
 
                 SpriteFont renderFont = GraphicsManager.GetUiFont(8f, out float scale) ?? font;
                 Vector2 size = renderFont.MeasureString(shortName) * scale;

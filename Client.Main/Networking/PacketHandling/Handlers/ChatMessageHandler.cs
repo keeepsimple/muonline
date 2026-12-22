@@ -86,7 +86,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                             var world = scene.World;
                             if (world.TryGetWalkerById(npcId, out var npc) && npc != null)
                             {
-                                string npcName = NpcDatabase.GetNpcName(npcType);
+                                string npcName = UiLanguage.Name(NpcDatabase.GetNpcName(npcType));
                                 var bubble = new ChatBubbleObject(cleaned, npcId, npcName);
                                 world.Objects.Add(bubble);
 

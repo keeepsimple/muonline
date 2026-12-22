@@ -3,6 +3,7 @@ using System;
 using Client.Main.Controllers;
 using Client.Main.Controls.UI.Common;
 using Client.Main.Controls.UI.Ornate;
+using Client.Main.Core.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -32,6 +33,7 @@ namespace Client.Main.Controls.UI.Game.Hud
 
         private static readonly string[] MenuIcons = { "settings", "character", "inventory", "party", "guild", "friends" };
         private static readonly string[] MenuHints = { "Menu (Esc)", "Character (C)", "Inventory (I)", "Party", "Guild (G)", "Friends (F)" };
+        private static readonly string[] MenuHintsVi = { "Menu (Esc)", "Nhân vật (C)", "Túi đồ (I)", "Nhóm", "Bang hội (G)", "Bạn bè (F)" };
 
         private static readonly Color SdFill = new(236, 204, 96), SdFillDark = new(120, 92, 30);
         private static readonly Color AgFill = new(176, 120, 236), AgFillDark = new(70, 36, 112);
@@ -314,7 +316,7 @@ namespace Client.Main.Controls.UI.Game.Hud
                 sb.Draw(pixel, new Rectangle(x, track.Y, 1, track.Height), Color.Black * (0.45f * alpha));
             }
 
-            string text = $"Lv. {_state.Level}   {percent:F1}%";
+            string text = UiLanguage.Vietnamese ? $"Cấp {_state.Level}   {percent:F1}%" : $"Lv. {_state.Level}   {percent:F1}%";
             OrnateDraw.TextCentered(sb, text, new Rectangle(rect.X, rect.Y, rect.Width, rect.Height + 1), 10f, new Color(255, 236, 190), alpha);
         }
 
@@ -404,20 +406,20 @@ namespace Client.Main.Controls.UI.Game.Hud
             Point mouse = PointerForHitTest(MuGame.Instance.UiMouseState.Position);
             if (_hoveredButton >= 0)
             {
-                OrnateItemUi.Hint(sb, _btnRects[_hoveredButton], MenuHints[_hoveredButton], alpha);
+                OrnateItemUi.Hint(sb, _btnRects[_hoveredButton], (UiLanguage.Vietnamese ? MenuHintsVi : MenuHints)[_hoveredButton], alpha);
                 return;
             }
 
             if (_sdBarRect.Contains(mouse) && _state.MaximumShield > 0)
-                OrnateItemUi.Hint(sb, _sdBarRect, $"Shield (SD)  {_state.CurrentShield} / {_state.MaximumShield}", alpha, SdFill);
+                OrnateItemUi.Hint(sb, _sdBarRect, (UiLanguage.Vietnamese ? $"Lá chắn (SD)  {_state.CurrentShield} / {_state.MaximumShield}" : $"Shield (SD)  {_state.CurrentShield} / {_state.MaximumShield}"), alpha, SdFill);
             else if (_agBarRect.Contains(mouse) && _state.MaximumAbility > 0)
-                OrnateItemUi.Hint(sb, _agBarRect, $"Ability (AG)  {_state.CurrentAbility} / {_state.MaximumAbility}", alpha, AgFill);
+                OrnateItemUi.Hint(sb, _agBarRect, (UiLanguage.Vietnamese ? $"AG  {_state.CurrentAbility} / {_state.MaximumAbility}" : $"Ability (AG)  {_state.CurrentAbility} / {_state.MaximumAbility}"), alpha, AgFill);
             else if (InCircle(_hpOrbRect, mouse))
-                OrnateItemUi.Hint(sb, _hpOrbRect, $"Health  {_state.CurrentHealth} / {_state.MaximumHealth}", alpha, new Color(255, 150, 130));
+                OrnateItemUi.Hint(sb, _hpOrbRect, (UiLanguage.Vietnamese ? $"Sinh lực (HP)  {_state.CurrentHealth} / {_state.MaximumHealth}" : $"Health  {_state.CurrentHealth} / {_state.MaximumHealth}"), alpha, new Color(255, 150, 130));
             else if (InCircle(_mpOrbRect, mouse))
-                OrnateItemUi.Hint(sb, _mpOrbRect, $"Mana  {_state.CurrentMana} / {_state.MaximumMana}", alpha, new Color(150, 190, 255));
+                OrnateItemUi.Hint(sb, _mpOrbRect, (UiLanguage.Vietnamese ? $"Mana  {_state.CurrentMana} / {_state.MaximumMana}" : $"Mana  {_state.CurrentMana} / {_state.MaximumMana}"), alpha, new Color(150, 190, 255));
             else if (_expBarRect.Contains(mouse))
-                OrnateItemUi.Hint(sb, _expBarRect, $"Experience  {ExperiencePercent():F2}%  (Level {_state.Level})", alpha, OrnateStyle.Gold);
+                OrnateItemUi.Hint(sb, _expBarRect, (UiLanguage.Vietnamese ? $"Kinh nghiệm  {ExperiencePercent():F2}%  (Cấp {_state.Level})" : $"Experience  {ExperiencePercent():F2}%  (Level {_state.Level})"), alpha, OrnateStyle.Gold);
         }
     }
 }

@@ -6,6 +6,7 @@ using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Friends;
 using Client.Main.Controls.UI.Game.Inventory;
 using Client.Main.Core.Client;
+using Client.Main.Core.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -41,19 +42,19 @@ namespace Client.Main.Controls.UI.Game
         public static KanturuGatewayWindow Instance => _instance ??= new KanturuGatewayWindow();
 
         protected override string Title => "KANTURU";
-        protected override string? Subtitle => "Gateway Machine";
+        protected override string? Subtitle => UiLanguage.T("Gateway Machine", "Máy Cổng");
 
         /// <summary>The text of the dialog for a StateInfo packet; the server sends state "Standby" while the next opening is awaited.</summary>
         public static string DescribeState(byte state, bool canEnter, int users, uint remainSeconds) => state switch
         {
-            1 => $"The event opens in {Math.Max(1, (remainSeconds + 59) / 60)} minute(s).",
-            2 when canEnter => $"The gateway is open. {users} player(s) inside.",
-            4 when canEnter => $"The Tower of Refinement is open. Closes in {FormatHoursMinutes(remainSeconds)}.",
-            2 or 3 => "The battle is in progress. Entry is closed.",
-            _ => "The gateway is closed.",
+            1 => UiLanguage.Vietnamese ? $"Sự kiện mở sau {Math.Max(1, (remainSeconds + 59) / 60)} phút." : $"The event opens in {Math.Max(1, (remainSeconds + 59) / 60)} minute(s).",
+            2 when canEnter => UiLanguage.Vietnamese ? $"Cổng đang mở. Có {users} người chơi bên trong." : $"The gateway is open. {users} player(s) inside.",
+            4 when canEnter => UiLanguage.Vietnamese ? $"Tháp Tinh Luyện đang mở. Đóng sau {FormatHoursMinutes(remainSeconds)}." : $"The Tower of Refinement is open. Closes in {FormatHoursMinutes(remainSeconds)}.",
+            2 or 3 => UiLanguage.T("The battle is in progress. Entry is closed.", "Trận chiến đang diễn ra. Cổng vào đã đóng."),
+            _ => UiLanguage.T("The gateway is closed.", "Cổng đã đóng."),
         };
 
-        private static string FormatHoursMinutes(uint seconds) => $"{seconds / 3600}h {seconds % 3600 / 60:D2}m";
+        private static string FormatHoursMinutes(uint seconds) => UiLanguage.Vietnamese ? $"{seconds / 3600} giờ {seconds % 3600 / 60:D2} phút" : $"{seconds / 3600}h {seconds % 3600 / 60:D2}m";
 
         public void ShowInfo(byte state, bool canEnter, int users, uint remainSeconds)
         {
@@ -117,8 +118,8 @@ namespace Client.Main.Controls.UI.Game
             for (int i = 0; i < lines.Count && i < 5; i++)
                 PlayerShopUi.DrawText(sb, lines[i], new Vector2(area.X + 8, area.Y + 10 + i * 18), ModernHudTheme.TextWhite, 13f, Alpha);
 
-            PlayerShopUi.DrawButton(sb, Translate(EnterButtonLocal), "ENTER", _enterHovered, _canEnter, ModernHudTheme.Accent, Alpha, 13f);
-            PlayerShopUi.DrawButton(sb, Translate(CloseButtonLocal), "CLOSE", _closeHovered, true, ModernHudTheme.Accent, Alpha, 13f);
+            PlayerShopUi.DrawButton(sb, Translate(EnterButtonLocal), UiLanguage.T("ENTER", "VÀO"), _enterHovered, _canEnter, ModernHudTheme.Accent, Alpha, 13f);
+            PlayerShopUi.DrawButton(sb, Translate(CloseButtonLocal), UiLanguage.T("CLOSE", "ĐÓNG"), _closeHovered, true, ModernHudTheme.Accent, Alpha, 13f);
         }
     }
 }

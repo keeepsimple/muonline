@@ -159,7 +159,7 @@ namespace Client.Main.Controls.UI.Game.Skills
         };
 
         /// <summary>Nome de exibição da classe base (como o mobile mostra no requisito).</summary>
-        public static string DisplayName(CharacterClassNumber cls) => cls switch
+        public static string DisplayName(CharacterClassNumber cls) => Core.Utilities.UiLanguage.Name(cls switch
         {
             CharacterClassNumber.DarkKnight or CharacterClassNumber.BladeKnight or CharacterClassNumber.BladeMaster => "Dark Knight",
             CharacterClassNumber.DarkWizard or CharacterClassNumber.SoulMaster or CharacterClassNumber.GrandMaster => "Dark Wizard",
@@ -169,6 +169,6 @@ namespace Client.Main.Controls.UI.Game.Skills
             CharacterClassNumber.Summoner or CharacterClassNumber.BloodySummoner or CharacterClassNumber.DimensionMaster => "Summoner",
             CharacterClassNumber.RageFighter or CharacterClassNumber.FistMaster => "Rage Fighter",
             _ => cls.ToString()
-        };
+        });
     }
 }

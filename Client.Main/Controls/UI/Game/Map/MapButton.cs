@@ -36,6 +36,8 @@ namespace Client.Main.Controls.UI.Game.Map
             }
         }
 
+        private string DisplayName => Core.Utilities.UiLanguage.Name(Name);
+
         public override void Draw(GameTime gameTime)
         {
             if (Status != GameControlStatus.Ready || !Visible)
@@ -48,7 +50,7 @@ namespace Client.Main.Controls.UI.Game.Map
             Vector2 pos = new Vector2(DisplayRectangle.X + 5, DisplayRectangle.Y + 5);
             sb.DrawString(
                 GraphicsManager.Instance.Font,
-                Name,
+                DisplayName,
                 pos,
                 TextColor,
                 0f,

@@ -76,7 +76,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             string name = added.FriendName;
             byte serverId = added.ServerId;
             MuGame.ScheduleOnMainThread(() => Friends.AddOrUpdateFriend(name, serverId));
-            ShowSystemMessage($"{name} has been added to your friend list.");
+            ShowSystemMessage(UiLanguage.T($"{name} has been added to your friend list.", $"{name} đã được thêm vào danh sách bạn bè."));
             return Task.CompletedTask;
         }
 
@@ -146,7 +146,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 if (result != LetterSendResponse.LetterSendRequestResult.Success)
                     RequestDialog.ShowInfo(GetLetterSendError(result));
                 else
-                    ShowSystemMessage("Your letter has been sent.");
+                    ShowSystemMessage(UiLanguage.T("Your letter has been sent.", "Thư của bạn đã được gửi."));
             });
             return Task.CompletedTask;
         }
@@ -181,7 +181,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 {
                     Friends.AddLetter(entry, isNew);
                     if (isNew)
-                        ShowSystemMessage($"You received a letter from {entry.Sender}.");
+                        ShowSystemMessage(UiLanguage.T($"You received a letter from {entry.Sender}.", $"Bạn nhận được thư từ {entry.Sender}."));
                 });
             }
             catch (Exception ex)
@@ -257,7 +257,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 var info = new ChatRoomConnectionInfo(packet);
                 if (!info.Success)
                 {
-                    ShowSystemMessage($"Could not open a chat with {info.FriendName}. The friend must be online.");
+                    ShowSystemMessage(UiLanguage.T($"Could not open a chat with {info.FriendName}. The friend must be online.", $"Không thể mở trò chuyện với {info.FriendName}. Bạn bè phải đang online."));
                     return Task.CompletedTask;
                 }
 
@@ -274,11 +274,11 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
         private static string GetLetterSendError(LetterSendResponse.LetterSendRequestResult result) => result switch
         {
-            LetterSendResponse.LetterSendRequestResult.MailboxFull => "The mailbox of the receiver is full.",
-            LetterSendResponse.LetterSendRequestResult.ReceiverNotExists => "There is no character with this name.",
-            LetterSendResponse.LetterSendRequestResult.CantSendToYourself => "You can't send a letter to yourself.",
-            LetterSendResponse.LetterSendRequestResult.NotEnoughMoney => "You don't have enough Zen to send a letter.",
-            _ => "The letter could not be sent. Please try again.",
+            LetterSendResponse.LetterSendRequestResult.MailboxFull => UiLanguage.T("The mailbox of the receiver is full.", "Hộp thư của người nhận đã đầy."),
+            LetterSendResponse.LetterSendRequestResult.ReceiverNotExists => UiLanguage.T("There is no character with this name.", "Không có nhân vật nào mang tên này."),
+            LetterSendResponse.LetterSendRequestResult.CantSendToYourself => UiLanguage.T("You can't send a letter to yourself.", "Bạn không thể gửi thư cho chính mình."),
+            LetterSendResponse.LetterSendRequestResult.NotEnoughMoney => UiLanguage.T("You don't have enough Zen to send a letter.", "Bạn không đủ Zen để gửi thư."),
+            _ => UiLanguage.T("The letter could not be sent. Please try again.", "Không gửi được thư. Vui lòng thử lại."),
         };
 
         private static void ShowSystemMessage(string text)

@@ -2,6 +2,7 @@ using Client.Data.BMD;
 using Client.Main.Controllers;
 using Client.Main.Controls;
 using Client.Main.Content;
+using Client.Main.Core.Utilities;
 using Client.Main.Graphics;
 using Client.Main.Helpers;
 using Client.Main.Models;
@@ -29,6 +30,7 @@ namespace Client.Main.Objects
         private float _healthFraction = 1f;
         private bool _hasHealthFraction;
         private string _cachedDisplayName;
+        private int _cachedDisplayNameLang = -1;
 
         /// <summary>
         /// Determines whether a blood stain should be spawned when the monster dies.
@@ -54,6 +56,9 @@ namespace Client.Main.Objects
         /// </summary>
         public string DisplayNameOverride { get; set; }
 
+        /// <summary>Owner name of a summoned monster; shown after the (translated) monster name.</summary>
+        public string SummonOwner { get; set; }
+
         /// <summary>True for a player that appears as this monster (transformation ring).</summary>
         public bool IsTransformedPlayer { get; set; }
 
@@ -66,13 +71,16 @@ namespace Client.Main.Objects
             {
                 if (!string.IsNullOrEmpty(DisplayNameOverride))
                     return DisplayNameOverride;
-                if (!string.IsNullOrEmpty(_cachedDisplayName))
+                if (!string.IsNullOrEmpty(_cachedDisplayName) && _cachedDisplayNameLang == UiLanguage.Version)
                     return _cachedDisplayName;
 
                 var attr = (NpcInfoAttribute)GetType()
                     .GetCustomAttributes(typeof(NpcInfoAttribute), inherit: false)
                     .FirstOrDefault();
-                _cachedDisplayName = attr?.DisplayName ?? base.DisplayName;
+                _cachedDisplayName = attr != null ? UiLanguage.Name(attr.DisplayName) : base.DisplayName;
+                if (!string.IsNullOrEmpty(SummonOwner))
+                    _cachedDisplayName = $"{_cachedDisplayName} ({SummonOwner})";
+                _cachedDisplayNameLang = UiLanguage.Version;
                 return _cachedDisplayName;
             }
         }

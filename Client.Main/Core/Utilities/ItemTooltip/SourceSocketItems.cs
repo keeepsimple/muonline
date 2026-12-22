@@ -115,7 +115,7 @@ namespace Client.Main.Core.Utilities.ItemTooltip
             var pInfo = Info(SOT_SOCKET_ITEM_OPTIONS, iSeedID);
             float fOptionValue = iSphereLv >= 1 && iSphereLv <= 5 ? pInfo.m_iOptionValue[iSphereLv - 1] : 0;
             string value = CalcSocketOptionValueText(pInfo.m_bOptionType, fOptionValue);
-            return GlobalText.Format("%s(%s %s)", GlobalText.Get(2640 + pInfo.m_iOptionCategory - 1), pInfo.m_szOptionName, value);
+            return GlobalText.Format("%s(%s %s)", GlobalText.Get(2640 + pInfo.m_iOptionCategory - 1), UiLanguage.Name(pInfo.m_szOptionName), value);
         }
 
         public const int SOCKET_NONE = 0xFF; // OpenMU ItemSerializerHelper.NoSocket

@@ -6,6 +6,7 @@ using Client.Main.Content;
 using Client.Main.Controllers;
 using Client.Main.Controls.UI;
 using Client.Main.Core.Client;
+using Client.Main.Core.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -391,11 +392,11 @@ namespace Client.Main.Controls.UI.Game.Hud
             // (Sem setas laterais: a janela 2 foi removida da Potion Imprint.)
 
             // Aba única (esquerda), renomeada.
-            if (PotionLayout.TabBasicEnabled) DrawTab(sb, pixel, font, _tabBasicRect, "Potion Available", true, PotionLayout.TabBasicFont);
+            if (PotionLayout.TabBasicEnabled) DrawTab(sb, pixel, font, _tabBasicRect, UiLanguage.T("Potion Available", "Thuốc có sẵn"), true, PotionLayout.TabBasicFont);
 
             // Título: só o TEXTO (a barra vermelha já vem no painel-template).
             if (PotionLayout.TitleEnabled)
-                DrawCenteredText(sb, font, "Potion Imprint", _titleRect, new Color(230, 200, 120), PotionLayout.TitleFont / 25f * _scale);
+                DrawCenteredText(sb, font, UiLanguage.T("Potion Imprint", "Thiết lập thuốc"), _titleRect, new Color(230, 200, 120), PotionLayout.TitleFont / 25f * _scale);
 
             // Botão de fechar (arte). Troca pra variação hover quando o mouse está em cima.
             if (PotionLayout.CloseEnabled)
@@ -418,7 +419,7 @@ namespace Client.Main.Controls.UI.Game.Hud
                 float isc = PotionLayout.InfoTextFont / 25f * _scale;
                 float ilineH = font.MeasureString("A").Y * isc * 1.2f;
                 float iy = _infoTextRect.Y;
-                foreach (var line in WrapText(font, PotionLayout.InfoTextMessage, isc, _infoTextRect.Width))
+                foreach (var line in WrapText(font, InfoText(), isc, _infoTextRect.Width))
                 {
                     sb.DrawString(font, line, new Vector2(_infoTextRect.X + 1, iy + 1), Color.Black * 0.6f, 0f, Vector2.Zero, isc, SpriteEffects.None, 0f);
                     sb.DrawString(font, line, new Vector2(_infoTextRect.X, iy), new Color(225, 220, 210), 0f, Vector2.Zero, isc, SpriteEffects.None, 0f);
@@ -427,8 +428,8 @@ namespace Client.Main.Controls.UI.Game.Hud
             }
 
             // Botões Save/Cancel (arte padrão ok_cancel). Ambos apenas fecham a tela.
-            if (PotionLayout.SaveEnabled) DrawOkButton(sb, font, _saveRect, "Save", PotionLayout.SaveFont, false);
-            if (PotionLayout.CancelEnabled) DrawOkButton(sb, font, _cancelRect, "Cancel", PotionLayout.CancelFont, true);
+            if (PotionLayout.SaveEnabled) DrawOkButton(sb, font, _saveRect, UiLanguage.T("Save", "Lưu"), PotionLayout.SaveFont, false);
+            if (PotionLayout.CancelEnabled) DrawOkButton(sb, font, _cancelRect, UiLanguage.T("Cancel", "Hủy"), PotionLayout.CancelFont, true);
 
             // Ícone "fantasma" que segue o cursor enquanto arrasta um consumível pro slot.
             if (_dragItem && _dragActive)
@@ -557,7 +558,7 @@ namespace Client.Main.Controls.UI.Game.Hud
             string name = null;
             foreach (var c in candidates)
                 if (c.Group == sel.Group && c.Id == sel.Id) { name = c.Name; break; }
-            if (string.IsNullOrEmpty(name)) name = $"Item {sel.Group}:{sel.Id}";
+            if (string.IsNullOrEmpty(name)) name = UiLanguage.Vietnamese ? $"Vật phẩm {sel.Group}:{sel.Id}" : $"Item {sel.Group}:{sel.Id}";
 
             // Ícone grande CENTRADO no aro decorativo (_skillBgRect).
             var bg = _skillBgRect;
@@ -580,7 +581,7 @@ namespace Client.Main.Controls.UI.Game.Hud
 
             // "Descrição": nome + contagem no inventário (não há tooltip de item disponível).
             int invCount = _hud?.CountItemInInventory(sel.Group, sel.Id) ?? 0;
-            string desc = $"{name}\nIn inventory: {invCount}";
+            string desc = UiLanguage.Vietnamese ? $"{name}\nTrong túi đồ: {invCount}" : $"{name}\nIn inventory: {invCount}";
 
             var box = _rect1Rect;
             int pad = (int)(10 * _scale);
@@ -596,6 +597,12 @@ namespace Client.Main.Controls.UI.Game.Hud
                 y += lineH;
             }
         }
+
+        // The layout text may be edited: only the built-in English message is translated.
+        private static string InfoText() =>
+            UiLanguage.Vietnamese && PotionLayout.InfoTextMessage == "For consumables to be available, they must be in your char inventory."
+                ? "Vật phẩm tiêu hao phải nằm trong túi đồ của nhân vật thì mới dùng được."
+                : PotionLayout.InfoTextMessage;
 
         // Quebra de texto em linhas que cabem em maxWidth (px de tela), por palavra.
         private static IEnumerable<string> WrapText(SpriteFont font, string text, float scale, float maxWidth)

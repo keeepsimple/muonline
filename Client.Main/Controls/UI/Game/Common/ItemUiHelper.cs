@@ -160,7 +160,7 @@ namespace Client.Main.Controls.UI.Game.Common
 
         [ThreadStatic] private static SourceItemTooltip t_tooltipBuilder;
         [ThreadStatic] private static List<SourceTooltipLine> t_lastLines;
-        [ThreadStatic] private static (InventoryItem Item, int Durability, ItemTooltipType Type, bool Npc, long? Price, bool Equipped, int Tax, int StateHash) t_lastKey;
+        [ThreadStatic] private static (InventoryItem Item, int Durability, ItemTooltipType Type, bool Npc, long? Price, bool Equipped, int Tax, int StateHash, int Lang) t_lastKey;
 
         /// <summary>
         /// Original item tooltip rows (RenderItemInfo, ZzzInventory.cpp:2096) with TEXT_COLOR value and bold flag.
@@ -176,7 +176,7 @@ namespace Client.Main.Controls.UI.Game.Common
             var state = context.Character ?? MuGame.Network?.GetCharacterState();
             int heroHash = state == null ? 0 : HashCode.Combine(state.Level, (int)state.Class, state.TotalStrength, state.TotalAgility, state.TotalEnergy, state.TotalVitality, state.TotalLeadership, state.InventoryZen);
             int petHash = context.PetInfo == null ? -1 : HashCode.Combine(context.PetInfo.m_wLevel, context.PetInfo.m_dwExp1, context.PetInfo.m_wLife);
-            var key = (item, item.Durability, context.Type, context.NpcShopOpen, context.PersonalShopPrice, context.IsEquipped, context.NpcTaxRate, HashCode.Combine(heroHash, petHash));
+            var key = (item, item.Durability, context.Type, context.NpcShopOpen, context.PersonalShopPrice, context.IsEquipped, context.NpcTaxRate, HashCode.Combine(heroHash, petHash), UiLanguage.Version);
             if (t_lastLines != null && t_lastKey.Equals(key))
                 return t_lastLines;
 

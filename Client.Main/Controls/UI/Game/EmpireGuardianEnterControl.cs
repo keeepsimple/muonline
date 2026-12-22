@@ -1,6 +1,7 @@
 #nullable enable
 using Client.Main.Controllers;
 using Client.Main.Controls.UI.Game.Common;
+using Client.Main.Core.Utilities;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -42,12 +43,14 @@ namespace Client.Main.Controls.UI.Game
             sb.Draw(pixel, new Rectangle(rect.X, rect.Y, rect.Width, 2), new Color(60, 140, 60) * Alpha);
 
             int y = rect.Y + 24;
-            var title = "Imperial Guardian Event";
+            var title = UiLanguage.T("Imperial Guardian Event", "Sự kiện Hộ Vệ Hoàng Gia");
             var tsz = _font.MeasureString(title) * 0.8f;
             sb.DrawString(_font, title, new Vector2(rect.Center.X - tsz.X / 2, y), ModernHudTheme.TextGold * Alpha, 0f, Vector2.Zero, 0.8f, SpriteEffects.None, 0f);
             y += 38;
 
-            string[] lines = ["Level: 300+", "Tickets: 1 Armor of Guardman", "Reward: Experience, Master Points, Rare Items", "", "[Press ESC to close]"];
+            string[] lines = UiLanguage.Vietnamese
+                ? ["Cấp: 300+", "Vé: 1 Giáp Cận Vệ", "Phần thưởng: Kinh nghiệm, Điểm Master, Vật phẩm hiếm", "", "[Nhấn ESC để đóng]"]
+                : ["Level: 300+", "Tickets: 1 Armor of Guardman", "Reward: Experience, Master Points, Rare Items", "", "[Press ESC to close]"];
             foreach (var line in lines)
             {
                 var sz = _font.MeasureString(line) * 0.5f;

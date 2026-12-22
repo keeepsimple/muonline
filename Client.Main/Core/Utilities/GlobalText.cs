@@ -21,11 +21,27 @@ namespace Client.Main.Core.Utilities
         private static readonly Lazy<Dictionary<int, string>> s_texts =
             new(Load, LazyThreadSafetyMode.ExecutionAndPublication);
 
-        /// <summary>Returns the text for <paramref name="key"/> or an empty string.</summary>
-        public static string Get(int key)
-            => s_texts.Value.TryGetValue(key, out var text) ? text : string.Empty;
+        // text_vi.json { "71": "..." }: looked up first while the interface language is Vietnamese.
+        private static readonly Lazy<Dictionary<int, string>> s_textsVi = new(() =>
+        {
+            var result = new Dictionary<int, string>();
+            foreach (var (key, text) in UiLanguage.LoadJson("text_vi.json"))
+                if (int.TryParse(key, NumberStyles.None, CultureInfo.InvariantCulture, out int id))
+                    result[id] = text;
+            return result;
+        });
 
-        public static bool TryGet(int key, out string text) => s_texts.Value.TryGetValue(key, out text);
+        internal static IReadOnlyDictionary<int, string> ViTexts => s_textsVi.Value;
+
+        /// <summary>Returns the text for <paramref name="key"/> or an empty string.</summary>
+        public static string Get(int key) => TryGet(key, out var text) ? text : string.Empty;
+
+        public static bool TryGet(int key, out string text)
+        {
+            if (UiLanguage.Vietnamese && s_textsVi.Value.TryGetValue(key, out text) && text.Length > 0)
+                return true;
+            return s_texts.Value.TryGetValue(key, out text);
+        }
 
         /// <summary>Indexer-style access used by the ported code: <c>GlobalText.Table[61]</c>.</summary>
         public static readonly TextTable Table = new();

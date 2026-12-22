@@ -175,7 +175,7 @@ namespace Client.Main.Controls.UI.Game.Party
 
             UpdateHealthSegments(memberInfo.HealthPercentage);
 
-            string mapName = MapDatabase.GetMapName(memberInfo.MapId);
+            string mapName = UiLanguage.Name(MapDatabase.GetMapName(memberInfo.MapId));
             _infoLabel.Text = $"{mapName} ({memberInfo.PositionX}, {memberInfo.PositionY})";
 
             _leaveButton.Visible = isCurrentPlayer;

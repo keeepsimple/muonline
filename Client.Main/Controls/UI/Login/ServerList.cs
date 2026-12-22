@@ -1,4 +1,5 @@
-﻿using Client.Main.Core.Models;
+﻿using Client.Main.Core.Utilities;
+using Client.Main.Core.Models;
 using Client.Main.Models;
 using Client.Main.Controls.UI.Common;
 using Client.Main.Controls.UI.Game.Common;
@@ -18,6 +19,7 @@ namespace Client.Main.Controls.UI.Login
     {
         public byte Index { get; set; }
         public string Name { get; set; }
+        public string NameVi { get; set; }
     }
 
     public class ServerList : UIControl
@@ -26,18 +28,19 @@ namespace Client.Main.Controls.UI.Login
 
         public event EventHandler<ServerSelectEventArgs> ServerClick;
 
-        public void AddServer(byte index, string name, byte gauge)
+        public void AddServer(byte index, string name, byte gauge, string nameVi = null)
         {
             bool season6 = !LoginUiTheme.UseModernLayout;
             var button = new ServerButton
             {
                 Index = index,
                 Name = name,
+                NameVi = nameVi,
                 X = season6 ? 16 : 0,
                 Y = season6 ? 36 + _serverButtons.Count * 38 : index * 26,
                 Gauge = gauge
             };
-            button.Click += (s, e) => ServerClick?.Invoke(this, new ServerSelectEventArgs { Index = index, Name = name });
+            button.Click += (s, e) => ServerClick?.Invoke(this, new ServerSelectEventArgs { Index = index, Name = name, NameVi = nameVi });
             _serverButtons.Add(button);
             Controls.Add(button);
             ApplyThemeLayout();
@@ -62,7 +65,8 @@ namespace Client.Main.Controls.UI.Login
             {
                 var server = servers[i];
                 byte gauge = server.LoadPercentage;
-                AddServer((byte)server.ServerId, server.ServerName ?? $"Server {server.ServerId}", gauge);
+                AddServer((byte)server.ServerId, server.ServerName ?? $"Server {server.ServerId}", gauge,
+                    server.ServerName == null ? $"Máy chủ {server.ServerId}" : null);
             }
         }
 
@@ -116,7 +120,7 @@ namespace Client.Main.Controls.UI.Login
             SpriteFont font = GraphicsManager.GetUiFont(13f, out float scale) ?? GraphicsManager.Instance.Font;
             if (font != null)
             {
-                const string title = "SELECT SERVER";
+                string title = UiLanguage.T("SELECT SERVER", "CHỌN MÁY CHỦ");
                 Vector2 titleSize = font.MeasureString(title) * scale;
                 sprite.DrawString(font, title,
                     new Vector2(rect.X + (rect.Width - titleSize.X) * 0.5f, rect.Y + 12),

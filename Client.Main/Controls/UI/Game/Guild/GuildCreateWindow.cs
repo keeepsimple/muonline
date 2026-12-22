@@ -6,6 +6,7 @@ using Client.Main.Controls.UI.Common;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Inventory;
 using Client.Main.Core.Client;
+using Client.Main.Core.Utilities;
 using Client.Main.Graphics;
 using Client.Main.Models;
 using Client.Main.Helpers;
@@ -51,7 +52,7 @@ namespace Client.Main.Controls.UI.Game.Guild
         private bool _nameFocused;
         private bool _isDragging;
         private Point _dragOffset;
-        private string? _error;
+        private int _error; // 0 none, 1 name too short, 2 empty mark
 
         public GuildCreateWindow()
         {
@@ -89,7 +90,7 @@ namespace Client.Main.Controls.UI.Game.Guild
             Array.Clear(_mark);
             _previewDirty = true;
             _waiting = false;
-            _error = null;
+            _error = 0;
             Visible = true;
             BringToFront();
             FocusName();
@@ -134,7 +135,7 @@ namespace Client.Main.Controls.UI.Game.Guild
             string value = filtered.ToString();
             if (value.Length > GuildManager.MaxGuildNameLength) value = value[..GuildManager.MaxGuildNameLength];
             if (value != _name.Value) _name.Value = value;
-            _error = null;
+            _error = 0;
         }
 
         private void FocusName()
@@ -151,18 +152,22 @@ namespace Client.Main.Controls.UI.Game.Guild
             if (Scene?.FocusControl == _name) Scene.FocusControl = null;
         }
 
-        private string? GetBlocker()
+        private int GetBlocker()
         {
             string name = _name.Value.Trim();
-            if (name.Length < 2) return "The guild name must have 2 to 8 characters.";
-            if (Array.TrueForAll(_mark, p => p == 0)) return "Paint your guild mark first.";
-            return null;
+            if (name.Length < 2) return 1;
+            if (Array.TrueForAll(_mark, p => p == 0)) return 2;
+            return 0;
         }
+
+        private static string BlockerText(int blocker) => blocker == 1
+            ? UiLanguage.T("The guild name must have 2 to 8 characters.", "Tên bang hội phải có 2 đến 8 ký tự.")
+            : UiLanguage.T("Paint your guild mark first.", "Hãy vẽ biểu tượng bang hội trước.");
 
         private void Create()
         {
             if (!Visible || _waiting) return;
-            if (GetBlocker() is { } blocker)
+            if (GetBlocker() is var blocker and not 0)
             {
                 _error = blocker;
                 return;
@@ -171,7 +176,7 @@ namespace Client.Main.Controls.UI.Game.Guild
             var service = MuGame.Network?.GetCharacterService();
             if (service == null) return;
             _waiting = true;
-            _error = null;
+            _error = 0;
             _ = service.SendGuildCreateAsync(_name.Value.Trim(), GuildInfo.PackMark(_mark));
         }
 
@@ -229,7 +234,7 @@ namespace Client.Main.Controls.UI.Game.Guild
                 {
                     _mark[index] = value;
                     _previewDirty = true;
-                    _error = null;
+                    _error = 0;
                 }
                 return;
             }
@@ -278,10 +283,10 @@ namespace Client.Main.Controls.UI.Game.Guild
             try
             {
                 PlayerShopUi.DrawWindow(sb, DisplayRectangle, Alpha);
-                PlayerShopUi.DrawHeader(sb, Translate(new Rectangle(0, 0, WindowWidth, HeaderHeight)), "CREATE GUILD", null, Alpha);
+                PlayerShopUi.DrawHeader(sb, Translate(new Rectangle(0, 0, WindowWidth, HeaderHeight)), UiLanguage.T("CREATE GUILD", "TẠO BANG HỘI"), null, Alpha);
                 PlayerShopUi.DrawCloseButton(sb, Translate(CloseLocal), _closeHovered, Alpha);
 
-                PlayerShopUi.DrawText(sb, "Guild name", Translate(new Rectangle(Pad, NameLabelY, 0, 0)).Location.ToVector2(), ModernHudTheme.TextGray, 11f, Alpha);
+                PlayerShopUi.DrawText(sb, UiLanguage.T("Guild name", "Tên bang hội"), Translate(new Rectangle(Pad, NameLabelY, 0, 0)).Location.ToVector2(), ModernHudTheme.TextGray, 11f, Alpha);
                 string counter = $"{_name.Value.Length}/{GuildManager.MaxGuildNameLength}";
                 var counterSize = PlayerShopUi.Measure(counter, 10f);
                 PlayerShopUi.DrawText(sb, counter, new Vector2(DisplayRectangle.Right - Pad - counterSize.X, DisplayRectangle.Y + NameLabelY + 1),
@@ -306,7 +311,7 @@ namespace Client.Main.Controls.UI.Game.Guild
 
                 // Preview.
                 var preview = Translate(PreviewLocal);
-                PlayerShopUi.DrawText(sb, "Preview", new Vector2(preview.X, preview.Y - 20), ModernHudTheme.TextGray, 11f, Alpha);
+                PlayerShopUi.DrawText(sb, UiLanguage.T("Preview", "Xem trước"), new Vector2(preview.X, preview.Y - 20), ModernHudTheme.TextGray, 11f, Alpha);
                 PlayerShopUi.DrawPanel(sb, new Rectangle(preview.X - 3, preview.Y - 3, preview.Width + 6, preview.Height + 6), ModernHudTheme.BgDarkest, Alpha);
                 var small = new Rectangle(preview.X + 20, preview.Bottom + 14, 24, 24);
                 PlayerShopUi.DrawPanel(sb, new Rectangle(small.X - 3, small.Y - 3, small.Width + 6, small.Height + 6), ModernHudTheme.BgDarkest, Alpha);
@@ -327,13 +332,15 @@ namespace Client.Main.Controls.UI.Game.Guild
                     UiDrawHelper.DrawBorder(sb, swatch, (i == _color ? ModernHudTheme.AccentBright : ModernHudTheme.BorderOuter) * Alpha, i == _color ? 2 : 1);
                 }
 
-                string hint = _error ?? (_waiting ? "Waiting for server..." : "Left click: paint   Right click: erase");
-                Color hintColor = _error != null ? ModernHudTheme.Danger : _waiting ? ModernHudTheme.TextGold : ModernHudTheme.TextGray;
+                string hint = _error != 0 ? BlockerText(_error)
+                    : _waiting ? UiLanguage.T("Waiting for server...", "Đang chờ máy chủ...")
+                    : UiLanguage.T("Left click: paint   Right click: erase", "Chuột trái: tô   Chuột phải: xóa");
+                Color hintColor = _error != 0 ? ModernHudTheme.Danger : _waiting ? ModernHudTheme.TextGold : ModernHudTheme.TextGray;
                 PlayerShopUi.DrawTextCentered(sb, hint, Translate(new Rectangle(Pad, HintY, WindowWidth - Pad * 2, 16)), hintColor, 11f, Alpha);
 
-                bool canCreate = !_waiting && GetBlocker() == null;
-                PlayerShopUi.DrawButton(sb, Translate(CreateLocal), "CREATE", _createHovered, canCreate, ModernHudTheme.Success, Alpha, 14f);
-                PlayerShopUi.DrawButton(sb, Translate(CancelLocal), "CANCEL", _cancelHovered, true, ModernHudTheme.Danger, Alpha, 14f);
+                bool canCreate = !_waiting && GetBlocker() == 0;
+                PlayerShopUi.DrawButton(sb, Translate(CreateLocal), UiLanguage.T("CREATE", "TẠO"), _createHovered, canCreate, ModernHudTheme.Success, Alpha, 14f);
+                PlayerShopUi.DrawButton(sb, Translate(CancelLocal), UiLanguage.T("CANCEL", "HỦY"), _cancelHovered, true, ModernHudTheme.Danger, Alpha, 14f);
             }
             finally
             {
@@ -356,7 +363,7 @@ namespace Client.Main.Controls.UI.Game.Guild
                 var placeholder = PlayerShopUi.BeginUiBatch();
                 try
                 {
-                    PlayerShopUi.DrawText(sb, "2-8 letters or digits", new Vector2(_name.DisplayRectangle.X + 6, _name.DisplayRectangle.Y + 5),
+                    PlayerShopUi.DrawText(sb, UiLanguage.T("2-8 letters or digits", "2-8 chữ cái hoặc số"), new Vector2(_name.DisplayRectangle.X + 6, _name.DisplayRectangle.Y + 5),
                         ModernHudTheme.TextGray * 0.7f, 11f, Alpha, shadow: false);
                 }
                 finally

@@ -76,7 +76,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                             var gameScene = MuGame.Instance?.ActiveScene as Scenes.GameScene;
                             if (gameScene != null)
                             {
-                                gameScene.ChatLog?.AddMessage("System", "You received a buff from Elf Soldier that enhances attack and defense!", Models.MessageType.Info);
+                                gameScene.ChatLog?.AddMessage("System", UiLanguage.T("You received a buff from Elf Soldier that enhances attack and defense!", "Bạn nhận được hiệu ứng từ Lính Tiên giúp tăng tấn công và phòng thủ!"), Models.MessageType.Info);
                             }
                         });
                     }
@@ -557,7 +557,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                         gameScene.World.Objects.Add(levelUpEffect);
                         await levelUpEffect.Load(); // Asynchronously load the effect and its children
 
-                        gameScene.ChatLog?.AddMessage("System", $"You have reached Level {newLevel}! You have {newPoints} stat points remaining.", Models.MessageType.System);
+                        gameScene.ChatLog?.AddMessage("System", UiLanguage.T($"You have reached Level {newLevel}! You have {newPoints} stat points remaining.", $"Bạn đã đạt Cấp {newLevel}! Bạn còn {newPoints} điểm chỉ số."), Models.MessageType.System);
                     });
                 }
                 else
@@ -809,7 +809,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                     var gameScene = MuGame.Instance?.ActiveScene as Client.Main.Scenes.GameScene;
                     if (gameScene != null)
                     {
-                        gameScene.ChatLog?.AddMessage("System", $"Gained {addedExperience} experience.", Client.Main.Models.MessageType.System);
+                        gameScene.ChatLog?.AddMessage("System", UiLanguage.T($"Gained {addedExperience} experience.", $"Nhận được {addedExperience} điểm kinh nghiệm."), Client.Main.Models.MessageType.System);
 
                         if (addedExperience > 0 &&
                             killedObjectId != 0 &&
@@ -1176,7 +1176,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                                 angle: gameScene.Hero.Angle);
                             gameScene.World.Objects.Add(levelUpEffect);
                             await levelUpEffect.Load();
-                            gameScene.ChatLog?.AddMessage("System", $"You have reached Master Level {mlvl}! You have {mpts} master points remaining.", Client.Main.Models.MessageType.System);
+                            gameScene.ChatLog?.AddMessage("System", UiLanguage.T($"You have reached Master Level {mlvl}! You have {mpts} master points remaining.", $"Bạn đã đạt Cấp Master {mlvl}! Bạn còn {mpts} điểm master."), Client.Main.Models.MessageType.System);
                         }
                     });
                 }

@@ -89,7 +89,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                     Quests.SelectedQuest = null;
                     if (quests.Count == 0)
                     {
-                        ShowSystemMessage($"{NpcDatabase.GetNpcName(npc)} has no quests for you right now.");
+                        ShowSystemMessage($"{UiLanguage.Name(NpcDatabase.GetNpcName(npc))} has no quests for you right now.");
                         return;
                     }
 
@@ -127,15 +127,15 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                         // Starting step of the picked quest: the player decides whether to take it.
                         Quests.SelectedQuest = null;
                         RequestDialog.Show(
-                            $"Quest {group}/{step}\nAccept this quest?",
+                            UiLanguage.T($"Quest {group}/{step}\nAccept this quest?", $"Nhiệm vụ {group}/{step}\nNhận nhiệm vụ này?"),
                             onAccept: () => _ = _characterService.SendQuestProceedRequestAsync(step, group, accept: true),
                             onReject: () => _ = _characterService.SendQuestProceedRequestAsync(step, group, accept: false),
-                            acceptText: "Accept",
-                            rejectText: "Refuse");
+                            acceptText: UiLanguage.T("Accept", "Nhận"),
+                            rejectText: UiLanguage.T("Refuse", "Từ chối"));
                         return;
                     }
 
-                    ShowSystemMessage($"Quest {group}: step {step}.");
+                    ShowSystemMessage(UiLanguage.T($"Quest {group}: step {step}.", $"Nhiệm vụ {group}: bước {step}."));
                 });
             }
             catch (Exception ex)
@@ -176,10 +176,10 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                     if (answersSelection && quest.AllConditionsMet)
                     {
                         RequestDialog.Show(
-                            text + "\nComplete this quest?",
+                            text + UiLanguage.T("\nComplete this quest?", "\nHoàn thành nhiệm vụ này?"),
                             onAccept: () => _ = _characterService.SendQuestCompletionRequestAsync(quest.Id.Number, quest.Id.Group),
-                            acceptText: "Complete",
-                            rejectText: "Close");
+                            acceptText: UiLanguage.T("Complete", "Hoàn thành"),
+                            rejectText: UiLanguage.T("Close", "Đóng"));
                     }
                     else if (answersSelection)
                     {
@@ -216,7 +216,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                     if (result == 1)
                     {
                         Quests.ActiveQuests.Remove(group);
-                        ShowSystemMessage($"Quest {group}/{number} completed.");
+                        ShowSystemMessage(UiLanguage.T($"Quest {group}/{number} completed.", $"Đã hoàn thành nhiệm vụ {group}/{number}."));
                         if (_characterService.IsNpcDialogOpen)
                         {
                             _ = _characterService.SendAvailableQuestsRequestAsync(); // follow-up quests of the NPC
@@ -227,9 +227,9 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
                     ShowSystemMessage(result switch
                     {
-                        2 => $"Quest {group}/{number} can't be completed: the Zen reward would exceed the Zen limit.",
-                        3 => $"Quest {group}/{number} can't be completed: the inventory has no room for the rewards.",
-                        _ => $"Quest {group}/{number} is not completed yet.",
+                        2 => UiLanguage.T($"Quest {group}/{number} can't be completed: the Zen reward would exceed the Zen limit.", $"Không thể hoàn thành nhiệm vụ {group}/{number}: phần thưởng Zen sẽ vượt giới hạn Zen."),
+                        3 => UiLanguage.T($"Quest {group}/{number} can't be completed: the inventory has no room for the rewards.", $"Không thể hoàn thành nhiệm vụ {group}/{number}: túi đồ không đủ chỗ cho phần thưởng."),
+                        _ => UiLanguage.T($"Quest {group}/{number} is not completed yet.", $"Nhiệm vụ {group}/{number} chưa hoàn thành."),
                     });
                 });
             }
@@ -256,7 +256,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 MuGame.ScheduleOnMainThread(() =>
                 {
                     Quests.ActiveQuests.Remove(group);
-                    ShowSystemMessage($"Quest {group} was cancelled.");
+                    ShowSystemMessage(UiLanguage.T($"Quest {group} was cancelled.", $"Đã hủy nhiệm vụ {group}."));
                 });
             }
             catch (Exception ex)
@@ -395,11 +395,11 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             var quest = quests[index];
             bool last = index == quests.Count - 1;
             RequestDialog.Show(
-                $"{NpcDatabase.GetNpcName(Quests.AvailableQuestsNpc)} - quest {index + 1} of {quests.Count}\nQuest {quest.Group}/{quest.Number}",
+                UiLanguage.T($"{UiLanguage.Name(NpcDatabase.GetNpcName(Quests.AvailableQuestsNpc))} - quest {index + 1} of {quests.Count}\nQuest {quest.Group}/{quest.Number}", $"{UiLanguage.Name(NpcDatabase.GetNpcName(Quests.AvailableQuestsNpc))} - nhiệm vụ {index + 1}/{quests.Count}\nNhiệm vụ {quest.Group}/{quest.Number}"),
                 onAccept: () => SelectQuest(quest),
                 onReject: last ? null : () => MuGame.ScheduleOnMainThread(() => ShowAvailableQuest(index + 1)),
-                acceptText: "Select",
-                rejectText: last ? "Close" : "Next");
+                acceptText: UiLanguage.T("Select", "Chọn"),
+                rejectText: last ? UiLanguage.T("Close", "Đóng") : UiLanguage.T("Next", "Tiếp"));
         }
 
         /// <summary>The player picked a quest of the NPC list (Number is its starting number).</summary>
@@ -412,9 +412,9 @@ namespace Client.Main.Networking.PacketHandling.Handlers
         private static string Describe(QuestLog.Quest quest)
         {
             var parts = quest.Conditions.Select(c => $"{QuestLog.ConditionText(c)} {c.CurrentCount}/{c.RequiredCount}").ToList();
-            string text = $"Quest {quest.Id.Group}/{quest.Id.Number}: " + (parts.Count > 0 ? string.Join(", ", parts) : "no conditions");
+            string text = UiLanguage.T($"Quest {quest.Id.Group}/{quest.Id.Number}: ", $"Nhiệm vụ {quest.Id.Group}/{quest.Id.Number}: ") + (parts.Count > 0 ? string.Join(", ", parts) : UiLanguage.T("no conditions", "không có điều kiện"));
             if (quest.Rewards.Count > 0)
-                text += ". Reward: " + string.Join(", ", quest.Rewards.Select(QuestLog.RewardText));
+                text += UiLanguage.T(". Reward: ", ". Phần thưởng: ") + string.Join(", ", quest.Rewards.Select(QuestLog.RewardText));
             return text;
         }
 

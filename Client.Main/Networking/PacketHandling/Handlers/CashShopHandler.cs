@@ -63,17 +63,17 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             byte result = packet.Span[4];
             string text = result switch
             {
-                0 => "The item was bought. It is in your cash shop storage.",
-                1 => "Not enough coins.",
-                2 => "Your cash shop storage is full.",
-                3 => "The item is sold out.",
-                4 => "The item is not available currently.",
-                5 => "The item is no longer available.",
-                6 => "The item cannot be bought.",
-                7 => "Event items cannot be bought.",
-                8 => "The event item limit is exceeded.",
-                9 => "This item cannot be bought with this coin.",
-                _ => $"Buying failed ({result}).",
+                0 => UiLanguage.T("The item was bought. It is in your cash shop storage.", "Đã mua vật phẩm. Vật phẩm nằm trong kho Cash Shop của bạn."),
+                1 => UiLanguage.T("Not enough coins.", "Không đủ xu."),
+                2 => UiLanguage.T("Your cash shop storage is full.", "Kho Cash Shop của bạn đã đầy."),
+                3 => UiLanguage.T("The item is sold out.", "Vật phẩm đã bán hết."),
+                4 => UiLanguage.T("The item is not available currently.", "Hiện không có vật phẩm này."),
+                5 => UiLanguage.T("The item is no longer available.", "Vật phẩm không còn được bán."),
+                6 => UiLanguage.T("The item cannot be bought.", "Không thể mua vật phẩm này."),
+                7 => UiLanguage.T("Event items cannot be bought.", "Không thể mua vật phẩm sự kiện."),
+                8 => UiLanguage.T("The event item limit is exceeded.", "Đã vượt giới hạn vật phẩm sự kiện."),
+                9 => UiLanguage.T("This item cannot be bought with this coin.", "Không thể mua vật phẩm này bằng loại xu này."),
+                _ => UiLanguage.T($"Buying failed ({result}).", $"Mua thất bại ({result})."),
             };
             Raise(result == 0, text);
             return Task.CompletedTask;
@@ -89,17 +89,17 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             byte result = packet.Span[4];
             string text = result switch
             {
-                0 => "The gift was sent.",
-                1 => "Not enough coins.",
-                2 => "The storage of the receiver is full.",
-                3 or 20 => "The receiver was not found.",
-                4 => "The item is sold out.",
-                5 or 6 => "The item is no longer available.",
-                7 => "The item cannot be gifted.",
-                8 => "Event items cannot be gifted.",
-                9 => "The event item gift limit is exceeded.",
-                10 => "This item cannot be gifted with this coin.",
-                _ => $"Sending the gift failed ({result}).",
+                0 => UiLanguage.T("The gift was sent.", "Đã gửi quà."),
+                1 => UiLanguage.T("Not enough coins.", "Không đủ xu."),
+                2 => UiLanguage.T("The storage of the receiver is full.", "Kho của người nhận đã đầy."),
+                3 or 20 => UiLanguage.T("The receiver was not found.", "Không tìm thấy người nhận."),
+                4 => UiLanguage.T("The item is sold out.", "Vật phẩm đã bán hết."),
+                5 or 6 => UiLanguage.T("The item is no longer available.", "Vật phẩm không còn được bán."),
+                7 => UiLanguage.T("The item cannot be gifted.", "Không thể tặng vật phẩm này."),
+                8 => UiLanguage.T("Event items cannot be gifted.", "Không thể tặng vật phẩm sự kiện."),
+                9 => UiLanguage.T("The event item gift limit is exceeded.", "Đã vượt giới hạn tặng vật phẩm sự kiện."),
+                10 => UiLanguage.T("This item cannot be gifted with this coin.", "Không thể tặng vật phẩm này bằng loại xu này."),
+                _ => UiLanguage.T($"Sending the gift failed ({result}).", $"Gửi quà thất bại ({result})."),
             };
             Raise(result == 0, text);
             return Task.CompletedTask;
@@ -151,14 +151,14 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             byte result = packet.Span[4];
             string text = result switch
             {
-                0 => "The item was moved into your inventory.",
-                1 => "The item was not found.",
-                2 => "The item can only be used in a PC cafe.",
-                3 or 4 => "A conflicting plan is active.",
-                21 => "Your inventory is full.",
-                22 => "The item cannot be used.",
-                24 => "A conflicting item is active.",
-                _ => $"Using the item failed ({result}).",
+                0 => UiLanguage.T("The item was moved into your inventory.", "Đã chuyển vật phẩm vào túi đồ."),
+                1 => UiLanguage.T("The item was not found.", "Không tìm thấy vật phẩm."),
+                2 => UiLanguage.T("The item can only be used in a PC cafe.", "Vật phẩm này chỉ dùng được ở tiệm net."),
+                3 or 4 => UiLanguage.T("A conflicting plan is active.", "Đang có gói xung đột."),
+                21 => UiLanguage.T("Your inventory is full.", "Túi đồ của bạn đã đầy."),
+                22 => UiLanguage.T("The item cannot be used.", "Không thể dùng vật phẩm này."),
+                24 => UiLanguage.T("A conflicting item is active.", "Đang có vật phẩm xung đột."),
+                _ => UiLanguage.T($"Using the item failed ({result}).", $"Dùng vật phẩm thất bại ({result})."),
             };
             Raise(result == 0, text);
             return Task.CompletedTask;

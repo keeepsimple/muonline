@@ -29,6 +29,9 @@ namespace Client.Main.Controls.UI.Ornate
         }
 
         public string Label { get; set; }
+
+        /// <summary>Vietnamese <see cref="Label"/>, drawn instead of it while the interface language is Vietnamese. Null: always <see cref="Label"/>.</summary>
+        public string LabelVi { get; set; }
         public OrnateButtonStyle Style { get; set; }
         public bool Enabled { get; set; } = true;
         public float Opacity { get; set; } = 1f;
@@ -57,10 +60,11 @@ namespace Client.Main.Controls.UI.Ornate
 
             var state = new WidgetState(_clicks.IsHover(1), _clicks.IsPressed(1), Disabled: !Enabled);
             var sb = GraphicsManager.Instance.Sprite;
+            string label = Core.Utilities.UiLanguage.Vietnamese && LabelVi != null ? LabelVi : Label;
             if (Style == OrnateButtonStyle.Primary)
-                OrnateWidgets.PrimaryButton(sb, DisplayRectangle, Label, state, Opacity);
+                OrnateWidgets.PrimaryButton(sb, DisplayRectangle, label, state, Opacity);
             else
-                OrnateWidgets.Button(sb, DisplayRectangle, Label, state, Opacity, overhang: 1f);
+                OrnateWidgets.Button(sb, DisplayRectangle, label, state, Opacity, overhang: 1f);
         }
     }
 }

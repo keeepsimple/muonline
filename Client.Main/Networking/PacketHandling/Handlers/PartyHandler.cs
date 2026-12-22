@@ -36,14 +36,14 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             ushort requesterId = request.RequesterId;
             if (!_scopeManager.TryGetScopeObjectName(requesterId, out string requesterName))
             {
-                requesterName = $"Player (ID: {requesterId & 0x7FFF})";
+                requesterName = UiLanguage.T($"Player (ID: {requesterId & 0x7FFF})", $"Người chơi (ID: {requesterId & 0x7FFF})");
             }
             _logger.LogInformation("Received party request from {Name} ({Id}).", requesterName, requesterId);
 
             MuGame.ScheduleOnMainThread(() =>
             {
                 RequestDialog.Show(
-                    $"{requesterName} has invited you to a party.",
+                    UiLanguage.T($"{requesterName} has invited you to a party.", $"{requesterName} mời bạn vào nhóm."),
                     onAccept: () =>
                     {
                         _ = _characterService.SendPartyResponseAsync(true, requesterId);

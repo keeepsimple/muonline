@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Inventory;
 using Client.Main.Core.Client;
+using Client.Main.Core.Utilities;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -48,7 +49,7 @@ namespace Client.Main.Controls.UI.Game.Friends
             base.Dispose();
         }
 
-        protected override string Title => "LETTER";
+        protected override string Title => UiLanguage.T("LETTER", "THƯ");
         protected override string? Subtitle => _letter?.Subject;
 
         public void Open(LetterEntry letter)
@@ -99,7 +100,7 @@ namespace Client.Main.Controls.UI.Game.Friends
         private void Delete()
         {
             if (_letter is not { } letter) return;
-            RequestDialog.Show($"Delete the letter \"{letter.Subject}\"?", onAccept: () =>
+            RequestDialog.Show(UiLanguage.T($"Delete the letter \"{letter.Subject}\"?", $"Xóa thư \"{letter.Subject}\"?"), onAccept: () =>
             {
                 if (MuGame.Network?.GetCharacterService() is { } service) _ = service.SendLetterDeleteRequestAsync(letter.Index);
             });
@@ -131,16 +132,16 @@ namespace Client.Main.Controls.UI.Game.Friends
             if (_letter == null) return;
             var info = Translate(new Rectangle(Pad, InfoY, Width - Pad * 2, 50));
             PlayerShopUi.DrawPanel(sb, info, ModernHudTheme.BgDarkest, Alpha);
-            PlayerShopUi.DrawText(sb, "From", new Vector2(info.X + 10, info.Y + 6), ModernHudTheme.TextGray, 11f, Alpha);
+            PlayerShopUi.DrawText(sb, UiLanguage.T("From", "Từ"), new Vector2(info.X + 10, info.Y + 6), ModernHudTheme.TextGray, 11f, Alpha);
             PlayerShopUi.DrawText(sb, _letter.Sender, new Vector2(info.X + 70, info.Y + 5), ModernHudTheme.TextGold, 12f, Alpha);
-            PlayerShopUi.DrawText(sb, "Date", new Vector2(info.X + 10, info.Y + 27), ModernHudTheme.TextGray, 11f, Alpha);
+            PlayerShopUi.DrawText(sb, UiLanguage.T("Date", "Ngày"), new Vector2(info.X + 10, info.Y + 27), ModernHudTheme.TextGray, 11f, Alpha);
             PlayerShopUi.DrawText(sb, PlayerShopUi.Ellipsize(_letter.Timestamp, 11f, info.Width - 80), new Vector2(info.X + 70, info.Y + 27), ModernHudTheme.TextWhite, 11f, Alpha);
 
             var body = Translate(BodyLocal);
             PlayerShopUi.DrawPanel(sb, body, ModernHudTheme.BgDarkest, Alpha);
             if (_letter.Message == null)
             {
-                PlayerShopUi.DrawTextCentered(sb, "Loading letter...", body, ModernHudTheme.TextGray, 12f, Alpha);
+                PlayerShopUi.DrawTextCentered(sb, UiLanguage.T("Loading letter...", "Đang tải thư..."), body, ModernHudTheme.TextGray, 12f, Alpha);
             }
             else
             {
@@ -150,7 +151,7 @@ namespace Client.Main.Controls.UI.Game.Friends
                 DrawScrollBar(sb, new Rectangle(body.X, body.Y + 4, body.Width - 2, body.Height - 8), _scroll, visible, _lines.Count);
             }
 
-            string[] captions = { "REPLY", "DELETE", "CLOSE" };
+            string[] captions = { UiLanguage.T("REPLY", "TRẢ LỜI"), UiLanguage.T("DELETE", "XÓA"), UiLanguage.T("CLOSE", "ĐÓNG") };
             Color[] accents = { ModernHudTheme.Success, ModernHudTheme.Danger, ModernHudTheme.Accent };
             for (int i = 0; i < 3; i++)
                 PlayerShopUi.DrawButton(sb, Translate(ButtonLocal(i)), captions[i], _hoveredButton == i, true, accents[i], Alpha, 13f);

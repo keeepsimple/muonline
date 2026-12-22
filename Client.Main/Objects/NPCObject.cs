@@ -37,7 +37,7 @@ namespace Client.Main.Objects
                 {
                     if (a is NpcInfoAttribute attr)
                     {
-                        return attr.DisplayName;
+                        return UiLanguage.Name(attr.DisplayName);
                     }
                 }
                 return base.DisplayName;

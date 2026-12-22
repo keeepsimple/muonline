@@ -58,7 +58,7 @@ namespace Client.Main.Core.Utilities
                 121 => "Auto-attack",
                 122 => "Attack with Character",
                 123 => "Attack Target",
-                _ => GetSkillDefinition(skillId)?.Name ?? $"Unknown Skill {skillId}"
+                _ => GetSkillDefinition(skillId)?.Name ?? UiLanguage.T($"Unknown Skill {skillId}", $"Kỹ năng không rõ {skillId}")
             };
 
         /// <summary>

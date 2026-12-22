@@ -2,6 +2,7 @@ using System;
 using System.Threading.Tasks;
 using Client.Main.Controllers;
 using Client.Main.Core.Client;
+using Client.Main.Core.Utilities;
 using Client.Main.Controls.UI;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Helpers;
@@ -107,7 +108,7 @@ namespace Client.Main.Controls.UI.Game
             // Chaos Castle: remaining monsters and players plus the collapse stage (NewUIChaosCastleTime).
             if (_chaosCastleMode)
             {
-                string remainText = $"Remaining: {_killedMonsters}";
+                string remainText = UiLanguage.Vietnamese ? $"Còn lại: {_killedMonsters}" : $"Remaining: {_killedMonsters}";
                 Vector2 remainSize = _font.MeasureString(remainText) * scale;
                 DrawTextWithShadow(sb, _font, remainText, rect.X + (rect.Width - remainSize.X) / 2f, y, scale, Theme.TextNormal);
                 y += _font.LineSpacing * scale + 4;
@@ -115,7 +116,7 @@ namespace Client.Main.Controls.UI.Game
             // Monster count (if set)
             else if (_maxMonsters != 65535)
             {
-                string monsterText = $"Monsters: {_killedMonsters} / {_maxMonsters}";
+                string monsterText = UiLanguage.Vietnamese ? $"Quái: {_killedMonsters} / {_maxMonsters}" : $"Monsters: {_killedMonsters} / {_maxMonsters}";
                 Vector2 monsterSize = _font.MeasureString(monsterText) * scale;
                 float monsterX = rect.X + (rect.Width - monsterSize.X) / 2f;
                 DrawTextWithShadow(sb, _font, monsterText, monsterX, y, scale, Theme.TextNormal);
@@ -123,7 +124,7 @@ namespace Client.Main.Controls.UI.Game
             }
 
             // "Remaining Time" label
-            string label = "Remaining Time";
+            string label = UiLanguage.T("Remaining Time", "Thời gian còn lại");
             Vector2 labelSize = _font.MeasureString(label) * scale;
             float labelX = rect.X + (rect.Width - labelSize.X) / 2f;
             DrawTextWithShadow(sb, _font, label, labelX, y, scale, Theme.TextWhite);

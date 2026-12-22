@@ -26,6 +26,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
         {
             _character = character;
             Title = "DELETE CHARACTER";
+            TitleVi = "XÓA NHÂN VẬT";
             ModalDim = 0.55f;
 
             _codeField = TextFieldControl.Create();
@@ -84,17 +85,17 @@ namespace Client.Main.Controls.UI.SelectCharacter
             OrnateWidgets.SocketEmblem(sb, CharacterClasses.EmblemFor(_character.Class), socket, a);
             var text = new Rectangle(socket.Right + 14, card.Y, card.Right - socket.Right - 26, card.Height);
             OrnateDraw.TextLeft(sb, _character.Name, new Rectangle(text.X, card.Y + 4, text.Width, card.Height / 2 - 2), 16f, OrnateStyle.Gold, a, bold: true);
-            OrnateDraw.TextLeft(sb, CharacterClassDatabase.GetClassName(_character.Class), new Rectangle(text.X, card.Center.Y, text.Width, card.Height / 2 - 4), 12f, OrnateStyle.GoldDim, a);
-            OrnateDraw.TextRight(sb, $"Lv. {_character.Level}", new Rectangle(text.X, card.Y, text.Width - 6, card.Height), 14f, Color.White, a, bold: true);
+            OrnateDraw.TextLeft(sb, UiLanguage.Name(CharacterClassDatabase.GetClassName(_character.Class)), new Rectangle(text.X, card.Center.Y, text.Width, card.Height / 2 - 4), 12f, OrnateStyle.GoldDim, a);
+            OrnateDraw.TextRight(sb, UiLanguage.T($"Lv. {_character.Level}", $"Cấp {_character.Level}"), new Rectangle(text.X, card.Y, text.Width - 6, card.Height), 14f, Color.White, a, bold: true);
 
-            OrnateDraw.TextCentered(sb, "This character will be deleted permanently.", At(0, 150, WindowWidth, 20), 13f, OrnateStyle.Danger, a);
-            OrnateDraw.TextCentered(sb, "Enter your account security code to confirm.", At(0, 172, WindowWidth, 20), 12.5f, OrnateStyle.TextMuted, a);
+            OrnateDraw.TextCentered(sb, UiLanguage.T("This character will be deleted permanently.", "Nhân vật này sẽ bị xóa vĩnh viễn."), At(0, 150, WindowWidth, 20), 13f, OrnateStyle.Danger, a);
+            OrnateDraw.TextCentered(sb, UiLanguage.T("Enter your account security code to confirm.", "Nhập mã bảo mật tài khoản để xác nhận."), At(0, 172, WindowWidth, 20), 12.5f, OrnateStyle.TextMuted, a);
             OrnateWidgets.InputFrame(sb, FieldBounds, _codeField.IsFocused, false, a);
             if (string.IsNullOrEmpty(_codeField.Value))
-                OrnateDraw.TextLeft(sb, "Security code", new Rectangle(FieldBounds.X + 20, FieldBounds.Y, FieldBounds.Width - 32, FieldBounds.Height), 13f, OrnateStyle.TextDisabled, a);
+                OrnateDraw.TextLeft(sb, UiLanguage.T("Security code", "Mã bảo mật"), new Rectangle(FieldBounds.X + 20, FieldBounds.Y, FieldBounds.Width - 32, FieldBounds.Height), 13f, OrnateStyle.TextDisabled, a);
 
-            OrnateWidgets.Button(sb, CancelBounds, "Cancel", new WidgetState(Clicks.IsHover(HitCancel), Clicks.IsPressed(HitCancel)), a);
-            OrnateWidgets.PrimaryButton(sb, DeleteBounds, "DELETE", new WidgetState(Clicks.IsHover(HitDelete), Clicks.IsPressed(HitDelete)), a);
+            OrnateWidgets.Button(sb, CancelBounds, UiLanguage.T("Cancel", "Hủy"), new WidgetState(Clicks.IsHover(HitCancel), Clicks.IsPressed(HitCancel)), a);
+            OrnateWidgets.PrimaryButton(sb, DeleteBounds, UiLanguage.T("DELETE", "XÓA"), new WidgetState(Clicks.IsHover(HitDelete), Clicks.IsPressed(HitDelete)), a);
         }
     }
 }

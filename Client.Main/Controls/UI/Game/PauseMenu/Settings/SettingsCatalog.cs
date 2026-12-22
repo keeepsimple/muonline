@@ -451,7 +451,7 @@ namespace Client.Main.Controls.UI.Game.PauseMenu.Settings
             new SettingChoice
             {
                 Label = "Language / Ngôn ngữ",
-                Description = "Language of the translated interface texts (World Boss HUD). Server messages: type /language vi in chat.",
+                Description = "Language of the interface texts. Server messages follow it too: the client sends /language vi or /language en.",
                 Choices = UiLanguage.Names,
                 GetIndex = () => UiLanguage.Vietnamese ? 1 : 0,
                 SetIndex = i => UiLanguage.Vietnamese = i == 1

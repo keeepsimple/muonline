@@ -52,11 +52,14 @@ namespace Client.Main.Controls.UI.Game.Party
             {
                 _partyManager.PartyUpdated += OnPartyUpdated;
             }
+            Client.Main.Core.Utilities.UiLanguage.Changed += OnPartyUpdated; // member map names
             await base.Load();
         }
 
         private void OnPartyUpdated()
         {
+            if (_partyManager == null)
+                return;
             _logger.LogDebug("PartyPanelControl.OnPartyUpdated fired.");
             // Clear previous controls to rebuild the list
             foreach (var control in Controls)
@@ -140,6 +143,7 @@ namespace Client.Main.Controls.UI.Game.Party
 
         public override void Dispose()
         {
+            Client.Main.Core.Utilities.UiLanguage.Changed -= OnPartyUpdated;
             if (_partyManager != null)
             {
                 _partyManager.PartyUpdated -= OnPartyUpdated;

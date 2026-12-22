@@ -134,6 +134,7 @@ namespace Client.Main.Controls.UI.Game.Quest
 
         private RenderTarget2D _staticSurface;
         private bool _staticSurfaceDirty = true;
+        private int _languageVersion;
         private SpriteFont _font;
 
         private Rectangle _headerRect;
@@ -407,6 +408,12 @@ namespace Client.Main.Controls.UI.Game.Quest
 
         private void EnsureStaticSurface()
         {
+            if (_languageVersion != UiLanguage.Version)
+            {
+                _languageVersion = UiLanguage.Version;
+                _staticSurfaceDirty = true;
+            }
+
             if (!_staticSurfaceDirty && _staticSurface != null && !_staticSurface.IsDisposed)
                 return;
 
@@ -504,7 +511,7 @@ namespace Client.Main.Controls.UI.Game.Quest
 
             if (_font != null && _questData != null)
             {
-                string title = _questData.Title ?? "QUEST";
+                string title = _questData.Title ?? UiLanguage.T("QUEST", "NHIỆM VỤ");
                 float scale = FONT_SCALE_TITLE;
                 Vector2 size = _font.MeasureString(title) * scale;
                 Vector2 pos = new((ControlSize.X - size.X) / 2, (HEADER_HEIGHT - size.Y) / 2 + 3);
@@ -533,7 +540,7 @@ namespace Client.Main.Controls.UI.Game.Quest
             // NPC and state
             if (!string.IsNullOrEmpty(_questData.NpcName))
             {
-                DrawTextWithShadow(sb, $"NPC: {_questData.NpcName}", x, y, scale, Theme.TextGold);
+                DrawTextWithShadow(sb, $"NPC: {UiLanguage.Name(_questData.NpcName)}", x, y, scale, Theme.TextGold);
                 y += lineHeight;
             }
 
@@ -546,7 +553,7 @@ namespace Client.Main.Controls.UI.Game.Quest
                     LegacyQuestState.Inactive => Theme.TextGray,
                     _ => Theme.TextDark
                 };
-                DrawTextWithShadow(sb, $"Status: {_questData.StateText}", x, y, scale, stateColor);
+                DrawTextWithShadow(sb, UiLanguage.Vietnamese ? $"Trạng thái: {_questData.StateText}" : $"Status: {_questData.StateText}", x, y, scale, stateColor);
                 y += lineHeight + 4;
             }
 
@@ -563,7 +570,7 @@ namespace Client.Main.Controls.UI.Game.Quest
         private void DrawRequirementsSection(SpriteBatch sb)
         {
             DrawPanel(sb, _requirementsRect, Theme.BgMid);
-            DrawSectionHeader(sb, "REQUIREMENTS", _requirementsRect.X, _requirementsRect.Y + 2, _requirementsRect.Width);
+            DrawSectionHeader(sb, UiLanguage.T("REQUIREMENTS", "YÊU CẦU"), _requirementsRect.X, _requirementsRect.Y + 2, _requirementsRect.Width);
 
             if (_font == null || _questData?.Requirements == null) return;
 
@@ -603,7 +610,7 @@ namespace Client.Main.Controls.UI.Game.Quest
         private void DrawItemsSection(SpriteBatch sb)
         {
             DrawPanel(sb, _itemsRect, Theme.BgMid);
-            DrawSectionHeader(sb, "REQUIRED ITEMS", _itemsRect.X, _itemsRect.Y + 2, _itemsRect.Width);
+            DrawSectionHeader(sb, UiLanguage.T("REQUIRED ITEMS", "VẬT PHẨM CẦN CÓ"), _itemsRect.X, _itemsRect.Y + 2, _itemsRect.Width);
 
             if (_font == null || _questData?.RequiredItems == null) return;
 
@@ -632,13 +639,13 @@ namespace Client.Main.Controls.UI.Game.Quest
 
             // Item name
             int labelX = x + 40;
-            DrawTextWithShadow(sb, item.Name, labelX, y, scale, Theme.TextGray);
+            DrawTextWithShadow(sb, UiLanguage.Name(item.Name), labelX, y, scale, Theme.TextGray);
 
             // Count
             int valueX = _itemsRect.Right - 80;
             string countText = item.RequiredCount > 1
                 ? $"{item.CurrentCount} / {item.RequiredCount}"
-                : (item.IsMet ? "In Inventory" : "Missing");
+                : (item.IsMet ? UiLanguage.T("In Inventory", "Trong túi") : UiLanguage.T("Missing", "Thiếu"));
             DrawTextWithShadow(sb, countText, valueX, y, scale, item.IsMet ? Theme.Success : Theme.Danger);
         }
 
@@ -659,11 +666,11 @@ namespace Client.Main.Controls.UI.Game.Quest
 
         private void DrawDynamicContent(SpriteBatch sb)
         {
-            DrawButton(sb, Translate(_acceptButtonRect), _infoOnly ? "OK" : "Continue", _acceptHovered, Theme.AccentDim);
+            DrawButton(sb, Translate(_acceptButtonRect), _infoOnly ? UiLanguage.T("OK", "Đồng ý") : UiLanguage.T("Continue", "Tiếp tục"), _acceptHovered, Theme.AccentDim);
 
             if (!_infoOnly && _rejectButtonRect.Width > 0)
             {
-                DrawButton(sb, Translate(_rejectButtonRect), "Close", _rejectHovered, Theme.SecondaryDim);
+                DrawButton(sb, Translate(_rejectButtonRect), UiLanguage.T("Close", "Đóng"), _rejectHovered, Theme.SecondaryDim);
             }
         }
 

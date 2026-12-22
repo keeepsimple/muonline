@@ -152,7 +152,7 @@ namespace Client.Main.Core.Utilities.ItemTooltip
                 if (itemSType.byOption[setItemType - 1] != 255 && itemSType.byOption[setItemType - 1] != 0)
                 {
                     var itemOption = m_ItemSetOption[itemSType.byOption[setItemType - 1] % MAX_SET_OPTION];
-                    strName = itemOption.strSetName + " ";
+                    strName = UiLanguage.Name(itemOption.strSetName.Trim()) + " ";
                     return true;
                 }
             }
@@ -299,7 +299,7 @@ namespace Client.Main.Core.Utilities.ItemTooltip
             if (option == 0 || type >= StrengthenItem.SI_None || !IsHarmonyJewelOption(type, option)) return null;
             var h = GetHarmonyJewelOptionInfo(type, option);
             string percent = type == StrengthenItem.SI_Defense && option == 7 ? "%" : string.Empty;
-            return $"{h.Name} +{LevelValue(h, level)}{percent}";
+            return $"{UiLanguage.Name(h.Name)} +{LevelValue(h, level)}{percent}";
         }
 
         private static int LevelValue(HarmonyJewelOption h, int level) => level >= 0 && level < h.HarmonyJewelLevel.Length ? h.HarmonyJewelLevel[level] : 0;

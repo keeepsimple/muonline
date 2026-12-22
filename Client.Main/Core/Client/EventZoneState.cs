@@ -31,12 +31,12 @@ namespace Client.Main.Core.Client
 
         public static string StageLabel => (State, Detail) switch
         {
-            (2, 3) => "Maya - Phase 1",
-            (2, 4) => "Maya - Left Hand",
-            (2, 8) => "Maya - Phase 2",
-            (2, 9) => "Maya - Right Hand",
-            (2, 13) => "Maya - Phase 3",
-            (2, 14) => "Maya - Both Hands",
+            (2, 3) => Utilities.UiLanguage.T("Maya - Phase 1", "Maya - Giai đoạn 1"),
+            (2, 4) => Utilities.UiLanguage.T("Maya - Left Hand", "Maya - Tay trái"),
+            (2, 8) => Utilities.UiLanguage.T("Maya - Phase 2", "Maya - Giai đoạn 2"),
+            (2, 9) => Utilities.UiLanguage.T("Maya - Right Hand", "Maya - Tay phải"),
+            (2, 13) => Utilities.UiLanguage.T("Maya - Phase 3", "Maya - Giai đoạn 3"),
+            (2, 14) => Utilities.UiLanguage.T("Maya - Both Hands", "Maya - Hai tay"),
             (3, 3) => "Nightmare",
             _ => string.Empty,
         };
@@ -214,26 +214,26 @@ namespace Client.Main.Core.Client
         /// <summary>Short text of the event state, for the HUD and the chat.</summary>
         public static string Describe(byte state) => state switch
         {
-            0 => "The spider eggs are alive",
-            1 => "Only a few spider eggs are left",
-            2 => "Selupan is about to appear",
-            3 => "Selupan appeared",
-            4 => "Selupan rises",
-            5 => "Battle against Selupan",
-            6 => "The hatchery closes soon",
-            7 => "The hatchery is closed",
-            8 => "All players have fallen",
-            9 => "The hatchery opens soon",
-            10 => "The spider eggs appear again",
-            _ => $"Unknown state {state}",
+            0 => Utilities.UiLanguage.T("The spider eggs are alive", "Trứng nhện còn sống"),
+            1 => Utilities.UiLanguage.T("Only a few spider eggs are left", "Chỉ còn vài quả trứng nhện"),
+            2 => Utilities.UiLanguage.T("Selupan is about to appear", "Selupan sắp xuất hiện"),
+            3 => Utilities.UiLanguage.T("Selupan appeared", "Selupan đã xuất hiện"),
+            4 => Utilities.UiLanguage.T("Selupan rises", "Selupan trỗi dậy"),
+            5 => Utilities.UiLanguage.T("Battle against Selupan", "Chiến đấu với Selupan"),
+            6 => Utilities.UiLanguage.T("The hatchery closes soon", "Hang ổ sắp đóng"),
+            7 => Utilities.UiLanguage.T("The hatchery is closed", "Hang ổ đã đóng"),
+            8 => Utilities.UiLanguage.T("All players have fallen", "Tất cả người chơi đã gục ngã"),
+            9 => Utilities.UiLanguage.T("The hatchery opens soon", "Hang ổ sắp mở"),
+            10 => Utilities.UiLanguage.T("The spider eggs appear again", "Trứng nhện xuất hiện trở lại"),
+            _ => Utilities.UiLanguage.Vietnamese ? $"Trạng thái không rõ {state}" : $"Unknown state {state}",
         };
 
         /// <summary>Selupan line of the HUD; empty while Selupan is not there.</summary>
         public static string DescribeSelupan(byte selupanState) => selupanState switch
         {
-            1 => "Selupan: standby",
-            >= 2 and <= 8 => $"Selupan: pattern {selupanState - 1}",
-            9 => "Selupan: dead",
+            1 => Utilities.UiLanguage.T("Selupan: standby", "Selupan: chờ"),
+            >= 2 and <= 8 => Utilities.UiLanguage.Vietnamese ? $"Selupan: kiểu {selupanState - 1}" : $"Selupan: pattern {selupanState - 1}",
+            9 => Utilities.UiLanguage.T("Selupan: dead", "Selupan: đã chết"),
             _ => string.Empty,
         };
     }

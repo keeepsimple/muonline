@@ -1,3 +1,4 @@
+using Client.Main.Core.Utilities;
 using System;
 using System.Threading.Tasks;
 using Client.Main.Controls.UI;
@@ -36,7 +37,7 @@ namespace Client.Main.Scenes
 
         protected override async Task LoadSceneContentWithProgress(Action<string, float> progressCallback)
         {
-            progressCallback?.Invoke("Preparing background...", 0.2f);
+            progressCallback?.Invoke(UiLanguage.T("Preparing background...", "Đang chuẩn bị hình nền..."), 0.2f);
 
             try
             {
@@ -47,13 +48,13 @@ namespace Client.Main.Scenes
                 _logger?.LogWarning(ex, "Failed to load background texture. Using fallback color.");
             }
 
-            progressCallback?.Invoke("Preparing configuration fields...", 0.5f);
+            progressCallback?.Invoke(UiLanguage.T("Preparing configuration fields...", "Đang chuẩn bị các ô cấu hình..."), 0.5f);
 
             string defaultHost = MuGame.AppSettings?.ConnectServerHost ?? "127.0.0.1";
             int defaultPort = MuGame.AppSettings?.ConnectServerPort ?? 44405;
             _dialog.SetValues(defaultHost, defaultPort.ToString());
 
-            progressCallback?.Invoke("UI ready", 1f);
+            progressCallback?.Invoke(UiLanguage.T("UI ready", "Giao diện đã sẵn sàng"), 1f);
             await base.Load();
         }
 
@@ -84,14 +85,14 @@ namespace Client.Main.Scenes
 
             if (string.IsNullOrWhiteSpace(host))
             {
-                _dialog.SetError("Please enter a valid host.");
+                _dialog.SetError(UiLanguage.T("Please enter a valid host.", "Vui lòng nhập địa chỉ máy chủ hợp lệ."));
                 _dialog.FocusHost();
                 return;
             }
 
             if (!int.TryParse(portText, out var port) || port <= 0 || port > 65535)
             {
-                _dialog.SetError("Please enter a port between 1 and 65535.");
+                _dialog.SetError(UiLanguage.T("Please enter a port between 1 and 65535.", "Vui lòng nhập cổng từ 1 đến 65535."));
                 _dialog.FocusPort();
                 return;
             }
@@ -238,6 +239,7 @@ namespace Client.Main.Scenes
             Controls.Add(_titleLabel = new LabelControl
             {
                 Text = "Connection Settings",
+                TextVi = "Cài đặt kết nối",
                 Align = ControlAlign.HorizontalCenter,
                 Y = 12,
                 FontSize = 14f,
@@ -257,6 +259,7 @@ namespace Client.Main.Scenes
             Controls.Add(_hostLabel = new LabelControl
             {
                 Text = "Host",
+                TextVi = "Máy chủ",
                 X = 26,
                 Y = 72,
                 AutoViewSize = false,
@@ -279,6 +282,7 @@ namespace Client.Main.Scenes
             Controls.Add(_portLabel = new LabelControl
             {
                 Text = "Port",
+                TextVi = "Cổng",
                 X = 26,
                 Y = 108,
                 AutoViewSize = false,
@@ -322,6 +326,7 @@ namespace Client.Main.Scenes
             _classicOkButton = new ButtonControl
             {
                 Text = "CONNECT",
+                TextVi = "KẾT NỐI",
                 AutoViewSize = false,
                 FontSize = 12f,
                 BackgroundColor = ModernHudTheme.Success,

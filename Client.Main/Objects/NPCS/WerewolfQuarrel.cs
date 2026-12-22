@@ -4,6 +4,7 @@ using Client.Main.Core.Client;
 using Client.Main.Networking;
 using MUnique.OpenMU.Network.Packets;
 using System.Threading.Tasks;
+using Client.Main.Core.Utilities;
 
 namespace Client.Main.Objects.NPCS
 {
@@ -26,7 +27,7 @@ namespace Client.Main.Objects.NPCS
 
             if (state == null)
             {
-                RequestDialog.ShowInfo("Character state is not available.");
+                RequestDialog.ShowInfo(UiLanguage.T("Character state is not available.", "Trạng thái nhân vật không khả dụng."));
                 return;
             }
 
@@ -35,30 +36,30 @@ namespace Client.Main.Objects.NPCS
             if (questState != LegacyQuestState.Active)
             {
                 string msg = questState == LegacyQuestState.Complete
-                    ? "You have already completed this step."
-                    : "You are not on the Barracks of Balgass quest step.";
+                    ? UiLanguage.T("You have already completed this step.", "Bạn đã hoàn thành bước này rồi.")
+                    : UiLanguage.T("You are not on the Barracks of Balgass quest step.", "Bạn chưa ở bước nhiệm vụ Doanh Trại Balgass.");
                 RequestDialog.ShowInfo(msg);
                 return;
             }
 
             if (state.Level < 400)
             {
-                RequestDialog.ShowInfo("Level 400+ is required.");
+                RequestDialog.ShowInfo(UiLanguage.T("Level 400+ is required.", "Cần Cấp 400 trở lên."));
                 return;
             }
 
             if (state.InventoryZen < 7_000_000)
             {
-                RequestDialog.ShowInfo("7,000,000 Zen is required.");
+                RequestDialog.ShowInfo(UiLanguage.T("7,000,000 Zen is required.", "Cần 7,000,000 Zen."));
                 return;
             }
 
             RequestDialog.Show(
-                "Enter Barracks of Balgass?\n(Requires Devin's 3rd class quest - Part 2 active)",
+                UiLanguage.T("Enter Barracks of Balgass?\n(Requires Devin's 3rd class quest - Part 2 active)", "Vào Doanh Trại Balgass?\n(Cần nhiệm vụ chuyển nghề cấp 3 của Devin - Phần 2 đang thực hiện)"),
                 onAccept: () => _ = svc.SendEnterOnWerewolfRequestAsync(),
                 onReject: () => { },
-                acceptText: "Enter",
-                rejectText: "Cancel");
+                acceptText: UiLanguage.T("Enter", "Vào"),
+                rejectText: UiLanguage.T("Cancel", "Hủy"));
         }
     }
 }

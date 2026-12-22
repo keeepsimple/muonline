@@ -34,13 +34,13 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
         private static string GetMiniGameName(byte type) => type switch
         {
-            1 => "Devil Square",
-            2 => "Blood Castle",
-            3 => "Cursed Temple",
-            4 => "Chaos Castle",
-            5 => "Illusion Temple",
+            1 => UiLanguage.T("Devil Square", "Quảng Trường Quỷ"),
+            2 => UiLanguage.T("Blood Castle", "Huyết Lâu"),
+            3 => UiLanguage.T("Cursed Temple", "Đền Nguyền Rủa"),
+            4 => UiLanguage.T("Chaos Castle", "Hỗn Nguyên Lâu"),
+            5 => UiLanguage.T("Illusion Temple", "Đền Ảo Ảnh"),
             6 => "Doppelganger",
-            _ => "The event",
+            _ => UiLanguage.T("The event", "Sự kiện"),
         };
 
         /// <summary>
@@ -66,7 +66,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 _characterState.RaiseMiniGameOpeningState(type, minutes, users);
                 if (minutes == 0xFFFF || (type != 4 && minutes == 0xFF))
                 {
-                    RequestDialog.ShowInfo($"{name} is not scheduled on this server.");
+                    RequestDialog.ShowInfo(UiLanguage.T($"{name} is not scheduled on this server.", $"{name} không có lịch trên máy chủ này."));
                     return;
                 }
 
@@ -77,9 +77,9 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 {
                     string prompt = minutes > 0
                         ? (minutes >= 60
-                            ? $"{name} opens in {minutes / 60} hour(s) {minutes % 60} minute(s)."
-                            : $"{name} opens in {minutes} minute(s).") + " Try to enter anyway?"
-                        : $"Chaos Castle is open ({users}/100 participants). Do you want to enter?";
+                            ? UiLanguage.T($"{name} opens in {minutes / 60} hour(s) {minutes % 60} minute(s).", $"{name} mở sau {minutes / 60} giờ {minutes % 60} phút.")
+                            : UiLanguage.T($"{name} opens in {minutes} minute(s).", $"{name} mở sau {minutes} phút.")) + UiLanguage.T(" Try to enter anyway?", " Vẫn thử vào?")
+                        : UiLanguage.T($"Chaos Castle is open ({users}/100 participants). Do you want to enter?", $"Hỗn Nguyên Lâu đang mở ({users}/100 người tham gia). Bạn có muốn vào không?");
                     RequestDialog.Show(
                         prompt,
                         onAccept: () => _ = _characterService.SendChaosCastleEnterRequestAsync(cc.Level, cc.Slot));
@@ -89,12 +89,12 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 if (minutes > 0)
                 {
                     RequestDialog.ShowInfo(minutes >= 60
-                        ? $"{name} opens in {minutes / 60} hour(s) {minutes % 60} minute(s)."
-                        : $"{name} opens in {minutes} minute(s).");
+                        ? UiLanguage.T($"{name} opens in {minutes / 60} hour(s) {minutes % 60} minute(s).", $"{name} mở sau {minutes / 60} giờ {minutes % 60} phút.")
+                        : UiLanguage.T($"{name} opens in {minutes} minute(s).", $"{name} mở sau {minutes} phút."));
                     return;
                 }
 
-                RequestDialog.ShowInfo($"{name} is open now.");
+                RequestDialog.ShowInfo(UiLanguage.T($"{name} is open now.", $"{name} đang mở."));
             });
             return Task.CompletedTask;
         }
@@ -108,12 +108,12 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             if (result == 0) return Task.CompletedTask; // the server warps the player
             string text = result switch
             {
-                1 => "You can't enter Chaos Castle: check the ticket and your level.",
-                2 => "Chaos Castle is not open.",
-                5 => "Chaos Castle is full.",
-                7 => "You don't have enough Zen for the entrance fee.",
-                8 => "Player killers can't enter Chaos Castle.",
-                _ => $"Entering Chaos Castle failed ({result}).",
+                1 => UiLanguage.T("You can't enter Chaos Castle: check the ticket and your level.", "Bạn không thể vào Hỗn Nguyên Lâu: hãy kiểm tra vé và cấp của bạn."),
+                2 => UiLanguage.T("Chaos Castle is not open.", "Hỗn Nguyên Lâu chưa mở."),
+                5 => UiLanguage.T("Chaos Castle is full.", "Hỗn Nguyên Lâu đã đầy."),
+                7 => UiLanguage.T("You don't have enough Zen for the entrance fee.", "Bạn không đủ Zen để trả phí vào cửa."),
+                8 => UiLanguage.T("Player killers can't enter Chaos Castle.", "Người chơi PK không thể vào Hỗn Nguyên Lâu."),
+                _ => UiLanguage.T($"Entering Chaos Castle failed ({result}).", $"Vào Hỗn Nguyên Lâu thất bại ({result})."),
             };
             MuGame.ScheduleOnMainThread(() => RequestDialog.ShowInfo(text));
             return Task.CompletedTask;
@@ -175,7 +175,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
             _logger.LogInformation("Mini game score table (0x93): rank {Rank}, {Count} entries.", rank, entries.Count);
             ushort map = _characterState.MapId;
-            string title = map is >= 18 and <= 23 or 53 ? "CHAOS CASTLE" : map is 9 or 32 ? "DEVIL SQUARE" : "EVENT RESULT";
+            string title = map is >= 18 and <= 23 or 53 ? UiLanguage.T("CHAOS CASTLE", "HỖN NGUYÊN LÂU") : map is 9 or 32 ? UiLanguage.T("DEVIL SQUARE", "QUẢNG TRƯỜNG QUỶ") : UiLanguage.T("EVENT RESULT", "KẾT QUẢ SỰ KIỆN");
             MuGame.ScheduleOnMainThread(() =>
             {
                 (MuGame.Instance?.ActiveScene as GameScene)?.MiniGameScore?.ShowResults(title, rank, entries);

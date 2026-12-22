@@ -169,7 +169,7 @@ namespace Client.Main.Controls.UI.Ornate
                 UiDrawHelper.DrawBorder(sb, rect, OrnateStyle.Bronze * alpha);
             }
 
-            OrnateDraw.TextLeft(sb, on ? "On" : "Off", new Rectangle(rect.Right + 10, area.Y, 60, area.Height), 13f,
+            OrnateDraw.TextLeft(sb, Core.Utilities.UiLanguage.Vietnamese ? (on ? "Bật" : "Tắt") : (on ? "On" : "Off"), new Rectangle(rect.Right + 10, area.Y, 60, area.Height), 13f,
                 on ? OrnateStyle.Gold : OrnateStyle.TextMuted, alpha, bold: on);
         }
 

@@ -85,8 +85,8 @@ namespace Client.Main.Core.Client.CashShop
         public string DescribePriceOption(int priceSeq)
         {
             var lines = GetPriceOption(priceSeq);
-            if (lines.Count == 0) return $"Option #{priceSeq}";
-            string properties = string.Join(", ", lines.Where(l => l.Value.Length > 0).Select(l => $"{l.Value} {l.Unit}".Trim()));
+            if (lines.Count == 0) return Utilities.UiLanguage.Vietnamese ? $"Tùy chọn #{priceSeq}" : $"Option #{priceSeq}";
+            string properties = string.Join(", ", lines.Where(l => l.Value.Length > 0).Select(l => $"{l.Value} {UnitText(l.Unit)}".Trim()));
             return properties.Length > 0 ? $"{lines[0].Price} - {properties}" : lines[0].Price.ToString();
         }
 
@@ -94,12 +94,22 @@ namespace Client.Main.Core.Client.CashShop
         public string? GetProductName(int productSeq)
             => _linesByPriceSeq.Values.SelectMany(l => l).FirstOrDefault(l => l.ProductSeq == productSeq)?.Name;
 
+        /// <summary>Unit of a script product line ("Day(s)", "EA"...) in the current language; unknown units are shown as they are.</summary>
+        private static string UnitText(string unit) => !Utilities.UiLanguage.Vietnamese ? unit : unit switch
+        {
+            "Day(s)" => "ngày",
+            "Hour(s)" => "giờ",
+            "Minute(s)" => "phút",
+            "EA" => "cái",
+            _ => unit,
+        };
+
         public static string CoinName(int cashType) => cashType switch
         {
             WCoinCCashType => "WCoin(C)",
             WCoinPCashType => "WCoin(P)",
-            GoblinPointsCashType => "Goblin Points",
-            _ => $"coin {cashType}",
+            GoblinPointsCashType => Utilities.UiLanguage.T("Goblin Points", "Điểm Goblin"),
+            _ => Utilities.UiLanguage.Vietnamese ? $"xu {cashType}" : $"coin {cashType}",
         };
 
         private static IEnumerable<string[]> Records(IEnumerable<string> lines, int lastIndex)

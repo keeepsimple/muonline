@@ -70,7 +70,22 @@ namespace Client.Main.Objects
         // ─────────────────── public helpers
         public ushort RawId => _scope?.RawId ?? 0;
         internal int LoadGeneration => _loadGeneration;
-        public new string DisplayName { get; private set; }
+        private string _baseName;
+        private string _displayName;
+        private int _displayNameLang = -1;
+        /// <summary>Label text; rebuilt when the interface language changes.</summary>
+        public new string DisplayName
+        {
+            get
+            {
+                if (_displayNameLang != UiLanguage.Version)
+                {
+                    _displayName = FormatItemDisplayName(_isMoney ? _baseName : UiLanguage.Name(_baseName), _itemDetails);
+                    _displayNameLang = UiLanguage.Version;
+                }
+                return _displayName;
+            }
+        }
         internal Vector3 ShineAngle => _modelObj?.Angle
             ?? (_coinModels.Count > 0 ? _coinModels[0].Angle : Vector3.Zero);
 
@@ -195,7 +210,8 @@ namespace Client.Main.Objects
             }
 
             _itemDetails = itemDetails;
-            DisplayName = FormatItemDisplayName(baseName, itemDetails);
+            _baseName = baseName;
+            _displayNameLang = -1;
             _labelColor = GetLabelColor(scope, itemDetails);
         }
 
@@ -671,7 +687,7 @@ _modelObj = model;
             {
                 if (World.Scene is GameScene scene)
                 {
-                    scene.ChatLog?.AddMessage("System", "Item is too far away.", MessageType.System);
+                    scene.ChatLog?.AddMessage("System", UiLanguage.T("Item is too far away.", "Vật phẩm ở quá xa."), MessageType.System);
                 }
                 return;
             }
@@ -710,13 +726,13 @@ _modelObj = model;
         {
             var sb = new StringBuilder();
 
-            if (details.IsExcellent) sb.Append("Excellent ");
+            if (details.IsExcellent) sb.Append(UiLanguage.T("Excellent ", "Hoàn hảo "));
             sb.Append(baseName);
 
             if (details.Level > 0) sb.Append($" +{details.Level}");
-            if (details.OptionLevel > 0) sb.Append($" +Options{details.OptionLevel * 4}");
-            if (details.HasLuck) sb.Append(" +Luck");
-            if (details.HasSkill) sb.Append(" +Skill");
+            if (details.OptionLevel > 0) sb.Append(UiLanguage.T($" +Options{details.OptionLevel * 4}", $" +Tùy chọn{details.OptionLevel * 4}"));
+            if (details.HasLuck) sb.Append(UiLanguage.T(" +Luck", " +May mắn"));
+            if (details.HasSkill) sb.Append(UiLanguage.T(" +Skill", " +Kỹ năng"));
 
             return sb.ToString();
         }

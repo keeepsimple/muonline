@@ -71,11 +71,14 @@
     <EmbeddedResource Include="Data\S6\item.bmd" />
     <EmbeddedResource Include="Data\S6\custom-items.json" />
     <InternalsVisibleTo Include="CustomItemsChecks" />
+    <InternalsVisibleTo Include="LocalizationChecks" />
     <EmbeddedResource Include="Data\S6\mix.bmd" />
     <EmbeddedResource Include="Data\S6\movereq_eng.bmd" />
     <EmbeddedResource Include="Data\S6\player.bmd" />
     <EmbeddedResource Include="Data\S6\skill_eng.bmd" />
     <EmbeddedResource Include="Data\S6\text_eng.bmd" />
+    <EmbeddedResource Include="Data\S6\text_vi.json" />
+    <EmbeddedResource Include="Data\S6\names_vi.json" />
     <EmbeddedResource Include="Data\S6\itemsettype.bmd" />
     <EmbeddedResource Include="Data\S6\itemsetoption_eng.bmd" />
     <EmbeddedResource Include="Data\S6\JewelOfHarmonyOption_eng.bmd" />

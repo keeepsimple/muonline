@@ -1,5 +1,6 @@
 ﻿using Client.Main.Controllers;
 using Client.Main.Controls.UI.Ornate;
+using Client.Main.Core.Utilities;
 using Client.Main.Helpers;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
@@ -61,7 +62,8 @@ namespace Client.Main.Controls.UI.Game.Map
             {
                 Texture2D art = OrnateAssets.Get("Frame/map_banner");
                 float fontSize = 26f;
-                float textWidth = OrnateDraw.Measure(_text, fontSize).X;
+                string text = UiLanguage.Name(_text);
+                float textWidth = OrnateDraw.Measure(text, fontSize).X;
                 int width = art != null ? (int)MathF.Max(MinWidth, (textWidth + 48f) / PlateTextWidth) : (int)textWidth + 80;
                 int height = art != null ? (int)(width * art.Height / (float)art.Width) : 56;
                 var banner = new Rectangle((UiScaler.VirtualSize.X - width) / 2, TopY, width, height);
@@ -70,7 +72,7 @@ namespace Client.Main.Controls.UI.Game.Map
                     sb.Draw(art, banner, Color.White * Alpha);
 
                 var textArea = new Rectangle(banner.X, (int)(banner.Y + banner.Height * PlateCenterY) - 20, banner.Width, 40);
-                OrnateDraw.TextCentered(sb, _text, textArea, fontSize, OrnateStyle.Gold, Alpha, bold: true);
+                OrnateDraw.TextCentered(sb, text, textArea, fontSize, OrnateStyle.Gold, Alpha, bold: true);
             }
         }
     }

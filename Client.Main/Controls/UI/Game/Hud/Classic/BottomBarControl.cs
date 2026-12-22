@@ -4,6 +4,7 @@ using Client.Main.Content;
 using Client.Main.Controllers;
 using Client.Main.Controls.UI;
 using Client.Main.Core.Client;
+using Client.Main.Core.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -246,7 +247,7 @@ namespace Client.Main.Controls.UI.Game.Hud
             {
                 // Before level 400: "Lv.299" / "EXP 52.4%".
                 // At master level: "Lv.400  ML.95" / "Master EXP 41.8%".
-                string nv = $"Lv.{_state.Level}";
+                string nv = UiLanguage.Vietnamese ? $"Cấp {_state.Level}" : $"Lv.{_state.Level}";
                 string ml = masterMode ? $"ML.{_state.MasterLevel}" : null;
                 string expLbl = masterMode ? "Master EXP " : "EXP ";
                 string pct = $"{expRate * 100f:0.0}%";

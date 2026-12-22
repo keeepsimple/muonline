@@ -226,7 +226,7 @@ namespace Client.Main.Controls.UI.Game.Hud
         {
             _open = false;
             UpdateBounds();
-            RequestDialog.Show("Do you want to exit the game?", () =>
+            RequestDialog.Show(Client.Main.Core.Utilities.UiLanguage.T("Do you want to exit the game?", "Bạn có muốn thoát game không?"), () =>
             {
 #if !IOS
                 MuGame.ScheduleOnMainThread(() => MuGame.Instance.Exit());

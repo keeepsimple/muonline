@@ -18,14 +18,14 @@ namespace Client.Main.Controls.UI.Game.Inventory
         private SpriteFont? _font;
         private PetCommand _selectedCommand = PetCommand.AttackRandom;
 
-        private static readonly (string Label, PetCommand Command, Color Color)[] CommandButtons =
+        private static readonly (string Label, string LabelVi, PetCommand Command, Color Color)[] CommandButtons =
         [
-            ("Attack (Random)", PetCommand.AttackRandom, new Color(220, 50, 40)),
-            ("Attack (Same Target)", PetCommand.AttackSameTarget, new Color(200, 80, 40)),
-            ("Attack (With Owner)", PetCommand.AttackWithOwner, new Color(180, 120, 40)),
-            ("Defense", PetCommand.Defense, new Color(40, 140, 220)),
-            ("Collect Items", PetCommand.Collect, new Color(180, 160, 40)),
-            ("Wait (Stay)", PetCommand.Wait, new Color(140, 140, 140)),
+            ("Attack (Random)", "Tấn công (ngẫu nhiên)", PetCommand.AttackRandom, new Color(220, 50, 40)),
+            ("Attack (Same Target)", "Tấn công (cùng mục tiêu)", PetCommand.AttackSameTarget, new Color(200, 80, 40)),
+            ("Attack (With Owner)", "Tấn công (cùng chủ)", PetCommand.AttackWithOwner, new Color(180, 120, 40)),
+            ("Defense", "Phòng thủ", PetCommand.Defense, new Color(40, 140, 220)),
+            ("Collect Items", "Nhặt vật phẩm", PetCommand.Collect, new Color(180, 160, 40)),
+            ("Wait (Stay)", "Chờ (đứng yên)", PetCommand.Wait, new Color(140, 140, 140)),
         ];
 
         private const int BtnHeight = 26;
@@ -71,7 +71,8 @@ namespace Client.Main.Controls.UI.Game.Inventory
             // Command buttons
             for (int i = 0; i < CommandButtons.Length; i++)
             {
-                var (label, cmd, color) = CommandButtons[i];
+                var (labelEn, labelVi, cmd, color) = CommandButtons[i];
+                string label = Client.Main.Core.Utilities.UiLanguage.Vietnamese ? labelVi : labelEn;
                 var btnRect = new Rectangle(rect.X + BtnPadding, rect.Y + BtnPadding + i * (BtnHeight + BtnPadding), rect.Width - BtnPadding * 2, BtnHeight);
 
                 bool isHovered = btnRect.Contains(MuGame.Instance.UiMouseState.Position);

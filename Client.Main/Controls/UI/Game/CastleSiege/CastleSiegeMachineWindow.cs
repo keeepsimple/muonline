@@ -1,6 +1,7 @@
 #nullable enable
 using Client.Main.Controls.UI.Game.Friends;
 using Client.Main.Controllers;
+using Client.Main.Core.Utilities;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Inventory;
 using Client.Main.Models;
@@ -36,8 +37,8 @@ namespace Client.Main.Controls.UI.Game.CastleSiege
             Margin = new Margin { Right = 10 };
         }
 
-        protected override string Title => _isAttack ? "CATAPULT" : "DEFENSE CATAPULT";
-        protected override string? Subtitle => "Choose a target zone";
+        protected override string Title => _isAttack ? UiLanguage.T("CATAPULT", "MÁY BẮN ĐÁ") : UiLanguage.T("DEFENSE CATAPULT", "MÁY BẮN ĐÁ PHÒNG THỦ");
+        protected override string? Subtitle => UiLanguage.T("Choose a target zone", "Chọn khu vực mục tiêu");
 
         private string[] Zones => _isAttack ? AttackZones : DefenseZones;
 
@@ -85,9 +86,9 @@ namespace Client.Main.Controls.UI.Game.CastleSiege
 
         protected override void DrawContent(SpriteBatch sb, GameTime gameTime)
         {
-            PlayerShopUi.DrawText(sb, "Fire at:", new Vector2(DisplayRectangle.X + Pad, DisplayRectangle.Y + HeaderHeight + 8), ModernHudTheme.TextGray, 12f, Alpha);
+            PlayerShopUi.DrawText(sb, UiLanguage.T("Fire at:", "Bắn vào:"), new Vector2(DisplayRectangle.X + Pad, DisplayRectangle.Y + HeaderHeight + 8), ModernHudTheme.TextGray, 12f, Alpha);
             for (int i = 0; i < Zones.Length; i++)
-                PlayerShopUi.DrawButton(sb, Translate(ZoneLocal(i)), $"Zone {i + 1}  ({Zones[i]})", _hovered == i, true,
+                PlayerShopUi.DrawButton(sb, Translate(ZoneLocal(i)), UiLanguage.Vietnamese ? $"Khu {i + 1}  ({Zones[i]})" : $"Zone {i + 1}  ({Zones[i]})", _hovered == i, true,
                     _isAttack ? ModernHudTheme.Danger : ModernHudTheme.Accent, Alpha, 12f);
         }
     }

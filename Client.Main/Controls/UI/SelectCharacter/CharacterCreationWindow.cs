@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Client.Main.Controls.UI.Ornate;
+using Client.Main.Core.Utilities;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -30,6 +31,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
         public CharacterCreationWindow() : base(new Point(WindowWidth, WindowHeight))
         {
             Title = "CREATE CHARACTER";
+            TitleVi = "TẠO NHÂN VẬT";
             Align = ControlAlign.Right | ControlAlign.VerticalCenter;
             Margin = new Margin { Right = 34 };
 
@@ -56,8 +58,9 @@ namespace Client.Main.Controls.UI.SelectCharacter
         /// <summary>Gives keyboard focus to the name field; call once the window is shown.</summary>
         public void FocusName() => _nameField.Focus();
 
-        private static readonly string NamePlaceholder =
-            $"{CharacterClasses.MinNameLength}-{CharacterClasses.MaxNameLength} letters or digits";
+        private static string NamePlaceholder => UiLanguage.T(
+            $"{CharacterClasses.MinNameLength}-{CharacterClasses.MaxNameLength} letters or digits",
+            $"{CharacterClasses.MinNameLength}-{CharacterClasses.MaxNameLength} chữ cái hoặc chữ số");
 
         protected override IEnumerable<string> PreloadPaths =>
             CharacterClasses.Creatable.Select(c => "Icons/" + c.Emblem).Append("Controls/loading_sigil");
@@ -143,25 +146,25 @@ namespace Client.Main.Controls.UI.SelectCharacter
 
         protected override void DrawContent(SpriteBatch sb, float a)
         {
-            OrnateWidgets.SectionHeader(sb, At(24, 58, WindowWidth - 48, 30), "Class", a);
+            OrnateWidgets.SectionHeader(sb, At(24, 58, WindowWidth - 48, 30), UiLanguage.T("Class", "Nghề"), a);
             for (int i = 0; i < CharacterClasses.Creatable.Count; i++)
                 DrawEmblem(sb, i, a);
 
             CharacterClasses.Info info = SelectedClass;
-            OrnateDraw.TextCentered(sb, info.Name, At(0, 262, WindowWidth, 30), 20f, OrnateStyle.Gold, a, bold: true);
-            string[] lines = info.Description.Split('\n');
+            OrnateDraw.TextCentered(sb, UiLanguage.Name(info.Name), At(0, 262, WindowWidth, 30), 20f, OrnateStyle.Gold, a, bold: true);
+            string[] lines = info.DescriptionText.Split('\n');
             for (int i = 0; i < lines.Length; i++)
                 OrnateDraw.TextCentered(sb, lines[i], At(20, 296 + i * 20, WindowWidth - 40, 20), 12.5f, OrnateStyle.TextMuted, a);
 
-            OrnateWidgets.SectionHeader(sb, At(24, 378, WindowWidth - 48, 30), "Name", a);
+            OrnateWidgets.SectionHeader(sb, At(24, 378, WindowWidth - 48, 30), UiLanguage.T("Name", "Tên"), a);
             OrnateWidgets.InputFrame(sb, FieldBounds, _nameField.IsFocused, _error != null, a);
             if (string.IsNullOrEmpty(_nameField.Value))
                 OrnateDraw.TextLeft(sb, NamePlaceholder, new Rectangle(FieldBounds.X + 20, FieldBounds.Y, FieldBounds.Width - 32, FieldBounds.Height), 13f, OrnateStyle.TextDisabled, a);
             if (_error != null)
                 OrnateDraw.TextLeft(sb, _error, At(FieldX + 2, FieldY + FieldHeight + 4, WindowWidth - FieldX * 2, 20), 12f, OrnateStyle.Danger, a);
 
-            OrnateWidgets.Button(sb, CancelBounds, "Cancel", new WidgetState(Clicks.IsHover(HitCancel), Clicks.IsPressed(HitCancel)), a);
-            OrnateWidgets.PrimaryButton(sb, CreateBounds, "CREATE", new WidgetState(Clicks.IsHover(HitCreate), Clicks.IsPressed(HitCreate)), a);
+            OrnateWidgets.Button(sb, CancelBounds, UiLanguage.T("Cancel", "Hủy"), new WidgetState(Clicks.IsHover(HitCancel), Clicks.IsPressed(HitCancel)), a);
+            OrnateWidgets.PrimaryButton(sb, CreateBounds, UiLanguage.T("CREATE", "TẠO"), new WidgetState(Clicks.IsHover(HitCreate), Clicks.IsPressed(HitCreate)), a);
         }
 
         private void DrawEmblem(SpriteBatch sb, int index, float a)

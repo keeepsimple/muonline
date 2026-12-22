@@ -20,6 +20,7 @@ namespace Client.Main.Controls.UI.Login
 
         public byte Index { get; set; }
         public new string Name { get => _label.Text; set => _label.Text = value; }
+        public string NameVi { get => _label.TextVi; set => _label.TextVi = value; }
 
         public ServerButton()
         {

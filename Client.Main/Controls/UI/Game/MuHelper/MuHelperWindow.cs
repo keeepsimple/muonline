@@ -30,6 +30,83 @@ namespace Client.Main.Controls.UI.Game.MuHelper
         private const int PickupTab = 3;
 
         private static readonly string[] TabNames = { "Hunting", "Skills", "Support", "Pick-up" };
+
+        // Row texts stay English in the option model; they are translated only when drawn.
+        private static readonly Dictionary<string, string> Vi = new()
+        {
+            ["Hunting"] = "Săn quái",
+            ["Skills"] = "Kỹ năng",
+            ["Support"] = "Hỗ trợ",
+            ["Pick-up"] = "Nhặt đồ",
+            ["Hunting range"] = "Phạm vi săn",
+            ["Return to start position"] = "Quay về vị trí ban đầu",
+            ["Max. time away"] = "Thời gian rời đi tối đa",
+            ["Counter long-range attacks"] = "Phản đòn tầm xa",
+            ["Self defense"] = "Tự vệ",
+            ["Dark Raven"] = "Quạ Đen",
+            ["Use Dark Raven"] = "Dùng Quạ Đen",
+            ["Raven mode"] = "Chế độ Quạ",
+            ["Cease"] = "Dừng",
+            ["Auto attack"] = "Tự tấn công",
+            ["Attack with me"] = "Tấn công cùng tôi",
+            ["Other"] = "Khác",
+            ["Repair items"] = "Sửa đồ",
+            ["Accept party: friends"] = "Nhận nhóm: bạn bè",
+            ["Accept party: guild"] = "Nhận nhóm: bang hội",
+            ["Attack"] = "Tấn công",
+            ["Basic skill"] = "Kỹ năng cơ bản",
+            ["Basic attack if skill fails"] = "Đánh thường nếu kỹ năng lỗi",
+            ["Combo (basic, 1, 2)"] = "Combo (cơ bản, 1, 2)",
+            ["Activation skill 1"] = "Kỹ năng kích hoạt 1",
+            ["Activation skill 2"] = "Kỹ năng kích hoạt 2",
+            ["Skill"] = "Kỹ năng",
+            ["Use every"] = "Dùng mỗi",
+            ["Interval"] = "Khoảng cách",
+            ["Use on condition"] = "Dùng khi có điều kiện",
+            ["Condition"] = "Điều kiện",
+            ["Monsters nearby"] = "Quái ở gần",
+            ["Attacking me"] = "Đang tấn công tôi",
+            ["Count"] = "Số lượng",
+            ["2+ monsters"] = "2+ quái",
+            ["3+ monsters"] = "3+ quái",
+            ["4+ monsters"] = "4+ quái",
+            ["5+ monsters"] = "5+ quái",
+            ["Recovery"] = "Hồi phục",
+            ["Auto potion"] = "Tự dùng thuốc",
+            ["Potion at HP"] = "Dùng thuốc khi HP",
+            ["Auto heal (skill)"] = "Tự hồi máu (kỹ năng)",
+            ["Heal at HP"] = "Hồi máu khi HP",
+            ["Drain Life"] = "Hút Sinh Lực",
+            ["Drain Life at HP"] = "Hút Sinh Lực khi HP",
+            ["Buffs"] = "Buff",
+            ["Recast when expired"] = "Dùng lại khi hết hạn",
+            ["Recast every"] = "Dùng lại mỗi",
+            ["Party"] = "Nhóm",
+            ["Support party"] = "Hỗ trợ nhóm",
+            ["Buff party when expired"] = "Buff nhóm khi hết hạn",
+            ["Heal party"] = "Hồi máu nhóm",
+            ["Heal member at HP"] = "Hồi máu thành viên khi HP",
+            ["Pick-up range"] = "Phạm vi nhặt",
+            ["All items nearby"] = "Mọi vật phẩm ở gần",
+            ["Selected items"] = "Vật phẩm chọn lọc",
+            ["  Jewels / gems"] = "  Ngọc / đá quý",
+            ["  Excellent items"] = "  Đồ Hoàn hảo",
+            ["  Ancient items"] = "  Đồ Thần",
+            ["  Zen"] = "  Zen",
+            ["  Named items"] = "  Đồ theo tên",
+            ["Item names (click to remove)"] = "Tên vật phẩm (nhấn để xóa)",
+            ["None"] = "Không"
+        };
+
+        private static string Tr(string english)
+        {
+            if (!UiLanguage.Vietnamese || english == null) return english;
+            if (Vi.TryGetValue(english, out var vi)) return vi;
+            // "N tiles" of the range choices; "s" and "%" are the same in both languages.
+            return english.EndsWith(" tiles", StringComparison.Ordinal) ? english[..^6] + " ô" : english;
+        }
+
+        private int _languageVersion;
         private static readonly string[] SubConditions = { "2+ monsters", "3+ monsters", "4+ monsters", "5+ monsters" };
         private static readonly string[] RavenModes = { "Cease", "Auto attack", "Attack with me" };
 
@@ -49,7 +126,7 @@ namespace Client.Main.Controls.UI.Game.MuHelper
 
         public MuHelperWindow() : base(new Point(WindowWidth, WindowHeight))
         {
-            Title = "MU HELPER";
+            Title = "MU HELPER"; // product name, same in both languages
             ShowCloseButton = true;
             Visible = false;
             CloseRequested += (_, _) => Hide();
@@ -163,6 +240,11 @@ namespace Client.Main.Controls.UI.Game.MuHelper
         private void Changed()
         {
             _dirty = true;
+            RebuildRows();
+        }
+
+        private void RebuildRows()
+        {
             int scroll = _scroll;
             _rows = BuildRows(_tab);
             _scroll = Math.Clamp(scroll, 0, MaxScroll);
@@ -283,7 +365,7 @@ namespace Client.Main.Controls.UI.Game.MuHelper
             if (State != null)
                 values.AddRange(State.GetSkills().Select(s => (int)s.SkillId).Distinct().OrderBy(id => id));
             if (!values.Contains(get())) values.Add(get());
-            var names = values.Select(id => id == 0 ? "None" : SkillDatabase.GetSkillName(id)).ToList();
+            var names = values.Select(id => id == 0 ? "None" : UiLanguage.Name(SkillDatabase.GetSkillName(id))).ToList();
             return Values(label, names, values, get, set);
         }
 
@@ -314,6 +396,12 @@ namespace Client.Main.Controls.UI.Game.MuHelper
 
             base.Update(gameTime);
             if (!Visible) return;
+
+            if (_languageVersion != UiLanguage.Version)
+            {
+                _languageVersion = UiLanguage.Version;
+                RebuildRows(); // skill names are looked up in the current language
+            }
 
             if (MuGame.Instance.Keyboard.IsKeyDown(Keys.Escape) && MuGame.Instance.PrevKeyboard.IsKeyUp(Keys.Escape))
             {
@@ -428,7 +516,7 @@ namespace Client.Main.Controls.UI.Game.MuHelper
             for (int i = 0; i < TabNames.Length; i++)
             {
                 var state = new WidgetState(Hover: Clicks.IsHover(HitTab + i) || i == _tab, Pressed: Clicks.IsPressed(HitTab + i));
-                OrnateWidgets.Button(sb, TabBounds(i), TabNames[i], state, a, overhang: 0.3f);
+                OrnateWidgets.Button(sb, TabBounds(i), Tr(TabNames[i]), state, a, overhang: 0.3f);
             }
 
             for (int v = 0; v < VisibleRows && _scroll + v < _rows.Count; v++)
@@ -439,17 +527,17 @@ namespace Client.Main.Controls.UI.Game.MuHelper
             {
                 OrnateWidgets.InputFrame(sb, FieldBounds, _nameField.IsFocused, false, a);
                 if (string.IsNullOrEmpty(_nameField.Value) && !_nameField.IsFocused)
-                    OrnateDraw.TextLeft(sb, "Item name (part of it)", new Rectangle(FieldBounds.X + 12, FieldBounds.Y, FieldBounds.Width - 20, FieldBounds.Height), 12.5f, OrnateStyle.TextDisabled, a);
-                OrnateWidgets.Button(sb, AddBounds, "Add", new WidgetState(Clicks.IsHover(HitAdd), Clicks.IsPressed(HitAdd)), a, overhang: 0.3f);
+                    OrnateDraw.TextLeft(sb, UiLanguage.T("Item name (part of it)", "Tên vật phẩm (một phần)"), new Rectangle(FieldBounds.X + 12, FieldBounds.Y, FieldBounds.Width - 20, FieldBounds.Height), 12.5f, OrnateStyle.TextDisabled, a);
+                OrnateWidgets.Button(sb, AddBounds, UiLanguage.T("Add", "Thêm"), new WidgetState(Clicks.IsHover(HitAdd), Clicks.IsPressed(HitAdd)), a, overhang: 0.3f);
             }
 
             string status = MuHelperState.IsRunning
-                ? $"Running - {MuHelperState.TotalZenCost:N0} zen spent"
-                : _dirty ? "Unsaved changes" : "Stopped";
+                ? (UiLanguage.Vietnamese ? $"Đang chạy - đã tốn {MuHelperState.TotalZenCost:N0} zen" : $"Running - {MuHelperState.TotalZenCost:N0} zen spent")
+                : _dirty ? UiLanguage.T("Unsaved changes", "Chưa lưu thay đổi") : UiLanguage.T("Stopped", "Đã dừng");
             OrnateDraw.TextLeft(sb, status, At(Pad, ButtonY, WindowWidth - Pad * 2 - 260, 40), 13f,
                 MuHelperState.IsRunning ? OrnateStyle.Gold : OrnateStyle.TextMuted, a);
-            OrnateWidgets.Button(sb, SaveBounds, "Save", new WidgetState(Clicks.IsHover(HitSave), Clicks.IsPressed(HitSave)), a, overhang: 0.3f);
-            OrnateWidgets.Button(sb, StartBounds, MuHelperState.IsRunning ? "Stop" : "Start", new WidgetState(Clicks.IsHover(HitStart), Clicks.IsPressed(HitStart)), a, overhang: 0.3f);
+            OrnateWidgets.Button(sb, SaveBounds, UiLanguage.T("Save", "Lưu"), new WidgetState(Clicks.IsHover(HitSave), Clicks.IsPressed(HitSave)), a, overhang: 0.3f);
+            OrnateWidgets.Button(sb, StartBounds, MuHelperState.IsRunning ? UiLanguage.T("Stop", "Dừng") : UiLanguage.T("Start", "Bắt đầu"), new WidgetState(Clicks.IsHover(HitStart), Clicks.IsPressed(HitStart)), a, overhang: 0.3f);
         }
 
         private void DrawRow(SpriteBatch sb, int index, Rectangle row, float a)
@@ -457,15 +545,17 @@ namespace Client.Main.Controls.UI.Game.MuHelper
             SettingOption option = _rows[index];
             if (option is SettingHeader)
             {
-                OrnateWidgets.SectionHeader(sb, row, option.Label, a);
+                OrnateWidgets.SectionHeader(sb, row, Tr(option.Label), a);
                 return;
             }
 
             int hover = Clicks.Hover;
             bool hovered = hover >= HitRow && (hover - HitRow) / 4 == index;
             OrnateWidgets.RowBackground(sb, row, index, hovered, a);
-            OrnateDraw.TextLeft(sb, option.Label, new Rectangle(row.X + 12, row.Y, row.Width - ControlWidth - 24, row.Height), 13f,
-                hovered ? Color.White : OrnateStyle.TextLight, a);
+            string label = option is ActionRow ? option.Label : Tr(option.Label); // named pick-up filters are the player's own text
+            var labelArea = new Rectangle(row.X + 12, row.Y, row.Width - ControlWidth - 24, row.Height);
+            float labelSize = UiLanguage.Vietnamese ? OrnateDraw.FitSize(label, 13f, labelArea.Width) : 13f;
+            OrnateDraw.TextLeft(sb, label, labelArea, labelSize, hovered ? Color.White : OrnateStyle.TextLight, a);
 
             Rectangle control = ControlBounds(row);
             switch (option)
@@ -475,13 +565,13 @@ namespace Client.Main.Controls.UI.Game.MuHelper
                     break;
                 case SettingChoice choice:
                     int current = choice.GetIndex();
-                    string text = current >= 0 && current < choice.Choices.Count ? choice.Choices[current] : "-";
+                    string text = current >= 0 && current < choice.Choices.Count ? Tr(choice.Choices[current]) : "-";
                     OrnateWidgets.Choice(sb, control, Fit(text),
                         canLeft: current > 0, canRight: current < choice.Choices.Count - 1,
                         hoverLeft: hover == HitRow + index * 4 + PartLeft, hoverRight: hover == HitRow + index * 4 + PartRight, a);
                     break;
                 case ActionRow:
-                    OrnateDraw.TextLeft(sb, "remove", control, 12f, hovered ? OrnateStyle.Gold : OrnateStyle.TextMuted, a);
+                    OrnateDraw.TextLeft(sb, UiLanguage.T("remove", "xóa"), control, 12f, hovered ? OrnateStyle.Gold : OrnateStyle.TextMuted, a);
                     break;
             }
         }

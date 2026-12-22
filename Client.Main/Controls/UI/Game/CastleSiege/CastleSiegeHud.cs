@@ -6,6 +6,7 @@ using Client.Main.Controllers;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Inventory;
 using Client.Main.Core.Client;
+using Client.Main.Core.Utilities;
 using Client.Main.Models;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -69,9 +70,9 @@ namespace Client.Main.Controls.UI.Game.CastleSiege
         private void BuildLines(CastleSiegeManager siege)
         {
             _lines.Clear();
-            string state = siege.HasStatus ? GetStateName(siege.State) : "Castle Siege";
+            string state = siege.HasStatus ? GetStateName(siege.State) : UiLanguage.T("Castle Siege", "Công thành");
             _lines.Add(($"{state}  {CastleSiegeWindow.FormatTime(siege.Remaining)}", ModernHudTheme.TextGold));
-            _lines.Add(($"Your side: {GetSideName(siege.Side)}", siege.Side == JoinSide.Defense ? ModernHudTheme.Success : ModernHudTheme.Danger));
+            _lines.Add((UiLanguage.Vietnamese ? $"Phe của bạn: {GetSideName(siege.Side)}" : $"Your side: {GetSideName(siege.Side)}", siege.Side == JoinSide.Defense ? ModernHudTheme.Success : ModernHudTheme.Danger));
 
             int number = 1;
             foreach (var pair in siege.Switches.OrderBy(p => p.Key))
@@ -79,17 +80,17 @@ namespace Client.Main.Controls.UI.Game.CastleSiege
                 var info = pair.Value;
                 string holder = info.IsOccupied
                     ? $"{info.UserName}{(info.GuildName.Length > 0 ? " [" + info.GuildName + "]" : "")} ({GetSideName(info.Side)})"
-                    : "free";
-                _lines.Add(($"Switch {number++}: {holder}", info.IsOccupied ? SideColor(siege, info.Side) : ModernHudTheme.TextGray));
+                    : UiLanguage.T("free", "trống");
+                _lines.Add((UiLanguage.Vietnamese ? $"Cần gạt {number++}: {holder}" : $"Switch {number++}: {holder}", info.IsOccupied ? SideColor(siege, info.Side) : ModernHudTheme.TextGray));
             }
 
             if (siege.CrownAccessible is { } accessible)
-                _lines.Add(($"Crown: {(accessible ? "unprotected" : "protected")}", accessible ? ModernHudTheme.Warning : ModernHudTheme.TextWhite));
+                _lines.Add((UiLanguage.Vietnamese ? $"Vương miện: {(accessible ? "không được bảo vệ" : "được bảo vệ")}" : $"Crown: {(accessible ? "unprotected" : "protected")}", accessible ? ModernHudTheme.Warning : ModernHudTheme.TextWhite));
             if (siege.CrownAccessState == CrownAccess.Started)
-                _lines.Add(($"Crown registration: {siege.CrownAccumulatedMs / 1000f:0.0} s", ModernHudTheme.Warning));
+                _lines.Add((UiLanguage.Vietnamese ? $"Đăng ký vương miện: {siege.CrownAccumulatedMs / 1000f:0.0} s" : $"Crown registration: {siege.CrownAccumulatedMs / 1000f:0.0} s", ModernHudTheme.Warning));
 
             int building = siege.LifeStoneBuildTime.Values.Count(stage => stage < 5);
-            if (building > 0) _lines.Add(($"Life Stones under construction: {building}", ModernHudTheme.TextWhite));
+            if (building > 0) _lines.Add((UiLanguage.Vietnamese ? $"Đá Sinh Mệnh đang xây: {building}" : $"Life Stones under construction: {building}", ModernHudTheme.TextWhite));
             if (siege.LastCommand.Length > 0) _lines.Add((siege.LastCommand, new Color(255, 200, 80)));
         }
 

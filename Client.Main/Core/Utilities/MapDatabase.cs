@@ -123,7 +123,7 @@ namespace Client.Main.Core.Utilities
         /// <returns>The name of the map, or a default string if not found.</returns>
         public static string GetMapName(ushort mapId)
         {
-            return MapNames.TryGetValue(mapId, out var name) ? name : $"Unknown Map ({mapId})";
+            return MapNames.TryGetValue(mapId, out var name) ? name : UiLanguage.T($"Unknown Map ({mapId})", $"Bản đồ không rõ ({mapId})");
         }
     }
 }

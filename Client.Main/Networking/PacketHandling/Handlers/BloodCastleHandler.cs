@@ -125,10 +125,10 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                             {
                                 string text = playState switch
                                 {
-                                    5 => "Chaos Castle has started! Defeat every monster and player.",
-                                    8 => "The castle starts to collapse!",
-                                    9 => "The castle collapses further!",
-                                    _ => "Only the centre of the castle remains!",
+                                    5 => UiLanguage.T("Chaos Castle has started! Defeat every monster and player.", "Hỗn Nguyên Lâu đã bắt đầu! Hãy đánh bại mọi quái vật và người chơi."),
+                                    8 => UiLanguage.T("The castle starts to collapse!", "Lâu đài bắt đầu sụp đổ!"),
+                                    9 => UiLanguage.T("The castle collapses further!", "Lâu đài tiếp tục sụp đổ!"),
+                                    _ => UiLanguage.T("Only the centre of the castle remains!", "Chỉ còn lại trung tâm của lâu đài!"),
                                 };
                                 (MuGame.Instance?.ActiveScene as Client.Main.Scenes.GameScene)?.ChatLog?.AddMessage("System", text, Models.MessageType.System);
                             }
@@ -184,14 +184,14 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 {
                     string message = result switch
                     {
-                        0 => "Successfully entered Blood Castle!",
-                        1 => "Failed to enter Blood Castle.",
-                        2 => "Blood Castle ticket not found or invalid level.",
-                        3 => "You cannot enter at this time.",
-                        4 => "Blood Castle is full.",
-                        5 => "Your level is too low.",
-                        6 => "Your level is too high.",
-                        _ => $"Failed to enter Blood Castle (code: {result})."
+                        0 => UiLanguage.T("Successfully entered Blood Castle!", "Đã vào Huyết Lâu thành công!"),
+                        1 => UiLanguage.T("Failed to enter Blood Castle.", "Không vào được Huyết Lâu."),
+                        2 => UiLanguage.T("Blood Castle ticket not found or invalid level.", "Không tìm thấy vé Huyết Lâu hoặc cấp không hợp lệ."),
+                        3 => UiLanguage.T("You cannot enter at this time.", "Hiện tại bạn không thể vào."),
+                        4 => UiLanguage.T("Blood Castle is full.", "Huyết Lâu đã đầy."),
+                        5 => UiLanguage.T("Your level is too low.", "Cấp của bạn quá thấp."),
+                        6 => UiLanguage.T("Your level is too high.", "Cấp của bạn quá cao."),
+                        _ => UiLanguage.T($"Failed to enter Blood Castle (code: {result}).", $"Không vào được Huyết Lâu (mã: {result}).")
                     };
 
                     if (result == 0)

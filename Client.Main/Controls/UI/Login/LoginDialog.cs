@@ -31,6 +31,13 @@ namespace Client.Main.Controls.UI.Login
             set => _serverNameLabel.Text = value;
         }
 
+        /// <summary>Vietnamese text of the server name when it is a fixed caption (not a name sent by the server); null otherwise.</summary>
+        public string ServerNameVi
+        {
+            get => _serverNameLabel.TextVi;
+            set => _serverNameLabel.TextVi = value;
+        }
+
         /// <summary>
         /// Gets the username entered in the text field.
         /// </summary>
@@ -82,6 +89,7 @@ namespace Client.Main.Controls.UI.Login
             Controls.Add(_userLabel = new LabelControl
             {
                 Text = "User",
+                TextVi = "Tài khoản",
                 Y = 90,
                 X = 20,
                 AutoViewSize = false,
@@ -93,6 +101,7 @@ namespace Client.Main.Controls.UI.Login
             Controls.Add(_passwordLabel = new LabelControl
             {
                 Text = "Password",
+                TextVi = "Mật khẩu",
                 Y = 120,
                 X = 20,
                 AutoViewSize = false,
@@ -136,11 +145,11 @@ namespace Client.Main.Controls.UI.Login
             _okButton.Click += OkButton_Click; // Use dedicated method
             Controls.Add(_okButton);
 
-            _classicOkButton = CreateClassicButton("OK", ModernHudTheme.Success);
+            _classicOkButton = CreateClassicButton("OK", "Đồng ý", ModernHudTheme.Success);
             _classicOkButton.Click += OkButton_Click;
             Controls.Add(_classicOkButton);
 
-            _classicCancelButton = CreateClassicButton("CANCEL", ModernHudTheme.BgLight);
+            _classicCancelButton = CreateClassicButton("CANCEL", "HỦY", ModernHudTheme.BgLight);
             _classicCancelButton.Click += CancelButton_Click;
             Controls.Add(_classicCancelButton);
 
@@ -153,9 +162,10 @@ namespace Client.Main.Controls.UI.Login
             ApplyThemeLayout();
         }
 
-        private static ButtonControl CreateClassicButton(string text, Color color) => new()
+        private static ButtonControl CreateClassicButton(string text, string textVi, Color color) => new()
         {
             Text = text,
+            TextVi = textVi,
             AutoViewSize = false,
             FontSize = 12f,
             BackgroundColor = color,

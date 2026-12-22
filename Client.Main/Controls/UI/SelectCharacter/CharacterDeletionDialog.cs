@@ -167,6 +167,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
             _titleLabel = new LabelControl
             {
                 Text = "DELETE CHARACTER",
+                TextVi = "XÓA NHÂN VẬT",
                 FontSize = 20f,
                 TextColor = Theme.Danger,
                 Align = ControlAlign.Top | ControlAlign.HorizontalCenter,
@@ -178,6 +179,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
             _messageLabel = new LabelControl
             {
                 Text = $"Are you sure you want to delete '{_characterName}'?\n\nThis action cannot be undone!\n\nEnter your security code to confirm:",
+                TextVi = $"Bạn có chắc muốn xóa '{_characterName}' không?\n\nHành động này không thể hoàn tác!\n\nNhập mã bảo mật để xác nhận:",
                 FontSize = 13f,
                 TextColor = Theme.TextWhite,
                 Align = ControlAlign.Top | ControlAlign.HorizontalCenter,
@@ -191,6 +193,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
             _securityCodeLabel = new LabelControl
             {
                 Text = "Security Code:",
+                TextVi = "Mã bảo mật:",
                 FontSize = 13f,
                 TextColor = Theme.TextWhite,
                 X = 50,
@@ -206,6 +209,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
                 ViewSize = new Point(450, 36),
                 MaxLength = 20,
                 PlaceholderText = "Enter security code...",
+                PlaceholderTextVi = "Nhập mã bảo mật...",
                 FontSize = 8f,
                 BackgroundColor = Theme.BgDark,
                 TextColor = Theme.TextWhite,
@@ -216,7 +220,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
             _securityCodeInput.Focus();
 
             // Delete button
-            _confirmButton = CreateModernButton("DELETE CHARACTER", Theme.Danger);
+            _confirmButton = CreateModernButton("DELETE CHARACTER", "XÓA NHÂN VẬT", Theme.Danger);
             _confirmButton.X = 50;
             _confirmButton.Y = 300;
             _confirmButton.ViewSize = new Point(220, 40);
@@ -224,7 +228,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
             Controls.Add(_confirmButton);
 
             // Cancel button
-            _cancelButton = CreateModernButton("CANCEL", Theme.BgLight);
+            _cancelButton = CreateModernButton("CANCEL", "HỦY", Theme.BgLight);
             _cancelButton.X = 280;
             _cancelButton.Y = 300;
             _cancelButton.ViewSize = new Point(220, 40);
@@ -232,11 +236,12 @@ namespace Client.Main.Controls.UI.SelectCharacter
             Controls.Add(_cancelButton);
         }
 
-        private ButtonControl CreateModernButton(string text, Color baseColor)
+        private ButtonControl CreateModernButton(string text, string textVi, Color baseColor)
         {
             return new ButtonControl
             {
                 Text = text,
+                TextVi = textVi,
                 FontSize = 13f,
                 AutoViewSize = false,
                 BackgroundColor = baseColor,
@@ -388,11 +393,11 @@ namespace Client.Main.Controls.UI.SelectCharacter
                     new Rectangle(DisplayPosition.X, DisplayPosition.Y, ViewSize.X, ViewSize.Y), Color.White);
 
             Rectangle origin = new(DisplayPosition.X, DisplayPosition.Y, ViewSize.X, ViewSize.Y);
-            DrawCentered(sprite, font, _titleLabel.Text,
+            DrawCentered(sprite, font, _titleLabel.DisplayText,
                 new Rectangle(origin.X, origin.Y + 16, origin.Width, 28), ModernHudTheme.Danger, 0.54f);
-            DrawCentered(sprite, font, _messageLabel.Text,
+            DrawCentered(sprite, font, _messageLabel.DisplayText,
                 new Rectangle(origin.X + 28, origin.Y + 58, 404, 82), ModernHudTheme.TextWhite, 0.38f);
-            DrawString(sprite, font, _securityCodeLabel.Text,
+            DrawString(sprite, font, _securityCodeLabel.DisplayText,
                 new Rectangle(origin.X + 28, origin.Y + 154, 130, 22), ModernHudTheme.TextGray, 0.42f);
             DrawString(sprite, font, _securityCodeInput.Text,
                 new Rectangle(origin.X + 38, origin.Y + 186, 380, 22), ModernHudTheme.TextWhite, 0.44f);
@@ -407,7 +412,7 @@ namespace Client.Main.Controls.UI.SelectCharacter
             sprite.Draw(pixel, rect, (button.IsMouseOver ? ModernHudTheme.AccentDim : fill) * 0.92f);
             sprite.Draw(pixel, new Rectangle(rect.X, rect.Y, rect.Width, 1), ModernHudTheme.BorderInner);
             sprite.Draw(pixel, new Rectangle(rect.X, rect.Bottom - 1, rect.Width, 1), ModernHudTheme.BorderOuter);
-            DrawCentered(sprite, font, button.Text, rect, ModernHudTheme.TextWhite, 0.42f);
+            DrawCentered(sprite, font, button.DisplayText, rect, ModernHudTheme.TextWhite, 0.42f);
         }
 
         private static void DrawCentered(SpriteBatch sprite, SpriteFont font, string text,

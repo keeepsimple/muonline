@@ -58,15 +58,15 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
             string text = packet.Span[4] switch
             {
-                0 => "You have joined the gens.",
-                1 => "You are already a member of a gens.",
-                2 => "You left a gens recently. Try again later.",
-                3 => "Your level is too low to join a gens.",
-                4 => "Your guild belongs to a different gens.",
-                5 => "Your guild master is not a member of the gens.",
-                6 => "You can't join a gens while in a party.",
-                7 => "Members of a guild alliance can't join a gens.",
-                var r => $"Joining the gens failed ({r}).",
+                0 => UiLanguage.T("You have joined the gens.", "Bạn đã gia nhập Gens."),
+                1 => UiLanguage.T("You are already a member of a gens.", "Bạn đã là thành viên của một Gens."),
+                2 => UiLanguage.T("You left a gens recently. Try again later.", "Bạn vừa rời một Gens. Hãy thử lại sau."),
+                3 => UiLanguage.T("Your level is too low to join a gens.", "Cấp của bạn quá thấp để gia nhập Gens."),
+                4 => UiLanguage.T("Your guild belongs to a different gens.", "Bang hội của bạn thuộc một Gens khác."),
+                5 => UiLanguage.T("Your guild master is not a member of the gens.", "Bang chủ của bạn không phải thành viên của Gens."),
+                6 => UiLanguage.T("You can't join a gens while in a party.", "Bạn không thể gia nhập Gens khi đang trong nhóm."),
+                7 => UiLanguage.T("Members of a guild alliance can't join a gens.", "Thành viên của liên minh bang hội không thể gia nhập Gens."),
+                var r => UiLanguage.T($"Joining the gens failed ({r}).", $"Gia nhập Gens thất bại ({r})."),
             };
             MuGame.ScheduleOnMainThread(() => Gens.RaiseResult(text));
             return Task.CompletedTask;
@@ -81,11 +81,11 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
             string text = packet.Span[4] switch
             {
-                0 => "You have left the gens.",
-                1 => "You are not a member of a gens.",
-                2 => "A guild master can't leave the gens.",
-                3 => "You are a member of a different gens than this NPC.",
-                var r => $"Leaving the gens failed ({r}).",
+                0 => UiLanguage.T("You have left the gens.", "Bạn đã rời Gens."),
+                1 => UiLanguage.T("You are not a member of a gens.", "Bạn không phải thành viên của Gens nào."),
+                2 => UiLanguage.T("A guild master can't leave the gens.", "Bang chủ không thể rời Gens."),
+                3 => UiLanguage.T("You are a member of a different gens than this NPC.", "Bạn thuộc một Gens khác với NPC này."),
+                var r => UiLanguage.T($"Leaving the gens failed ({r}).", $"Rời Gens thất bại ({r})."),
             };
             MuGame.ScheduleOnMainThread(() => Gens.RaiseResult(text));
             return Task.CompletedTask;
@@ -100,14 +100,14 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
             string text = packet.Span[4] switch
             {
-                0 => "You received the gens reward.",
-                1 => "Rewards are only given out during the reward period.",
-                2 => "You are not eligible for a reward.",
-                3 => "Your inventory has not enough space for the reward.",
-                4 => "You already received the reward.",
-                5 => "You are a member of a different gens than this NPC.",
-                6 => "You are not a member of a gens.",
-                var r => $"Gens reward failed ({r}).",
+                0 => UiLanguage.T("You received the gens reward.", "Bạn đã nhận phần thưởng Gens."),
+                1 => UiLanguage.T("Rewards are only given out during the reward period.", "Phần thưởng chỉ được phát trong thời gian nhận thưởng."),
+                2 => UiLanguage.T("You are not eligible for a reward.", "Bạn không đủ điều kiện nhận thưởng."),
+                3 => UiLanguage.T("Your inventory has not enough space for the reward.", "Túi đồ của bạn không đủ chỗ cho phần thưởng."),
+                4 => UiLanguage.T("You already received the reward.", "Bạn đã nhận phần thưởng rồi."),
+                5 => UiLanguage.T("You are a member of a different gens than this NPC.", "Bạn thuộc một Gens khác với NPC này."),
+                6 => UiLanguage.T("You are not a member of a gens.", "Bạn không phải thành viên của Gens nào."),
+                var r => UiLanguage.T($"Gens reward failed ({r}).", $"Nhận thưởng Gens thất bại ({r})."),
             };
             MuGame.ScheduleOnMainThread(() => Gens.RaiseResult(text));
             return Task.CompletedTask;

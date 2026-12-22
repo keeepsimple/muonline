@@ -133,13 +133,25 @@ namespace Client.Main.Controls.UI.Game
         private byte _foundTicketLevel;
         private bool _useSpecialLevels;
 
-        private static readonly string[] InstructionLines =
+        private static string[] InstructionLines => UiLanguage.Vietnamese ? InstructionLinesVi : InstructionLinesEn;
+
+        private static readonly string[] InstructionLinesEn =
         {
             "Enter with an Invisibility Cloak ticket matching your gate level.",
             "Only the highlighted gate matches your level.",
             "Each gate corresponds to a specific level range.",
             "Special classes (Dark Lord, Dark, Rage Fighter) have different level requirements."
         };
+
+        private static readonly string[] InstructionLinesVi =
+        {
+            "Vào bằng vé Áo Choàng Tàng Hình đúng với cấp cổng của bạn.",
+            "Chỉ cổng được tô sáng phù hợp với cấp của bạn.",
+            "Mỗi cổng ứng với một khoảng cấp độ riêng.",
+            "Nghề đặc biệt (Chúa Tể, Hắc Ám, Thiết Binh) có yêu cầu cấp khác."
+        };
+
+        private int _languageVersion;
 
         private BloodCastleEnterControl()
         {
@@ -268,6 +280,13 @@ namespace Client.Main.Controls.UI.Game
 
         private void EnsureStaticSurface()
         {
+            if (_languageVersion != UiLanguage.Version)
+            {
+                _languageVersion = UiLanguage.Version;
+                BuildEntryTexts();
+                _staticSurfaceDirty = true;
+            }
+
             if (!_staticSurfaceDirty && _staticSurface != null && !_staticSurface.IsDisposed)
             {
                 return;
@@ -362,7 +381,7 @@ namespace Client.Main.Controls.UI.Game
 
         private void DrawHeaderTitle(SpriteBatch sb)
         {
-            string title = "BLOOD CASTLE";
+            string title = UiLanguage.T("BLOOD CASTLE", "HUYẾT LÂU");
             float scale = FONT_SCALE_TITLE;
             Vector2 size = _font.MeasureString(title) * scale;
             Vector2 pos = new((ControlSize.X - size.X) / 2f, (_headerRect.Height - size.Y) / 2f + 4);
@@ -451,7 +470,7 @@ namespace Client.Main.Controls.UI.Game
 
                 if (isActive)
                 {
-                    string actionText = _hasMatchingTicket ? "ENTER" : "TICKET";
+                    string actionText = _hasMatchingTicket ? UiLanguage.T("ENTER", "VÀO") : UiLanguage.T("TICKET", "VÉ");
                     Color actionColor = _hasMatchingTicket ? Theme.Success : Theme.Warning;
                     Vector2 actionSize = _font.MeasureString(actionText) * FONT_SCALE_SMALL;
                     float actionX = rowRect.Right - actionSize.X - 12;
@@ -463,23 +482,23 @@ namespace Client.Main.Controls.UI.Game
 
         private void DrawFooterStatus(SpriteBatch sb)
         {
-            string gateText = $"Active Gate: Blood Castle {_activeIndex + 1}";
+            string gateText = UiLanguage.Vietnamese ? $"Cổng hiện tại: Huyết Lâu {_activeIndex + 1}" : $"Active Gate: Blood Castle {_activeIndex + 1}";
             string statusText;
             Color statusColor;
 
             if (_hasMatchingTicket)
             {
-                statusText = $"Ticket OK: Blood Castle {_expectedTicketLevel}";
+                statusText = UiLanguage.Vietnamese ? $"Vé hợp lệ: Huyết Lâu {_expectedTicketLevel}" : $"Ticket OK: Blood Castle {_expectedTicketLevel}";
                 statusColor = Theme.Success;
             }
             else if (_hasAnyTicket)
             {
-                statusText = $"Ticket mismatch: need BC{_expectedTicketLevel}, have BC{_foundTicketLevel}";
+                statusText = UiLanguage.Vietnamese ? $"Vé không khớp: cần HL{_expectedTicketLevel}, đang có HL{_foundTicketLevel}" : $"Ticket mismatch: need BC{_expectedTicketLevel}, have BC{_foundTicketLevel}";
                 statusColor = Theme.Warning;
             }
             else
             {
-                statusText = "Invisibility Cloak required to enter.";
+                statusText = UiLanguage.T("Invisibility Cloak required to enter.", "Cần Áo Choàng Tàng Hình để vào.");
                 statusColor = Theme.Danger;
             }
 
@@ -649,22 +668,27 @@ namespace Client.Main.Controls.UI.Game
             _activeIndex = ComputeActiveIndex();
             _expectedTicketLevel = (byte)(_activeIndex + 1);
 
+            BuildEntryTexts();
+            RefreshTicketStatus();
+        }
+
+        /// <summary>Row captions in the current language (rebuilt when the language changes).</summary>
+        private void BuildEntryTexts()
+        {
             var ranges = _useSpecialLevels ? SpecialLevelRanges : NormalLevelRanges;
 
             for (int i = 0; i < ENTRY_COUNT; i++)
             {
-                _entryLabels[i] = $"Blood Castle {i + 1}";
+                _entryLabels[i] = UiLanguage.Vietnamese ? $"Huyết Lâu {i + 1}" : $"Blood Castle {i + 1}";
                 if (i == ENTRY_COUNT - 1)
                 {
-                    _entryRanges[i] = "Master Level";
+                    _entryRanges[i] = UiLanguage.T("Master Level", "Cấp Master");
                 }
                 else
                 {
-                    _entryRanges[i] = $"Lv {ranges[i].Min}~{ranges[i].Max}";
+                    _entryRanges[i] = UiLanguage.Vietnamese ? $"Cấp {ranges[i].Min}~{ranges[i].Max}" : $"Lv {ranges[i].Min}~{ranges[i].Max}";
                 }
             }
-
-            RefreshTicketStatus();
         }
 
         private bool IsSpecialClass(CharacterClassNumber characterClass)

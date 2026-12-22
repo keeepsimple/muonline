@@ -50,6 +50,10 @@ namespace Client.Main.Controls.UI.Common
                 _normalizedPlaceholderText = value?.Normalize(NormalizationForm.FormC) ?? string.Empty;
             }
         }
+
+        /// <summary>Vietnamese <see cref="PlaceholderText"/>, shown instead of it while the interface language is Vietnamese. Null: always <see cref="PlaceholderText"/>.</summary>
+        public string PlaceholderTextVi { get; set; }
+
         public float FontSize { get; set; } = 14f;
         public Color TextColor { get; set; } = Color.White;
         public Color PlaceholderColor { get; set; } = Color.Gray;
@@ -226,7 +230,8 @@ namespace Client.Main.Controls.UI.Common
             if (font != null)
             {
                 string currentText = GetCachedText();
-                string displayText = _text.Length > 0 ? currentText : _normalizedPlaceholderText;
+                string displayText = _text.Length > 0 ? currentText
+                    : Core.Utilities.UiLanguage.Vietnamese && PlaceholderTextVi != null ? PlaceholderTextVi.Normalize(NormalizationForm.FormC) : _normalizedPlaceholderText;
                 var textColor = _text.Length > 0 ? TextColor : PlaceholderColor;
                 var textPosition = new Vector2(
                     DisplayPosition.X + Padding,

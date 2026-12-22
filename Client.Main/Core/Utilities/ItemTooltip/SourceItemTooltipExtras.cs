@@ -53,7 +53,7 @@ public sealed partial class SourceItemTooltip
                 swprintf(iTextNum, "\n"); ++iTextNum; ++SkipNum;
 
                 string value = SourceSocketItems.CalcSocketOptionValueText(pInfo.m_bOptionType, pInfo.m_iOptionValue[0]);
-                swprintf(iTextNum, "%s %s", pInfo.m_szOptionName, value);
+                swprintf(iTextNum, "%s %s", UiLanguage.Name(pInfo.m_szOptionName), value);
                 TextListColor[iTextNum] = TEXT_COLOR_BLUE;
                 TextBold[iTextNum] = false;
                 ++iTextNum;
@@ -86,7 +86,7 @@ public sealed partial class SourceItemTooltip
             swprintf(iTextNum, "\n"); ++iTextNum; ++SkipNum;
 
             var pInfo = SourceSocketItems.Info(SourceSocketItems.SOT_SOCKET_ITEM_OPTIONS, SeedIdFromCategory(iCategoryIndex, pItem.Level));
-            swprintf(iTextNum, pInfo.m_szOptionName);
+            swprintf(iTextNum, UiLanguage.Name(pInfo.m_szOptionName));
             TextListColor[iTextNum] = TEXT_COLOR_BLUE;
             TextBold[iTextNum] = false;
             ++iTextNum;
@@ -112,7 +112,7 @@ public sealed partial class SourceItemTooltip
             int valueIndex = (pItem.Type - ITEM_SEED_SPHERE_FIRE_1) / 6;
             float fOptionValue = valueIndex >= 0 && valueIndex < 5 ? pInfo.m_iOptionValue[valueIndex] : 0;
             string value = SourceSocketItems.CalcSocketOptionValueText(pInfo.m_bOptionType, fOptionValue);
-            swprintf(iTextNum, "%s %s", pInfo.m_szOptionName, value);
+            swprintf(iTextNum, "%s %s", UiLanguage.Name(pInfo.m_szOptionName), value);
             TextListColor[iTextNum] = TEXT_COLOR_BLUE;
             TextBold[iTextNum] = false;
             ++iTextNum;

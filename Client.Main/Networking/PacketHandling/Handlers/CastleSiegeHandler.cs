@@ -63,15 +63,15 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             byte result = packet.Span[4];
             string text = result switch
             {
-                1 => "Your guild has been registered for the Castle Siege.",
-                2 => "Your guild is already registered.",
-                3 => "The castle owner's guild defends the castle and cannot register.",
-                4 => "Only the guild master can register the guild.",
-                5 => "The guild master's level is too low to register.",
-                6 => "You are not a member of a guild.",
-                7 => "Guild registration is closed.",
-                8 => "Your guild does not have enough members.",
-                _ => "The guild could not be registered.",
+                1 => UiLanguage.T("Your guild has been registered for the Castle Siege.", "Bang hội của bạn đã đăng ký Công thành."),
+                2 => UiLanguage.T("Your guild is already registered.", "Bang hội của bạn đã đăng ký rồi."),
+                3 => UiLanguage.T("The castle owner's guild defends the castle and cannot register.", "Bang hội chủ thành phòng thủ lâu đài nên không thể đăng ký."),
+                4 => UiLanguage.T("Only the guild master can register the guild.", "Chỉ bang chủ mới có thể đăng ký bang hội."),
+                5 => UiLanguage.T("The guild master's level is too low to register.", "Cấp của bang chủ quá thấp để đăng ký."),
+                6 => UiLanguage.T("You are not a member of a guild.", "Bạn không phải thành viên của bang hội nào."),
+                7 => UiLanguage.T("Guild registration is closed.", "Đã đóng đăng ký bang hội."),
+                8 => UiLanguage.T("Your guild does not have enough members.", "Bang hội của bạn không đủ thành viên."),
+                _ => UiLanguage.T("The guild could not be registered.", "Không thể đăng ký bang hội."),
             };
             Run(() =>
             {
@@ -88,10 +88,10 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             byte result = packet.Span[4];
             string text = result switch
             {
-                1 => "Your guild gave up the Castle Siege registration.",
-                2 => "Your guild is not registered.",
-                3 => "The registration can only be withdrawn during the guild registration period.",
-                _ => "The registration could not be withdrawn.",
+                1 => UiLanguage.T("Your guild gave up the Castle Siege registration.", "Bang hội của bạn đã hủy đăng ký Công thành."),
+                2 => UiLanguage.T("Your guild is not registered.", "Bang hội của bạn chưa đăng ký."),
+                3 => UiLanguage.T("The registration can only be withdrawn during the guild registration period.", "Chỉ có thể hủy đăng ký trong thời gian đăng ký bang hội."),
+                _ => UiLanguage.T("The registration could not be withdrawn.", "Không thể hủy đăng ký."),
             };
             Run(() =>
             {
@@ -127,15 +127,15 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 if (result == 1)
                 {
                     _siege.SetMarks(marks);
-                    Chat($"Sign of Lord registered. Your guild has {marks} mark(s).");
+                    Chat(UiLanguage.T($"Sign of Lord registered. Your guild has {marks} mark(s).", $"Đã đăng ký Dấu Chúa. Bang hội của bạn có {marks} dấu."));
                     return;
                 }
 
                 RequestDialog.ShowInfo(result switch
                 {
-                    2 => "Your guild is not registered for the Castle Siege.",
-                    3 => "This item is not a Sign of Lord.",
-                    _ => "Signs of Lord can only be registered during the mark registration period.",
+                    2 => UiLanguage.T("Your guild is not registered for the Castle Siege.", "Bang hội của bạn chưa đăng ký Công thành."),
+                    3 => UiLanguage.T("This item is not a Sign of Lord.", "Vật phẩm này không phải Dấu Chúa."),
+                    _ => UiLanguage.T("Signs of Lord can only be registered during the mark registration period.", "Chỉ có thể đăng ký Dấu Chúa trong thời gian đăng ký dấu."),
                 });
             });
             return Task.CompletedTask;
@@ -202,12 +202,12 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 }
                 RequestDialog.ShowInfo(result switch
                 {
-                    1 => $"{DefenseName(number)} #{index} has been built.",
-                    2 => "Only the castle owner's guild master or assistant can build structures.",
-                    3 => "You do not have enough Zen.",
-                    4 => "This structure already exists.",
-                    7 => "The structure was not found.",
-                    _ => "The structure could not be built.",
+                    1 => UiLanguage.T($"{DefenseName(number)} #{index} has been built.", $"Đã xây {DefenseName(number)} #{index}."),
+                    2 => UiLanguage.T("Only the castle owner's guild master or assistant can build structures.", "Chỉ bang chủ hoặc phó bang chủ của bang hội chủ thành mới có thể xây công trình."),
+                    3 => UiLanguage.T("You do not have enough Zen.", "Bạn không đủ Zen."),
+                    4 => UiLanguage.T("This structure already exists.", "Công trình này đã tồn tại."),
+                    7 => UiLanguage.T("The structure was not found.", "Không tìm thấy công trình."),
+                    _ => UiLanguage.T("The structure could not be built.", "Không thể xây công trình."),
                 });
             });
             return Task.CompletedTask;
@@ -228,11 +228,11 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 if (result == 1) _siege.UpdateDefenseNpcHp(number, index, hp, maxHp);
                 RequestDialog.ShowInfo(result switch
                 {
-                    1 => "The structure has been repaired.",
-                    2 => "Only the castle owner's guild master can repair structures.",
-                    3 => "You do not have enough Zen.",
-                    7 => "The structure was not found.",
-                    _ => "The structure could not be repaired.",
+                    1 => UiLanguage.T("The structure has been repaired.", "Công trình đã được sửa chữa."),
+                    2 => UiLanguage.T("Only the castle owner's guild master can repair structures.", "Chỉ bang chủ của bang hội chủ thành mới có thể sửa chữa công trình."),
+                    3 => UiLanguage.T("You do not have enough Zen.", "Bạn không đủ Zen."),
+                    7 => UiLanguage.T("The structure was not found.", "Không tìm thấy công trình."),
+                    _ => UiLanguage.T("The structure could not be repaired.", "Không thể sửa chữa công trình."),
                 });
             });
             return Task.CompletedTask;
@@ -255,17 +255,17 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                     _siege.SetDefenseNpcUpgrade(number, index, type, level);
                     RefreshDefenseList(number); // a life upgrade changes the HP
                 }
-                string kind = type switch { 1 => "Defense", 2 => "Regeneration", 3 => "Life", _ => "Upgrade" };
+                string kind = type switch { 1 => UiLanguage.T("Defense", "Phòng thủ"), 2 => UiLanguage.T("Regeneration", "Hồi phục"), 3 => UiLanguage.T("Life", "Sinh lực"), _ => UiLanguage.T("Upgrade", "Nâng cấp") };
                 RequestDialog.ShowInfo(result switch
                 {
-                    1 => $"{DefenseName(number)} #{index}: {kind} upgraded to level {level}.",
-                    2 => "Only the castle owner's guild master or assistant can upgrade structures.",
-                    3 => "You do not have enough Zen.",
-                    4 => "You do not have enough Jewels of Guardian.",
-                    5 => "This upgrade is not available for the structure.",
-                    6 => "This upgrade level is not available (upgrade one level at a time).",
-                    7 => "The structure was not found.",
-                    _ => "The structure could not be upgraded (not during the battle).",
+                    1 => UiLanguage.T($"{DefenseName(number)} #{index}: {kind} upgraded to level {level}.", $"{DefenseName(number)} #{index}: {kind} đã nâng lên cấp {level}."),
+                    2 => UiLanguage.T("Only the castle owner's guild master or assistant can upgrade structures.", "Chỉ bang chủ hoặc phó bang chủ của bang hội chủ thành mới có thể nâng cấp công trình."),
+                    3 => UiLanguage.T("You do not have enough Zen.", "Bạn không đủ Zen."),
+                    4 => UiLanguage.T("You do not have enough Jewels of Guardian.", "Bạn không đủ Ngọc Hộ Vệ."),
+                    5 => UiLanguage.T("This upgrade is not available for the structure.", "Công trình này không có nâng cấp đó."),
+                    6 => UiLanguage.T("This upgrade level is not available (upgrade one level at a time).", "Chưa thể nâng đến cấp này (mỗi lần nâng một cấp)."),
+                    7 => UiLanguage.T("The structure was not found.", "Không tìm thấy công trình."),
+                    _ => UiLanguage.T("The structure could not be upgraded (not during the battle).", "Không thể nâng cấp công trình (không được nâng trong trận chiến)."),
                 });
             });
             return Task.CompletedTask;
@@ -299,12 +299,12 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 if (result == 1)
                 {
                     _siege.SetTaxRate(type, value);
-                    if (type == 3) Chat($"The Land of Trials entrance fee is now {value:N0} Zen.");
+                    if (type == 3) Chat(UiLanguage.T($"The Land of Trials entrance fee is now {value:N0} Zen.", $"Phí vào Vùng Đất Thử Thách hiện là {value:N0} Zen."));
                 }
                 else RequestDialog.ShowInfo(result == 2
-                    ? "Only the castle owner's guild master can change the taxes."
-                    : type == 3 ? $"The entrance fee could not be changed (0-{MaxHuntZoneFee:N0} Zen, not during the battle)."
-                    : "The tax rate could not be changed (0-3 %, not during the battle).");
+                    ? UiLanguage.T("Only the castle owner's guild master can change the taxes.", "Chỉ bang chủ của bang hội chủ thành mới có thể đổi thuế.")
+                    : type == 3 ? UiLanguage.T($"The entrance fee could not be changed (0-{MaxHuntZoneFee:N0} Zen, not during the battle).", $"Không thể đổi phí vào cửa (0-{MaxHuntZoneFee:N0} Zen, không được đổi trong trận chiến).")
+                    : UiLanguage.T("The tax rate could not be changed (0-3 %, not during the battle).", "Không thể đổi mức thuế (0-3 %, không được đổi trong trận chiến)."));
             });
             return Task.CompletedTask;
         }
@@ -320,11 +320,11 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 if (result == 1)
                 {
                     _siege.SetTreasury(_siege.Treasury >= amount ? _siege.Treasury - amount : 0);
-                    Chat($"{amount:N0} Zen withdrawn from the castle treasury.");
+                    Chat(UiLanguage.T($"{amount:N0} Zen withdrawn from the castle treasury.", $"Đã rút {amount:N0} Zen từ ngân khố lâu đài."));
                 }
                 else RequestDialog.ShowInfo(result == 2
-                    ? "Only the castle owner's guild master can withdraw the treasury."
-                    : "The Zen could not be withdrawn.");
+                    ? UiLanguage.T("Only the castle owner's guild master can withdraw the treasury.", "Chỉ bang chủ của bang hội chủ thành mới có thể rút ngân khố.")
+                    : UiLanguage.T("The Zen could not be withdrawn.", "Không thể rút Zen."));
             });
             return Task.CompletedTask;
         }
@@ -374,17 +374,17 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 {
                     CloseNpc();
                     RequestDialog.ShowInfo(result == 2
-                        ? "Only the defending guilds can operate the castle gates."
-                        : "The gate cannot be operated.");
+                        ? UiLanguage.T("Only the defending guilds can operate the castle gates.", "Chỉ các bang hội phòng thủ mới có thể điều khiển cổng thành.")
+                        : UiLanguage.T("The gate cannot be operated.", "Không thể điều khiển cổng."));
                     return;
                 }
 
                 bool open = _siege.GateOpen.TryGetValue(gate, out bool isOpen) && isOpen;
-                RequestDialog.Show(open ? "The castle gate is open. Close it?" : "The castle gate is closed. Open it?",
+                RequestDialog.Show(open ? UiLanguage.T("The castle gate is open. Close it?", "Cổng thành đang mở. Đóng cổng?") : UiLanguage.T("The castle gate is closed. Open it?", "Cổng thành đang đóng. Mở cổng?"),
                     onAccept: () => _ = MuGame.Network?.GetCastleSiegeService()?.SendGateToggleAsync(!open, gate),
                     onReject: CloseNpc,
-                    acceptText: open ? "Close gate" : "Open gate",
-                    rejectText: "Cancel");
+                    acceptText: open ? UiLanguage.T("Close gate", "Đóng cổng") : UiLanguage.T("Open gate", "Mở cổng"),
+                    rejectText: UiLanguage.T("Cancel", "Hủy"));
             });
             return Task.CompletedTask;
         }
@@ -402,9 +402,9 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 if (result == 1)
                 {
                     _siege.GateOpen[gate] = open;
-                    Chat(open ? "The castle gate has been opened." : "The castle gate has been closed.");
+                    Chat(open ? UiLanguage.T("The castle gate has been opened.", "Cổng thành đã được mở.") : UiLanguage.T("The castle gate has been closed.", "Cổng thành đã được đóng."));
                 }
-                else RequestDialog.ShowInfo("The gate could not be operated.");
+                else RequestDialog.ShowInfo(UiLanguage.T("The gate could not be operated.", "Không thể điều khiển cổng."));
             });
             return Task.CompletedTask;
         }
@@ -431,7 +431,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 _siege.SetSide(side);
                 // The server sends the side when the siege map is entered during Ready/Start: get the state timer.
                 _ = MuGame.Network?.GetCastleSiegeService()?.SendStatusRequestAsync();
-                if (side != JoinSide.None) Chat($"Castle Siege: you fight on the {GetSideName(side)} side.");
+                if (side != JoinSide.None) Chat(UiLanguage.T($"Castle Siege: you fight on the {GetSideName(side)} side.", $"Công thành: bạn chiến đấu ở phe {GetSideName(side)}."));
             });
             return Task.CompletedTask;
         }
@@ -447,10 +447,10 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 _siege.SetCrownAccess(state, ms);
                 string? text = state switch
                 {
-                    CrownAccess.Started => "Crown registration started. Hold your position!",
-                    CrownAccess.Failed => "Crown registration was interrupted.",
-                    CrownAccess.OccupiedByOtherPlayer => "Another player is registering at the Crown.",
-                    CrownAccess.OccupiedByOtherSide => "The Crown switches are not held by your side.",
+                    CrownAccess.Started => UiLanguage.T("Crown registration started. Hold your position!", "Đã bắt đầu đăng ký Vương Miện. Hãy giữ vị trí!"),
+                    CrownAccess.Failed => UiLanguage.T("Crown registration was interrupted.", "Đăng ký Vương Miện đã bị gián đoạn."),
+                    CrownAccess.OccupiedByOtherPlayer => UiLanguage.T("Another player is registering at the Crown.", "Người chơi khác đang đăng ký tại Vương Miện."),
+                    CrownAccess.OccupiedByOtherSide => UiLanguage.T("The Crown switches are not held by your side.", "Phe của bạn chưa giữ các công tắc Vương Miện."),
                     _ => null,
                 };
                 if (text != null) Chat(text);
@@ -477,11 +477,11 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             {
                 if (state == 1)
                 {
-                    Chat($"The guild {guild} has seized the Crown and taken the castle!");
+                    Chat(UiLanguage.T($"The guild {guild} has seized the Crown and taken the castle!", $"Bang hội {guild} đã chiếm Vương Miện và giành lâu đài!"));
                     // Sides swap on capture: refresh owner and side-dependent data.
                     _ = MuGame.Network?.GetCastleSiegeService()?.SendStatusRequestAsync();
                 }
-                else Chat($"The guild {guild} started the Crown registration.");
+                else Chat(UiLanguage.T($"The guild {guild} started the Crown registration.", $"Bang hội {guild} đã bắt đầu đăng ký Vương Miện."));
             });
             return Task.CompletedTask;
         }
@@ -491,8 +491,8 @@ namespace Client.Main.Networking.PacketHandling.Handlers
         {
             if (!HasLength(packet, 8, "guild command")) return Task.CompletedTask;
             var s = packet.Span;
-            string command = s[7] switch { 0 => "Attack", 1 => "Defend", _ => "Wait" };
-            string text = $"Command (group {s[4] + 1}): {command} at {s[5]}, {s[6]}";
+            string command = s[7] switch { 0 => UiLanguage.T("Attack", "Tấn công"), 1 => UiLanguage.T("Defend", "Phòng thủ"), _ => UiLanguage.T("Wait", "Chờ") };
+            string text = UiLanguage.T($"Command (group {s[4] + 1}): {command} at {s[5]}, {s[6]}", $"Lệnh (nhóm {s[4] + 1}): {command} tại {s[5]}, {s[6]}");
             Run(() =>
             {
                 _siege.SetCommand(text);
@@ -558,7 +558,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             Run(() =>
             {
                 if (ok) CastleSiegeMachineWindow.Instance.ShowMachine(id, attack);
-                else Chat("The siege machine cannot be used right now.");
+                else Chat(UiLanguage.T("The siege machine cannot be used right now.", "Hiện không thể dùng máy công thành."));
             });
             return Task.CompletedTask;
         }
@@ -569,7 +569,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             if (!HasLength(packet, 10, "machine use")) return Task.CompletedTask;
             bool ok = packet.Span[4] == 1;
             byte x = packet.Span[8], y = packet.Span[9];
-            Run(() => Chat(ok ? $"Siege machine fired at {x}, {y}." : "The siege machine could not fire."));
+            Run(() => Chat(ok ? UiLanguage.T($"Siege machine fired at {x}, {y}.", $"Máy công thành đã bắn vào {x}, {y}.") : UiLanguage.T("The siege machine could not fire.", "Máy công thành không bắn được.")));
             return Task.CompletedTask;
         }
 
@@ -578,7 +578,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
         {
             if (!HasLength(packet, 7, "machine region")) return Task.CompletedTask;
             byte x = packet.Span[5], y = packet.Span[6];
-            Run(() => Chat($"Siege machine strike incoming at {x}, {y}!"));
+            Run(() => Chat(UiLanguage.T($"Siege machine strike incoming at {x}, {y}!", $"Máy công thành sắp bắn vào {x}, {y}!")));
             return Task.CompletedTask;
         }
 
@@ -597,8 +597,8 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             Run(() =>
             {
                 _siege.SetHuntZoneInfo(access, isPublic, fee, maxFee, step);
-                string? closed = access == HuntZoneAccess.Failed ? "The Land of Trials is closed: the castle has no owner."
-                    : access == HuntZoneAccess.Guest && !isPublic ? "The castle owner has closed the Land of Trials to the public."
+                string? closed = access == HuntZoneAccess.Failed ? UiLanguage.T("The Land of Trials is closed: the castle has no owner.", "Vùng Đất Thử Thách đã đóng: lâu đài chưa có chủ.")
+                    : access == HuntZoneAccess.Guest && !isPublic ? UiLanguage.T("The castle owner has closed the Land of Trials to the public.", "Chủ thành đã đóng Vùng Đất Thử Thách với công chúng.")
                     : null;
                 if (closed != null)
                 {
@@ -610,16 +610,16 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 // ponytail: the owner's guild master only gets the entry dialog; public access / fee setting needs a window.
                 string text = access switch
                 {
-                    HuntZoneAccess.OwnerAllianceMember => "Enter the Land of Trials? The castle owner's alliance enters for free.",
-                    HuntZoneAccess.OwnerGuildMaster => $"Land of Trials: {(isPublic ? "open" : "closed")} to the public, entrance fee {fee:N0} Zen. Enter?",
-                    _ => fee > 0 ? $"Enter the Land of Trials for {fee:N0} Zen?" : "Enter the Land of Trials?",
+                    HuntZoneAccess.OwnerAllianceMember => UiLanguage.T("Enter the Land of Trials? The castle owner's alliance enters for free.", "Vào Vùng Đất Thử Thách? Liên minh của chủ thành vào miễn phí."),
+                    HuntZoneAccess.OwnerGuildMaster => UiLanguage.T($"Land of Trials: {(isPublic ? "open" : "closed")} to the public, entrance fee {fee:N0} Zen. Enter?", $"Vùng Đất Thử Thách: {(isPublic ? "mở" : "đóng")} với công chúng, phí vào cửa {fee:N0} Zen. Vào?"),
+                    _ => fee > 0 ? UiLanguage.T($"Enter the Land of Trials for {fee:N0} Zen?", $"Vào Vùng Đất Thử Thách với {fee:N0} Zen?") : UiLanguage.T("Enter the Land of Trials?", "Vào Vùng Đất Thử Thách?"),
                 };
                 uint charged = access == HuntZoneAccess.Guest ? fee : 0;
                 RequestDialog.Show(text,
                     onAccept: () => _ = MuGame.Network?.GetCastleSiegeService()?.SendHuntZoneEnterAsync(charged),
                     onReject: CloseNpc,
-                    acceptText: "Enter",
-                    rejectText: "Cancel");
+                    acceptText: UiLanguage.T("Enter", "Vào"),
+                    rejectText: UiLanguage.T("Cancel", "Hủy"));
             });
             return Task.CompletedTask;
         }
@@ -634,7 +634,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 // The server already dropped the guard dialog on success; closing also clears the client's NPC flag.
                 CloseNpc();
                 // Missing Zen / level is explained by the server's own blue message.
-                Chat(ok ? "You entered the Land of Trials." : "You could not enter the Land of Trials.");
+                Chat(ok ? UiLanguage.T("You entered the Land of Trials.", "Bạn đã vào Vùng Đất Thử Thách.") : UiLanguage.T("You could not enter the Land of Trials.", "Bạn không thể vào Vùng Đất Thử Thách."));
             });
             return Task.CompletedTask;
         }
@@ -648,17 +648,17 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             Run(() =>
             {
                 _siege.SetHuntZonePublic(isPublic);
-                if (result == 1) Chat(isPublic ? "The Land of Trials is now open to the public." : "The Land of Trials is now closed to the public.");
+                if (result == 1) Chat(isPublic ? UiLanguage.T("The Land of Trials is now open to the public.", "Vùng Đất Thử Thách hiện mở cho công chúng.") : UiLanguage.T("The Land of Trials is now closed to the public.", "Vùng Đất Thử Thách hiện đã đóng với công chúng."));
                 else RequestDialog.ShowInfo(result == 2
-                    ? "Only the castle owner's guild master can change the Land of Trials access."
-                    : "The Land of Trials access cannot be changed during the battle.");
+                    ? UiLanguage.T("Only the castle owner's guild master can change the Land of Trials access.", "Chỉ bang chủ của bang hội chủ thành mới có thể đổi quyền vào Vùng Đất Thử Thách.")
+                    : UiLanguage.T("The Land of Trials access cannot be changed during the battle.", "Không thể đổi quyền vào Vùng Đất Thử Thách trong trận chiến."));
             });
             return Task.CompletedTask;
         }
 
         // ─────────────────────────────── Helpers ───────────────────────────────
 
-        private static string DefenseName(uint number) => number == 283 ? "Guardian Statue" : "Gate";
+        private static string DefenseName(uint number) => number == 283 ? UiLanguage.T("Guardian Statue", "Tượng Hộ Vệ") : UiLanguage.T("Gate", "Cổng");
 
         /// <summary>Re-reads the Senior's gate (277) or statue (283) list after a change the response does not carry.</summary>
         private static void RefreshDefenseList(uint number)

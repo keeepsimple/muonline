@@ -212,11 +212,12 @@ namespace Client.Main.Controls.UI.Game
             int width = 160;
             int height = 28;
 
-            ButtonControl Make(string text, int offsetY)
+            ButtonControl Make(string text, string textVi, int offsetY)
             {
                 return new ButtonControl
                 {
                     Text = text,
+                    TextVi = textVi,
                     X = x,
                     Y = offsetY,
                     ControlSize = new Point(width, height),
@@ -230,13 +231,13 @@ namespace Client.Main.Controls.UI.Game
                 };
             }
 
-            var party = Make("Party Invite", y);
-            var trade = Make("Trade Request", y + height * 1);
-            var duel = Make("Duel Request", y + height * 2);
-            var store = Make("View Store", y + height * 3);
-            var whisper = Make("Whisper", y + height * 4);
-            var friend = Make("Add Friend", y + height * 5);
-            var guild = Make("Join Guild", y + height * 6);
+            var party = Make("Party Invite", "Mời vào nhóm", y);
+            var trade = Make("Trade Request", "Yêu cầu giao dịch", y + height * 1);
+            var duel = Make("Duel Request", "Yêu cầu đấu tay đôi", y + height * 2);
+            var store = Make("View Store", "Xem cửa hàng", y + height * 3);
+            var whisper = Make("Whisper", "Nhắn riêng", y + height * 4);
+            var friend = Make("Add Friend", "Kết bạn", y + height * 5);
+            var guild = Make("Join Guild", "Gia nhập bang hội", y + height * 6);
 
             return (party, trade, duel, store, whisper, friend, guild);
         }

@@ -209,6 +209,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
 
         private RenderTarget2D _staticSurface;
         private bool _staticSurfaceDirty = true;
+        private int _staticLanguageVersion = -1; // the static surface holds the title
 
         private readonly List<InventoryTextEntry> _texts = new();
         private InventoryTextEntry _zenText;
@@ -1054,10 +1055,11 @@ namespace Client.Main.Controls.UI.Game.Inventory
 
         private void EnsureStaticSurface()
         {
-            if (!_staticSurfaceDirty && _staticSurface != null && !_staticSurface.IsDisposed)
+            if (!_staticSurfaceDirty && _staticSurface != null && !_staticSurface.IsDisposed && _staticLanguageVersion == UiLanguage.Version)
             {
                 return;
             }
+            _staticLanguageVersion = UiLanguage.Version;
 
             var graphicsDevice = GraphicsManager.Instance?.GraphicsDevice;
             if (graphicsDevice == null)
@@ -1174,7 +1176,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
                 DrawWindowBackground(spriteBatch, fullRect);
 
             // The panel texture already contains the title bar. Only the text is drawn here.
-            DrawSeason6Title(spriteBatch, "Inventory");
+            DrawSeason6Title(spriteBatch, UiLanguage.T("Inventory", "Túi đồ"));
 
             if (IsUsableTexture(_s6Rect))
                 DrawNineSlice(spriteBatch, _s6Rect, _paperdollPanelRect);
@@ -1359,7 +1361,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
 
             OrnateItemUi.ZenField(spriteBatch, Translate(_zenFieldRect), ZenAmount, alpha);
 
-            OrnateDraw.TitlePlaque(spriteBatch, "Inventory", frame.Center.X, frame.Y + TitleCenterY, TitlePlateHeight, alpha);
+            OrnateDraw.TitlePlaque(spriteBatch, UiLanguage.T("Inventory", "Túi đồ"), frame.Center.X, frame.Y + TitleCenterY, TitlePlateHeight, alpha);
         }
 
         /// <summary>Rim colour of an item's backing plate by rarity; null for plain items.</summary>
@@ -1381,15 +1383,15 @@ namespace Client.Main.Controls.UI.Game.Inventory
 
             Rectangle shopRect = Translate(_footerLeftButtonRect);
             Rectangle repairRect = Translate(_footerRightButtonRect);
-            OrnateItemUi.ActionButton(spriteBatch, shopRect, "shop", "Shop", new WidgetState(Hover: _leftFooterHovered, Selected: shopOpen), alpha);
-            OrnateItemUi.ActionButton(spriteBatch, repairRect, "repair", "Repair",
+            OrnateItemUi.ActionButton(spriteBatch, shopRect, "shop", UiLanguage.T("Shop", "Cửa hàng"), new WidgetState(Hover: _leftFooterHovered, Selected: shopOpen), alpha);
+            OrnateItemUi.ActionButton(spriteBatch, repairRect, "repair", UiLanguage.T("Repair", "Sửa"),
                 new WidgetState(Hover: _rightFooterHovered, Selected: _isRepairMode, Disabled: !canRepair), alpha);
 
             if (_leftFooterHovered)
-                OrnateItemUi.Hint(spriteBatch, shopRect, shopOpen ? "Personal Shop (open)" : "Personal Shop", alpha);
+                OrnateItemUi.Hint(spriteBatch, shopRect, shopOpen ? UiLanguage.T("Personal Shop (open)", "Cửa hàng cá nhân (đang mở)") : UiLanguage.T("Personal Shop", "Cửa hàng cá nhân"), alpha);
             else if (_rightFooterHovered)
                 OrnateItemUi.Hint(spriteBatch, repairRect,
-                    !canRepair ? $"Repair (from level {_repairEnableLevel})" : _isRepairMode ? "Repair mode: ON (L)" : "Repair mode (L)",
+                    !canRepair ? (UiLanguage.Vietnamese ? $"Sửa đồ (từ cấp {_repairEnableLevel})" : $"Repair (from level {_repairEnableLevel})") : _isRepairMode ? UiLanguage.T("Repair mode: ON (L)", "Chế độ sửa: BẬT (L)") : UiLanguage.T("Repair mode (L)", "Chế độ sửa (L)"),
                     alpha, !canRepair ? OrnateStyle.TextMuted : _isRepairMode ? OrnateStyle.Danger : null);
         }
 
@@ -1507,7 +1509,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
             if (_leftFooterHovered)
             {
                 if (_networkManager?.TargetVersion != TargetProtocolVersion.Season6)
-                    RequestDialog.ShowInfo("Personal shop is only available with the Season 6 protocol.");
+                    RequestDialog.ShowInfo(UiLanguage.T("Personal shop is only available with the Season 6 protocol.", "Cửa hàng cá nhân chỉ dùng được với giao thức Season 6."));
                 else if (Scene is Client.Main.Scenes.GameScene gameScene)
                     gameScene.OwnPlayerShop?.Toggle();
                 SoundController.Instance.PlayBuffer("Sound/iButtonClick.wav");
@@ -2219,10 +2221,10 @@ namespace Client.Main.Controls.UI.Game.Inventory
         {
             if (item == null)
             {
-                return "item";
+                return UiLanguage.T("item", "vật phẩm");
             }
 
-            string name = item.Definition?.Name ?? ItemDatabase.GetItemName(item.RawData) ?? "item";
+            string name = UiLanguage.Name(item.Definition?.Name ?? ItemDatabase.GetItemName(item.RawData)) ?? UiLanguage.T("item", "vật phẩm");
             if (item.Details.Level > 0)
             {
                 name += $" +{item.Details.Level}";
@@ -2245,7 +2247,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
 
             if (_networkManager == null)
             {
-                MessageWindow.Show("No connection to server. Sale is not possible.");
+                MessageWindow.Show(UiLanguage.T("No connection to server. Sale is not possible.", "Không có kết nối tới máy chủ. Không thể bán."));
                 RestoreItemAfterCancelledSell(item, originalGrid, fromEquipSlot);
                 return;
             }
@@ -2253,7 +2255,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
             var definition = item.Definition;
             if (definition == null)
             {
-                MessageWindow.Show("Cannot identify the selected item.");
+                MessageWindow.Show(UiLanguage.T("Cannot identify the selected item.", "Không nhận diện được vật phẩm đã chọn."));
                 RestoreItemAfterCancelledSell(item, originalGrid, fromEquipSlot);
                 return;
             }
@@ -2262,39 +2264,39 @@ namespace Client.Main.Controls.UI.Game.Inventory
 
             if (!definition.CanSellToNpc)
             {
-                MessageWindow.Show($"Item '{displayName}' cannot be sold to NPC shop.");
+                MessageWindow.Show(UiLanguage.Vietnamese ? $"Vật phẩm '{displayName}' không thể bán cho cửa hàng NPC." : $"Item '{displayName}' cannot be sold to NPC shop.");
                 RestoreItemAfterCancelledSell(item, originalGrid, fromEquipSlot);
                 return;
             }
 
             var builder = new StringBuilder();
-            builder.AppendLine($"Sell {displayName}?");
+            builder.AppendLine(UiLanguage.Vietnamese ? $"Bán {displayName}?" : $"Sell {displayName}?");
             if (definition.IsExpensive)
             {
                 builder.AppendLine();
-                builder.AppendLine("WARNING: This item is marked as expensive.");
+                builder.AppendLine(UiLanguage.T("WARNING: This item is marked as expensive.", "CẢNH BÁO: Vật phẩm này được đánh dấu là đắt giá."));
             }
 
             RequestDialog.Show(
                 builder.ToString(),
                 onAccept: () => ExecuteSellToNpc(slotIndex),
                 onReject: () => RestoreItemAfterCancelledSell(item, originalGrid, fromEquipSlot),
-                acceptText: "Sell",
-                rejectText: "Cancel");
+                acceptText: UiLanguage.T("Sell", "Bán"),
+                rejectText: UiLanguage.T("Cancel", "Hủy"));
         }
 
         private void ExecuteSellToNpc(byte slotIndex)
         {
             if (_networkManager == null)
             {
-                MessageWindow.Show("No connection to server. Sale is not possible.");
+                MessageWindow.Show(UiLanguage.T("No connection to server. Sale is not possible.", "Không có kết nối tới máy chủ. Không thể bán."));
                 return;
             }
 
             var svc = _networkManager.GetCharacterService();
             if (svc == null)
             {
-                MessageWindow.Show("Failed to connect to NPC shop server.");
+                MessageWindow.Show(UiLanguage.T("Failed to connect to NPC shop server.", "Không kết nối được tới máy chủ cửa hàng NPC."));
                 return;
             }
 
@@ -2323,7 +2325,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
                         MuGame.ScheduleOnMainThread(refreshedState.RaiseInventoryChanged);
                     }
 
-                    MuGame.ScheduleOnMainThread(() => MessageWindow.Show("Failed to sell item. Please try again."));
+                    MuGame.ScheduleOnMainThread(() => MessageWindow.Show(UiLanguage.T("Failed to sell item. Please try again.", "Bán vật phẩm thất bại. Vui lòng thử lại.")));
                 }
             });
         }
@@ -2348,7 +2350,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
                 if (!TryFindFirstFreeSlot(item, out targetSlot))
                 {
                     _logger?.LogWarning("No free space to restore item '{Name}' in inventory.", item.Definition?.Name ?? "Unknown");
-                    MessageWindow.Show("No space in inventory to restore item.");
+                    MessageWindow.Show(UiLanguage.T("No space in inventory to restore item.", "Túi đồ không còn chỗ để trả lại vật phẩm."));
                     return;
                 }
             }
@@ -2357,7 +2359,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
             if (!AddItem(item))
             {
                 _logger?.LogWarning("Failed to restore item '{Name}' to inventory.", item.Definition?.Name ?? "Unknown");
-                MessageWindow.Show("Restoring item to inventory failed.");
+                MessageWindow.Show(UiLanguage.T("Restoring item to inventory failed.", "Trả vật phẩm về túi đồ thất bại."));
             }
         }
 
@@ -2725,12 +2727,12 @@ namespace Client.Main.Controls.UI.Game.Inventory
             if (_leftFooterHovered)
             {
                 bool open = _networkManager?.GetCharacterState()?.IsPlayerShopOpen == true;
-                label = open ? "Personal Shop (open)" : "Personal Shop";
+                label = open ? UiLanguage.T("Personal Shop (open)", "Cửa hàng cá nhân (đang mở)") : UiLanguage.T("Personal Shop", "Cửa hàng cá nhân");
                 anchor = shopRect;
             }
             else
             {
-                label = _isRepairMode ? "Repair mode: ON (L)" : "Repair mode (L)";
+                label = _isRepairMode ? UiLanguage.T("Repair mode: ON (L)", "Chế độ sửa: BẬT (L)") : UiLanguage.T("Repair mode (L)", "Chế độ sửa (L)");
                 anchor = Translate(_footerRightButtonRect);
             }
 
@@ -2876,7 +2878,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
 
             if (type == 4 && !IsHeroInSafeZone(state))
             {
-                RequestDialog.ShowInfo("You can only use this item in a safe zone.");
+                RequestDialog.ShowInfo(UiLanguage.T("You can only use this item in a safe zone.", "Chỉ có thể dùng vật phẩm này trong khu an toàn."));
                 return true;
             }
 
@@ -2938,9 +2940,9 @@ namespace Client.Main.Controls.UI.Game.Inventory
 
             if (state.TryGetPetInfo(0, slot, out var info))
             {
-                lines.Add(($"Pet Level: {info.Level}", new Color(255, 210, 120)));
-                lines.Add(($"Pet Experience: {info.Experience:N0}", new Color(200, 200, 200)));
-                lines.Add(($"Pet Life: {info.Health}%", info.Health < 30 ? new Color(255, 100, 100) : new Color(140, 230, 140)));
+                lines.Add((UiLanguage.Vietnamese ? $"Cấp thú cưng: {info.Level}" : $"Pet Level: {info.Level}", new Color(255, 210, 120)));
+                lines.Add((UiLanguage.Vietnamese ? $"Kinh nghiệm thú cưng: {info.Experience:N0}" : $"Pet Experience: {info.Experience:N0}", new Color(200, 200, 200)));
+                lines.Add((UiLanguage.Vietnamese ? $"Sinh lực thú cưng: {info.Health}%" : $"Pet Life: {info.Health}%", info.Health < 30 ? new Color(255, 100, 100) : new Color(140, 230, 140)));
             }
         }
 
@@ -2968,7 +2970,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
             }
             else if (_hoveredEquipSlot < 0 && OwnPlayerShopEditor != null)
             {
-                lines.Add(("Right-click or drag: add to personal shop", Theme.TextGold));
+                lines.Add((UiLanguage.T("Right-click or drag: add to personal shop", "Nhấp chuột phải hoặc kéo: thêm vào cửa hàng cá nhân"), Theme.TextGold));
             }
             // Period items (D2 12): expiry kept by inventory slot.
             byte tooltipSlot = (byte)(_hoveredEquipSlot >= 0
@@ -2977,8 +2979,8 @@ namespace Client.Main.Controls.UI.Game.Inventory
             if (_networkManager?.GetCharacterState()?.TryGetItemExpiration(tooltipSlot, out DateTime expiresAt) == true)
             {
                 lines.Add(expiresAt <= DateTime.UtcNow
-                    ? ("Expired", Theme.Warning)
-                    : ($"Expires: {expiresAt.ToLocalTime():yyyy-MM-dd HH:mm}", Theme.Warning));
+                    ? (UiLanguage.T("Expired", "Đã hết hạn"), Theme.Warning)
+                    : (UiLanguage.Vietnamese ? $"Hết hạn: {expiresAt.ToLocalTime():yyyy-MM-dd HH:mm}" : $"Expires: {expiresAt.ToLocalTime():yyyy-MM-dd HH:mm}", Theme.Warning));
             }
             const float scale = 0.37f;
             const int lineSpacing = 3;

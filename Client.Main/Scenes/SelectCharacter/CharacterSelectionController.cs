@@ -212,6 +212,7 @@ namespace Client.Main.Scenes.SelectCharacter
             return new LabelControl
             {
                 Text = $"Lv.{level}  {name}",
+                TextVi = $"Cấp {level}  {name}",
                 FontSize = 14,
                 TextColor = Color.White,
                 HasShadow = true,

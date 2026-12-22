@@ -84,7 +84,7 @@ namespace Client.Main.Scenes
             if (!MuHelperState.IsRunning)
             {
                 if (_active)
-                    Finish("MU Helper stopped.");
+                    Finish(UiLanguage.T("MU Helper stopped.", "MU Helper đã dừng."));
                 return;
             }
 
@@ -103,8 +103,8 @@ namespace Client.Main.Scenes
             double now = gameTime.TotalGameTime.TotalMilliseconds;
             if (!_active)
                 Begin(hero, world);
-            if (hero.IsDead) { Stop("MU Helper stopped: character died."); return; }
-            if (!ReferenceEquals(world, _world)) { Stop("MU Helper stopped: map changed."); return; }
+            if (hero.IsDead) { Stop(UiLanguage.T("MU Helper stopped: character died.", "MU Helper đã dừng: nhân vật đã chết.")); return; }
+            if (!ReferenceEquals(world, _world)) { Stop(UiLanguage.T("MU Helper stopped: map changed.", "MU Helper đã dừng: đã đổi bản đồ.")); return; }
             if (now < _nextTickMs) return;
             _nextTickMs = now + TickMs;
 
@@ -139,7 +139,7 @@ namespace Client.Main.Scenes
             _targetApproach.Reset();
             _buffCasts.Clear();
             _hud.Visible = true;
-            Chat("MU Helper started.");
+            Chat(UiLanguage.T("MU Helper started.", "MU Helper đã bắt đầu."));
         }
 
         private void Stop(string message)
@@ -162,7 +162,9 @@ namespace Client.Main.Scenes
         private void UpdateHud()
         {
             var elapsed = DateTime.UtcNow - MuHelperState.StartedAtUtc;
-            string text = $"MU HELPER  {(int)elapsed.TotalHours:00}:{elapsed.Minutes:00}:{elapsed.Seconds:00}  -  {MuHelperState.TotalZenCost:N0} zen";
+            string text = UiLanguage.Vietnamese
+                ? $"MU HELPER  {(int)elapsed.TotalHours:00}:{elapsed.Minutes:00}:{elapsed.Seconds:00}  -  {MuHelperState.TotalZenCost:N0} Zen"
+                : $"MU HELPER  {(int)elapsed.TotalHours:00}:{elapsed.Minutes:00}:{elapsed.Seconds:00}  -  {MuHelperState.TotalZenCost:N0} zen";
             if (_hud.Text != text)
                 _hud.Text = text;
         }

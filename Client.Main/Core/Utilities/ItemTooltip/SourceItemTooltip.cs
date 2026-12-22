@@ -270,9 +270,9 @@ public sealed partial class SourceItemTooltip
 
     // SommonTable { 2,7,14,8,9,41 } (ZzzInventory.cpp:1538) resolved to MonsterScript names (Data/Local/Eng/NpcName_Eng.txt).
     private static readonly string[] s_summonMonsterNames = { "Budge Dragon", "Giant", "Skeleton", "Poison Bull Fighter", "Thunder Lich", "Death Cow" };
-    private static string TransformationRingMonsterName(int level) => level >= 0 && level < s_summonMonsterNames.Length ? s_summonMonsterNames[level] : null;
+    private static string TransformationRingMonsterName(int level) => level >= 0 && level < s_summonMonsterNames.Length ? UiLanguage.Name(s_summonMonsterNames[level]) : null;
 
-    private static string SkillName(int skill) => SkillDatabase.GetSkillName(skill) ?? string.Empty;
+    private static string SkillName(int skill) => UiLanguage.Name(SkillDatabase.GetSkillName(skill)) ?? string.Empty;
     private static int SkillManaCost(int skill) => SkillDatabase.GetSkillManaCost(skill);
     private static int SkillDamage(int skill) => SkillDatabase.GetSkillDefinition(skill)?.Damage ?? 0;
 
@@ -713,8 +713,8 @@ public sealed partial class SourceItemTooltip
     {
         switch (Level)
         {
-        case 0: swprintf(TextNum, "%s of %s", p.Name, GlobalText[1187]); break;
-        case 1: swprintf(TextNum, "%s of %s", p.Name, GlobalText[1214]); break;
+        case 0: swprintf(TextNum, UiLanguage.T("%s of %s", "%s của %s"), p.Name, GlobalText[1187]); break;
+        case 1: swprintf(TextNum, UiLanguage.T("%s of %s", "%s của %s"), p.Name, GlobalText[1214]); break;
         }
     }
     else if (ip.Type == ITEM_CAPE_OF_LORD)
@@ -3307,11 +3307,11 @@ public sealed partial class SourceItemTooltip
 
                     if (type == StrengthenItem.SI_Defense && ip.Jewel_Of_Harmony_Option == 7)
                     {
-                        swprintf(TextNum, "%s +%d%%", harmonyjewel.Name, harmonyjewel.HarmonyJewelLevel[ip.Jewel_Of_Harmony_OptionLevel]);
+                        swprintf(TextNum, "%s +%d%%", UiLanguage.Name(harmonyjewel.Name), harmonyjewel.HarmonyJewelLevel[ip.Jewel_Of_Harmony_OptionLevel]);
                     }
                     else
                     {
-                        swprintf(TextNum, "%s +%d", harmonyjewel.Name, harmonyjewel.HarmonyJewelLevel[ip.Jewel_Of_Harmony_OptionLevel]);
+                        swprintf(TextNum, "%s +%d", UiLanguage.Name(harmonyjewel.Name), harmonyjewel.HarmonyJewelLevel[ip.Jewel_Of_Harmony_OptionLevel]);
                     }
 
                     if (Level >= ip.Jewel_Of_Harmony_OptionLevel) TextListColor[TextNum] = TEXT_COLOR_YELLOW;

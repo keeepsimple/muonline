@@ -79,7 +79,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                     var effect = new LevelUpEffect(scene.Hero.Position, masterLevel: true, angle: scene.Hero.Angle);
                     scene.World.Objects.Add(effect);
                     await effect.Load();
-                    scene.ChatLog?.AddMessage("System", $"You have reached Master Level {masterLevel}! You received {gained} master point(s), {points} available.", MessageType.System);
+                    scene.ChatLog?.AddMessage("System", UiLanguage.T($"You have reached Master Level {masterLevel}! You received {gained} master point(s), {points} available.", $"Bạn đã đạt Cấp Master {masterLevel}! Bạn nhận được {gained} điểm master, còn {points} điểm."), MessageType.System);
                 });
             }
 
@@ -97,7 +97,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
             byte result = span[3];
             ushort points = BinaryPrimitives.ReadUInt16LittleEndian(span[4..]);
-            string stat = span[6] switch { 0 => "Energy", 1 => "Vitality", 2 => "Agility", 3 => "Strength", 4 => "Command", _ => "stat" };
+            string stat = span[6] switch { 0 => UiLanguage.T("Energy", "Năng lượng"), 1 => UiLanguage.T("Vitality", "Thể lực"), 2 => UiLanguage.T("Agility", "Nhanh nhẹn"), 3 => UiLanguage.T("Strength", "Sức mạnh"), 4 => UiLanguage.T("Command", "Chỉ huy"), _ => UiLanguage.T("stat", "chỉ số") };
 
             // Successful consumptions change the stat value itself.
             if (result is 0 or 3 or 6)
@@ -117,16 +117,16 @@ namespace Client.Main.Networking.PacketHandling.Handlers
 
             string text = result switch
             {
-                0 => $"{points} point(s) of {stat} have been added.",
-                3 or 6 => $"{points} point(s) of {stat} have been removed.",
-                1 => "The fruit had no effect.",
-                4 => "The fruit had no effect.",
-                2 or 5 => "You can't use this fruit now.",
-                16 => "Unequip all items before using a fruit.",
-                33 => $"You can't add more {stat} with fruits.",
-                37 => $"You can't remove more {stat} with fruits.",
-                38 => $"{stat} can't be reduced below the base value of your class.",
-                _ => $"Fruit result {result}.",
+                0 => UiLanguage.T($"{points} point(s) of {stat} have been added.", $"Đã cộng {points} điểm {stat}."),
+                3 or 6 => UiLanguage.T($"{points} point(s) of {stat} have been removed.", $"Đã trừ {points} điểm {stat}."),
+                1 => UiLanguage.T("The fruit had no effect.", "Trái cây không có tác dụng."),
+                4 => UiLanguage.T("The fruit had no effect.", "Trái cây không có tác dụng."),
+                2 or 5 => UiLanguage.T("You can't use this fruit now.", "Hiện tại bạn không thể dùng trái cây này."),
+                16 => UiLanguage.T("Unequip all items before using a fruit.", "Hãy tháo hết trang bị trước khi dùng trái cây."),
+                33 => UiLanguage.T($"You can't add more {stat} with fruits.", $"Bạn không thể cộng thêm {stat} bằng trái cây."),
+                37 => UiLanguage.T($"You can't remove more {stat} with fruits.", $"Bạn không thể trừ thêm {stat} bằng trái cây."),
+                38 => UiLanguage.T($"{stat} can't be reduced below the base value of your class.", $"{stat} không thể giảm xuống dưới giá trị gốc của nghề."),
+                _ => UiLanguage.T($"Fruit result {result}.", $"Kết quả trái cây {result}."),
             };
             ShowSystemMessage(text, result is 0 or 3 or 6 ? MessageType.System : MessageType.Error);
             return Task.CompletedTask;
@@ -177,7 +177,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             if (effect.Id == 0) return Task.CompletedTask;
 
             _characterState.ActivateBuff(effect.Id, _characterState.Id, TimeSpan.FromSeconds(seconds), effect.Name);
-            ShowSystemMessage($"{effect.Name} takes effect for {seconds} seconds.", MessageType.System);
+            ShowSystemMessage(UiLanguage.T($"{effect.Name} takes effect for {seconds} seconds.", $"{UiLanguage.Name(effect.Name)} có hiệu lực trong {seconds} giây."), MessageType.System);
             return Task.CompletedTask;
         }
 
@@ -323,11 +323,11 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 _characterState.SetVaultProtectionState(state);
                 string? text = state switch
                 {
-                    1 => "The vault is locked. Unlock it with your PIN to move items or Zen.",
-                    10 => "Wrong vault PIN.",
-                    11 => "Unlock the vault before changing the PIN.",
-                    12 => "The vault has been unlocked.",
-                    13 => "Wrong password: the vault PIN was not removed.",
+                    1 => UiLanguage.T("The vault is locked. Unlock it with your PIN to move items or Zen.", "Kho đồ đang bị khóa. Hãy mở khóa bằng PIN để di chuyển vật phẩm hoặc Zen."),
+                    10 => UiLanguage.T("Wrong vault PIN.", "Sai PIN kho đồ."),
+                    11 => UiLanguage.T("Unlock the vault before changing the PIN.", "Hãy mở khóa kho đồ trước khi đổi PIN."),
+                    12 => UiLanguage.T("The vault has been unlocked.", "Kho đồ đã được mở khóa."),
+                    13 => UiLanguage.T("Wrong password: the vault PIN was not removed.", "Sai mật khẩu: PIN kho đồ chưa được gỡ."),
                     _ => null,
                 };
                 if (text != null)
@@ -424,13 +424,13 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             _characterState.DiscordIntegration = info;
 
             var bridged = new System.Collections.Generic.List<string>(3);
-            if (info.IsGuildChatBridged) bridged.Add("guild");
-            if (info.IsAllianceChatBridged) bridged.Add("alliance");
-            if (info.IsWorldChatBridged) bridged.Add("world");
+            if (info.IsGuildChatBridged) bridged.Add(UiLanguage.T("guild", "bang hội"));
+            if (info.IsAllianceChatBridged) bridged.Add(UiLanguage.T("alliance", "liên minh"));
+            if (info.IsWorldChatBridged) bridged.Add(UiLanguage.T("world", "thế giới"));
             if (bridged.Count > 0)
-                ShowSystemMessage($"Your {string.Join(", ", bridged)} chat is mirrored to Discord.", MessageType.System);
+                ShowSystemMessage(UiLanguage.T($"Your {string.Join(", ", bridged)} chat is mirrored to Discord.", $"Chat {string.Join(", ", bridged)} của bạn được chuyển sang Discord."), MessageType.System);
             if (info.IsAccountLinked && info.LinkedUserName.Length > 0)
-                ShowSystemMessage($"Your account is linked to the Discord user {info.LinkedUserName}.", MessageType.System);
+                ShowSystemMessage(UiLanguage.T($"Your account is linked to the Discord user {info.LinkedUserName}.", $"Tài khoản của bạn đã liên kết với người dùng Discord {info.LinkedUserName}."), MessageType.System);
             return Task.CompletedTask;
         }
 
@@ -446,10 +446,10 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             }
             string text = span[4] switch
             {
-                0 => $"Your Discord link code is {ReadString(span.Slice(5, 10))} (valid for {span[15]} minutes). Enter it in Discord with /link.",
-                1 => "Linking to Discord is not available.",
-                2 => "A Discord link code was requested a moment ago. Please try again in a few seconds.",
-                var r => $"Requesting a Discord link code failed ({r}).",
+                0 => UiLanguage.T($"Your Discord link code is {ReadString(span.Slice(5, 10))} (valid for {span[15]} minutes). Enter it in Discord with /link.", $"Mã liên kết Discord của bạn là {ReadString(span.Slice(5, 10))} (có hiệu lực {span[15]} phút). Hãy nhập mã trong Discord bằng /link."),
+                1 => UiLanguage.T("Linking to Discord is not available.", "Không thể liên kết với Discord."),
+                2 => UiLanguage.T("A Discord link code was requested a moment ago. Please try again in a few seconds.", "Vừa có yêu cầu mã liên kết Discord. Vui lòng thử lại sau vài giây."),
+                var r => UiLanguage.T($"Requesting a Discord link code failed ({r}).", $"Yêu cầu mã liên kết Discord thất bại ({r})."),
             };
             ShowSystemMessage(text, span[4] == 0 ? MessageType.System : MessageType.Error);
             return Task.CompletedTask;
@@ -466,7 +466,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 _logger.LogWarning("ExternalChatMessage too short: {Length}", span.Length);
                 return Task.CompletedTask;
             }
-            string sender = $"[{(span[5] == 0 ? "Discord" : "External")}] {ReadString(span.Slice(7, 48))}";
+            string sender = $"[{(span[5] == 0 ? "Discord" : UiLanguage.T("External", "Bên ngoài"))}] {ReadString(span.Slice(7, 48))}";
             string message = ReadString(span[55..]);
             var type = span[6] switch { 0 => MessageType.Guild, 1 => MessageType.Union, _ => MessageType.Chat };
             MuGame.ScheduleOnMainThread(() =>

@@ -5,6 +5,7 @@ using Client.Main.Controllers; // Graphics and UI rendering helpers.
 using System.Text;
 using System.Threading.Tasks;           // Async asset loading.
 using Client.Main.Controls.UI;
+using Client.Main.Core.Utilities;
 
 namespace Client.Main.Controls.UI.Common
 {
@@ -23,6 +24,23 @@ namespace Client.Main.Controls.UI.Common
                 }
             }
         }
+
+        private string _textVi;
+        private int _languageVersion;
+
+        /// <summary>Vietnamese text of a fixed caption, shown instead of <see cref="Text"/> while the interface language is Vietnamese. Null: always <see cref="Text"/>.</summary>
+        public string TextVi
+        {
+            get => _textVi;
+            set
+            {
+                _textVi = value?.Normalize(NormalizationForm.FormC);
+                _truncatedText = null;
+            }
+        }
+
+        /// <summary>The caption in the current interface language.</summary>
+        public string DisplayText => UiLanguage.Vietnamese && _textVi != null ? _textVi : Text;
 
         private float _fontSize = 12f;
         public float FontSize
@@ -171,11 +189,16 @@ namespace Client.Main.Controls.UI.Common
 
             // Draw text on top of everything (background or sprite)
             SpriteFont font = GraphicsManager.GetUiFont(FontSize, out float scale) ?? _font;
-            if (font != null && !string.IsNullOrEmpty(Text))
+            if (_languageVersion != UiLanguage.Version)
+            {
+                _languageVersion = UiLanguage.Version;
+                _truncatedText = null;
+            }
+            if (font != null && !string.IsNullOrEmpty(DisplayText))
             {
                 if (_truncatedText == null)
                 {
-                    _truncatedText = TruncateTextToFit(Text, DisplaySize.X - (TextPaddingX * 2));
+                    _truncatedText = TruncateTextToFit(DisplayText, DisplaySize.X - (TextPaddingX * 2));
                 }
 
                 Color currentTextColor = Enabled ? (IsMouseOver ? HoverTextColor : TextColor) : DisabledTextColor;

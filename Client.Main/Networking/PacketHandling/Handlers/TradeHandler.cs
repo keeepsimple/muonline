@@ -58,7 +58,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                     _logger.LogInformation("Trade request was declined by {Partner}.", partnerName);
                     MuGame.ScheduleOnMainThread(() =>
                     {
-                        MessageWindow.Show($"{partnerName} declined your trade request.");
+                        MessageWindow.Show(UiLanguage.T($"{partnerName} declined your trade request.", $"{partnerName} đã từ chối lời mời giao dịch của bạn."));
                     });
                     return Task.CompletedTask;
                 }
@@ -221,12 +221,12 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 {
                     string message = result switch
                     {
-                        TradeFinished.TradeResult.Success => "Trade completed successfully!",
-                        TradeFinished.TradeResult.Cancelled => "Trade was cancelled.",
-                        TradeFinished.TradeResult.FailedByFullInventory => "Trade failed: Inventory is full.",
-                        TradeFinished.TradeResult.TimedOut => "Trade timed out.",
-                        TradeFinished.TradeResult.FailedByItemsNotAllowedToTrade => "Trade failed: One or more items cannot be traded.",
-                        _ => "Trade ended."
+                        TradeFinished.TradeResult.Success => UiLanguage.T("Trade completed successfully!", "Giao dịch hoàn tất thành công!"),
+                        TradeFinished.TradeResult.Cancelled => UiLanguage.T("Trade was cancelled.", "Giao dịch đã bị hủy."),
+                        TradeFinished.TradeResult.FailedByFullInventory => UiLanguage.T("Trade failed: Inventory is full.", "Giao dịch thất bại: Túi đồ đã đầy."),
+                        TradeFinished.TradeResult.TimedOut => UiLanguage.T("Trade timed out.", "Giao dịch đã hết thời gian."),
+                        TradeFinished.TradeResult.FailedByItemsNotAllowedToTrade => UiLanguage.T("Trade failed: One or more items cannot be traded.", "Giao dịch thất bại: Có vật phẩm không thể giao dịch."),
+                        _ => UiLanguage.T("Trade ended.", "Giao dịch đã kết thúc.")
                     };
 
                     MessageWindow.Show(message);
