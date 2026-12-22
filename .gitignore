@@ -345,5 +345,5 @@ graphify*/
 tools/ui_assets/.work/
 tools/remaster/.work/
 
-# Local full HANOI2005 Data snapshot copied for runtime fallback (large, not source)
+# Local full game data snapshot copied for runtime fallback (large, not source)
 Client.Main/Assets/CustomItems/
