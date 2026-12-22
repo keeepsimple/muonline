@@ -467,16 +467,17 @@ namespace Client.Main.Content
                     return embeddedModelTask;
                 }
 
-                path = GetActualPath(Path.Combine(Constants.DataPath, path));
-                if (_bmds.TryGetValue(path, out Task<BMD> modelTask))
+                string filePath = TryResolveModelSource(normalizedPath, out string relativePath, out string bundledResourceName);
+                string cacheKey = bundledResourceName != null ? relativePath : filePath;
+                if (_bmds.TryGetValue(cacheKey, out Task<BMD> modelTask))
                 {
-                    if (!ShouldRetryFailedLoad(path, modelTask))
+                    if (!ShouldRetryFailedLoad(bundledResourceName == null ? filePath : null, modelTask))
                         return modelTask;
-                    _bmds.Remove(path);
+                    _bmds.Remove(cacheKey);
                 }
 
-                modelTask = LoadAssetAsync(path, textureFolder);
-                _bmds.Add(path, modelTask);
+                modelTask = LoadAssetAsync(filePath, relativePath, bundledResourceName, textureFolder);
+                _bmds.Add(cacheKey, modelTask);
                 return modelTask;
             }
         }
@@ -487,6 +488,9 @@ namespace Client.Main.Content
         /// </summary>
         private bool ShouldRetryFailedLoad(string path, Task<BMD> task)
         {
+            if (string.IsNullOrEmpty(path))
+                return false;
+
             if (!task.IsCompleted || (task.IsCompletedSuccessfully && task.Result != null))
                 return false;
 
@@ -508,29 +512,88 @@ namespace Client.Main.Content
 
         public Task<bool> AssestExist(string path)
         {
-            if (path.Replace('\\', '/').Equals("Player/Player.bmd", StringComparison.OrdinalIgnoreCase))
+            string normalizedPath = path.Replace('\\', '/');
+            if (normalizedPath.Equals("Player/Player.bmd", StringComparison.OrdinalIgnoreCase))
                 return Task.FromResult(true);
 
-            string finalPath = Path.Combine(Constants.DataPath, path);
-            return Task.FromResult(File.Exists(finalPath));
+            string filePath = TryResolveModelSource(normalizedPath, out _, out string bundledResourceName);
+            return Task.FromResult(File.Exists(filePath) || bundledResourceName != null);
         }
-        private async Task<BMD> LoadAssetAsync(string path, string textureFolder = null)
+
+        /// <summary>
+        /// Resolves a Data-relative model path: configured game data first, then bundled assets
+        /// (Client.Main/Assets/CustomItems). Equipment models referenced as Item/... also fall back to Player/...
+        /// </summary>
+        private static string TryResolveModelSource(string normalizedPath, out string relativePath, out string bundledResourceName)
+        {
+            string resolvedPath = GetActualPath(Path.Combine(Constants.DataPath, normalizedPath));
+            if (File.Exists(resolvedPath))
+            {
+                relativePath = Path.GetRelativePath(Constants.DataPath, resolvedPath).Replace('\\', '/');
+                bundledResourceName = null;
+                return resolvedPath;
+            }
+
+            if (BundledDataResources.TryGetResourceName(normalizedPath, out bundledResourceName))
+            {
+                relativePath = normalizedPath;
+                return resolvedPath;
+            }
+
+            if (normalizedPath.StartsWith("Item/", StringComparison.OrdinalIgnoreCase))
+            {
+                string playerPath = "Player/" + normalizedPath[5..];
+                string playerResolvedPath = GetActualPath(Path.Combine(Constants.DataPath, playerPath));
+                if (File.Exists(playerResolvedPath))
+                {
+                    relativePath = Path.GetRelativePath(Constants.DataPath, playerResolvedPath).Replace('\\', '/');
+                    bundledResourceName = null;
+                    return playerResolvedPath;
+                }
+
+                if (BundledDataResources.TryGetResourceName(playerPath, out bundledResourceName))
+                {
+                    relativePath = playerPath;
+                    return resolvedPath;
+                }
+            }
+
+            relativePath = normalizedPath;
+            bundledResourceName = null;
+            return resolvedPath;
+        }
+
+        private async Task<BMD> LoadAssetAsync(string path, string relativePath, string bundledResourceName, string textureFolder = null)
         {
             try
             {
-                // 'path' is already resolved to an absolute path in Prepare(); don't re-combine here.
-
-                if (!File.Exists(path))
+                if (bundledResourceName == null && !File.Exists(path))
                 {
                     _logger?.LogDebug($"Model not found: {path}");
                     return null;
                 }
 
-                var asset = await _reader.Load(path);
+                BMD asset;
+                if (bundledResourceName != null)
+                {
+                    using var stream = BundledDataResources.Open(bundledResourceName);
+                    if (stream == null)
+                    {
+                        _logger?.LogDebug($"Bundled model not found: {bundledResourceName}");
+                        return null;
+                    }
+
+                    asset = await _reader.Load(stream);
+                }
+                else
+                {
+                    // 'path' is already resolved to an absolute path in Prepare(); don't re-combine here.
+                    asset = await _reader.Load(path);
+                }
 
                 // SourceMain5.2 OpenMonsterModel(): apply original per-model action
                 // PlaySpeed defaults/overrides to every monster model at load time.
-                var relativeModelPath = Path.GetRelativePath(Constants.DataPath, path).Replace("\\", "/");
+                string relativeModelPath = relativePath.Replace('\\', '/');
                 var monsterMatch = System.Text.RegularExpressions.Regex.Match(
                     relativeModelPath, @"^Monster/Monster(\d+)\.bmd$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
                 if (monsterMatch.Success && int.TryParse(monsterMatch.Groups[1].Value, out int monsterFileNumber))
@@ -539,8 +602,7 @@ namespace Client.Main.Content
                 }
 
                 // for custom blending from json
-                var relativePath = Path.GetRelativePath(Constants.DataPath, path).Replace("\\", "/");
-                if (_blendingConfig.TryGetValue(relativePath, out var meshConfig))
+                if (_blendingConfig.TryGetValue(relativeModelPath, out var meshConfig))
                 {
                     for (int i = 0; i < asset.Meshes.Length; i++)
                     {
@@ -559,7 +621,7 @@ namespace Client.Main.Content
 
                 var dir = !string.IsNullOrEmpty(textureFolder)
                     ? textureFolder
-                    : Path.GetRelativePath(Constants.DataPath, Path.GetDirectoryName(path));
+                    : Path.GetDirectoryName(relativeModelPath)?.Replace('\\', '/') ?? string.Empty;
 
                 var tasks = new List<Task>();
                 foreach (var mesh in asset.Meshes)

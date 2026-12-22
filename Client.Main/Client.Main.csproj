@@ -89,6 +89,12 @@
     <EmbeddedResource Include="Assets\Interface\**\*">
       <LogicalName>BundledUi/Interface/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
+    <!-- Client-bundled game data (full HANOI2005 Data snapshot), laid out like the game's Data folder.
+         Copied to the output directory (not embedded: the full data set exceeds the PE image size limit). -->
+    <Content Include="Assets\CustomItems\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
     <EmbeddedResource Include="Assets\Remaster\**\*">
       <LogicalName>Remaster/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>

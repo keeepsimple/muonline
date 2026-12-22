@@ -236,12 +236,11 @@ namespace Client.Main.Content
                 {
                     // Client-bundled assets (Client.Main/Assets): exact file name first, then the MU format variant.
                     string resourcePath = Path.ChangeExtension(path, reader.GetType().Name.Replace("Reader", ""));
-                    if (!_bundledUiResources.Value.TryGetValue(NormalizePathKey(path), out string resourceName) &&
-                        !_bundledUiResources.Value.TryGetValue(NormalizePathKey(resourcePath), out resourceName))
+                    if (!TryOpenBundledTexture(path, resourcePath, out Stream bundledStream))
                         return null;
 
-                    using var stream = typeof(TextureLoader).Assembly.GetManifestResourceStream(resourceName);
-                    data = await reader.Load(stream).ConfigureAwait(false);
+                    using (bundledStream)
+                        data = await reader.Load(bundledStream).ConfigureAwait(false);
                 }
                 if (data == null)
                 {
@@ -278,6 +277,27 @@ namespace Client.Main.Content
                 _logger?.LogWarning(ex, "Failed to decode texture {Path}", path);
                 return null;
             }
+        }
+
+        private static bool TryOpenBundledTexture(string path, string resourcePath, out Stream stream)
+        {
+            stream = null;
+
+            // Data snapshot copied next to the executable (Assets/CustomItems), opened directly from disk.
+            if (BundledDataResources.TryGetResourceName(path, out string dataEntry) ||
+                BundledDataResources.TryGetResourceName(resourcePath, out dataEntry))
+            {
+                stream = BundledDataResources.Open(dataEntry);
+                return stream != null;
+            }
+
+            var uiResources = _bundledUiResources.Value;
+            if (!uiResources.TryGetValue(NormalizePathKey(path), out string resourceName) &&
+                !uiResources.TryGetValue(NormalizePathKey(resourcePath), out resourceName))
+                return false;
+
+            stream = typeof(TextureLoader).Assembly.GetManifestResourceStream(resourceName);
+            return stream != null;
         }
 
         private string FindTexturePath(string fullPath, string ext)

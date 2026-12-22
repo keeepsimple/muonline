@@ -344,3 +344,6 @@ graphify*/
 # UI art originals produced by tools/ui_assets.py (large, regenerable)
 tools/ui_assets/.work/
 tools/remaster/.work/
+
+# Local full HANOI2005 Data snapshot copied for runtime fallback (large, not source)
+Client.Main/Assets/CustomItems/

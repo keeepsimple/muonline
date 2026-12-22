@@ -3,6 +3,8 @@ using System.Text;
 using Client.Data.BMD;
 using Client.Main.Controls.UI.Game.Inventory;
 using Client.Main.Core.Utilities;
+using Client.Main;
+using Client.Main.Content;
 using Client.Main.Core.Client;
 using Client.Main.Networking.PacketHandling;
 using Client.Main.Objects.Pets;
@@ -218,6 +220,34 @@ Check(PlayerObject.MapFlyingHelper(13, 200) == FlyingHelperKind.Custom
     t = new AppearanceTracker();
     t.OnStandardPetChanged(0); t.OnCustom(cust); t.OnStandardPetChanged(1); t.OnCustom(null);
     Check(t.DisplayedPet == 1, "StandardPetChangeWhileCustomIsRemembered");
+}
+
+// BundledCustomItemAssetsLoadWithoutData
+{
+    string previousPath = Constants.DataPath;
+    Constants.DataPath = Path.Combine(Path.GetTempPath(), "CustomItemsChecks-empty-data", Guid.NewGuid().ToString("N"));
+    Directory.CreateDirectory(Constants.DataPath);
+    try
+    {
+        var helm = await BMDLoader.Instance.Prepare("Player/HelmClass402.bmd");
+        var helmFromItemPath = await BMDLoader.Instance.Prepare("Item/HelmClass402.bmd");
+        var wing = await BMDLoader.Instance.Prepare("Item/Wing402.bmd");
+        var pet = await BMDLoader.Instance.Prepare("Item/dragonpet_evol.bmd");
+        var skin = await TextureLoader.Instance.Prepare("Player/HQskinClass402.jpg");
+        var wingTexture = await TextureLoader.Instance.Prepare("Item/dknightwing4da.jpg");
+        Check(helm != null && ReferenceEquals(helm, helmFromItemPath), "BundledCustomArmorModelLoads");
+        Check(wing != null && pet != null, "BundledCustomWingAndPetModelsLoad");
+        Check(skin != null && wingTexture != null, "BundledCustomItemTexturesLoad");
+        Check(await BMDLoader.Instance.AssestExist("Item/HelmClass402.bmd"), "BundledCustomItemAssetExists");
+        var bundledHudOzj = await TextureLoader.Instance.Prepare("Interface/HUD/Look-1/buy_01.ozj");
+        var bundledHudOzp = await TextureLoader.Instance.Prepare("Interface/HUD/Button.ozp");
+        Check(bundledHudOzj?.Width > 0 && bundledHudOzj.Height > 0, "BundledHudOzjTextureLoads");
+        Check(bundledHudOzp?.Width == 40 && bundledHudOzp.Height == 19, "BundledHudOzpTextureLoads");
+    }
+    finally
+    {
+        Constants.DataPath = previousPath;
+    }
 }
 
 Console.WriteLine(failures == 0 ? "ALL PASSED" : $"{failures} FAILED");
