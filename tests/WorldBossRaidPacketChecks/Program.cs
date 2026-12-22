@@ -400,6 +400,20 @@ hudControl.Update(new Microsoft.Xna.Framework.GameTime());
 Check(!manager.IsHudVisible && !manager.IsResultVisible && !hudControl.Visible,
     "NetworkManager.ScheduleSessionReset (logout) clears both active raid state and open result");
 
+// ───────────────────────── Vietnamese interface texts ─────────────────────────
+Client.Main.Core.Utilities.UiLanguage.Vietnamese = true;
+await Route(BuildState(WorldBossRaidPackets.PhaseCountdown, 49, 7, 20, 25, 9000, 10000, 180, 2, 1, 1000, "Hydra"));
+hud = WorldBossRaidHudControl.BuildViewModel(manager);
+Check(hud is not null && hud.PhaseLabel == "CHUẨN BỊ" && hud.MapText == "Bản đồ 7" && hud.OwnRankText == "Hạng #1"
+      && hud.OwnDamageText.StartsWith("Sát thương"),
+    "HUD texts in Vietnamese", $"{hud?.PhaseLabel} | {hud?.MapText} | {hud?.OwnRankText}");
+await Route(BuildResult(0, 0, 45, 1, 1000, 500, 1000, "Hydra", "Hero"));
+resultVm = WorldBossRaidResultControl.BuildViewModel(manager);
+Check(resultVm is not null && resultVm.Headline == "CHIẾN THẮNG" && resultVm.KillerText == "Đòn kết liễu: Hero"
+      && resultVm.RewardText.StartsWith("Phần thưởng:"),
+    "result texts in Vietnamese", $"{resultVm?.Headline} | {resultVm?.KillerText} | {resultVm?.RewardText}");
+Client.Main.Core.Utilities.UiLanguage.Vietnamese = false;
+
 manager.Reset();
 
 Console.WriteLine(failures == 0 ? "ALL WORLD BOSS CHECKS PASSED" : $"{failures} CHECK(S) FAILED");

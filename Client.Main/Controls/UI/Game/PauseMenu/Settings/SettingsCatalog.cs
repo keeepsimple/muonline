@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Client.Main.Controllers;
+using Client.Main.Core.Utilities;
 using Client.Main.Graphics;
 using Client.Main.Scenes;
 using Microsoft.Xna.Framework;
@@ -446,6 +447,14 @@ namespace Client.Main.Controls.UI.Game.PauseMenu.Settings
                 Choices = new[] { "Modern", "Classic" },
                 GetIndex = () => UiThemeManager.CurrentId == UiThemeId.Classic ? 1 : 0,
                 SetIndex = i => UiThemeManager.SetTheme(i == 1 ? UiThemeId.Classic : UiThemeId.Modern)
+            },
+            new SettingChoice
+            {
+                Label = "Language / Ngôn ngữ",
+                Description = "Language of the translated interface texts (World Boss HUD). Server messages: type /language vi in chat.",
+                Choices = UiLanguage.Names,
+                GetIndex = () => UiLanguage.Vietnamese ? 1 : 0,
+                SetIndex = i => UiLanguage.Vietnamese = i == 1
             },
             new SettingHeader { Label = "Movement & Camera" },
             new SettingToggle

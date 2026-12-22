@@ -60,6 +60,16 @@
         <Start>▼</Start>
         <End>▼</End>
       </CharacterRegion>
+      <CharacterRegion>
+        <!-- Vietnamese: Ơ ơ Ư ư -->
+        <Start>&#x01A0;</Start>
+        <End>&#x01B0;</End>
+      </CharacterRegion>
+      <CharacterRegion>
+        <!-- Vietnamese precomposed letters with tone marks -->
+        <Start>&#x1EA0;</Start>
+        <End>&#x1EF9;</End>
+      </CharacterRegion>
     </CharacterRegions>
   </Asset>
 </XnaContent>

@@ -8,6 +8,7 @@ using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Friends;
 using Client.Main.Controls.UI.Game.Inventory;
 using Client.Main.Core.Client;
+using Client.Main.Core.Utilities;
 using Client.Main.Models;
 using Client.Main.Networking.PacketHandling;
 using Microsoft.Xna.Framework;
@@ -99,13 +100,15 @@ namespace Client.Main.Controls.UI.Game.Hud
                     entry.IsSelf));
             }
 
-            string headline = defeated ? "VICTORY" : "TIME UP";
-            string subtitle = defeated ? "The world boss was defeated!" : "The world boss escaped before time ran out.";
+            string headline = defeated ? UiLanguage.T("VICTORY", "CHIẾN THẮNG") : UiLanguage.T("TIME UP", "HẾT GIỜ");
+            string subtitle = defeated
+                ? UiLanguage.T("The world boss was defeated!", "World Boss đã bị đánh bại!")
+                : UiLanguage.T("The world boss escaped before time ran out.", "World Boss đã trốn thoát trước khi hết giờ.");
             string killerText = defeated && !string.IsNullOrWhiteSpace(raid.KillerName)
-                ? $"Killing blow: {raid.KillerName}"
+                ? $"{UiLanguage.T("Killing blow", "Đòn kết liễu")}: {raid.KillerName}"
                 : subtitle;
             string durationText = $"{raid.DurationSeconds / 60}:{raid.DurationSeconds % 60:00}";
-            string rewardText = $"Rewards: {raid.RewardZen.ToString("N0", CultureInfo.InvariantCulture)} Zen  +  {raid.RewardExperience.ToString("N0", CultureInfo.InvariantCulture)} EXP";
+            string rewardText = $"{UiLanguage.T("Rewards", "Phần thưởng")}: {raid.RewardZen.ToString("N0", CultureInfo.InvariantCulture)} Zen  +  {raid.RewardExperience.ToString("N0", CultureInfo.InvariantCulture)} EXP";
             return new WorldBossRaidResultViewModel(
                 defeated,
                 headline,
@@ -116,9 +119,9 @@ namespace Client.Main.Controls.UI.Game.Hud
                 raid.DurationSeconds,
                 durationText,
                 raid.OwnRank,
-                raid.OwnRank > 0 ? $"Rank #{raid.OwnRank}" : "Rank -",
+                raid.OwnRank > 0 ? $"{UiLanguage.T("Rank", "Hạng")} #{raid.OwnRank}" : UiLanguage.T("Rank -", "Hạng -"),
                 raid.OwnDamage,
-                $"Damage {raid.OwnDamage.ToString("N0", CultureInfo.InvariantCulture)}",
+                $"{UiLanguage.T("Damage", "Sát thương")} {raid.OwnDamage.ToString("N0", CultureInfo.InvariantCulture)}",
                 raid.RewardZen,
                 raid.RewardExperience,
                 rewardText,
@@ -199,7 +202,7 @@ namespace Client.Main.Controls.UI.Game.Hud
             PlayerShopUi.DrawTextCentered(sb, vm.KillerText, Translate(new Rectangle(0, y, WIDTH, LINE_HEIGHT)), ModernHudTheme.TextWhite, 12f, Alpha);
             y += 6;
 
-            PlayerShopUi.DrawTextCentered(sb, $"{vm.OwnRankText}   {vm.OwnDamageText}   Time: {vm.DurationText}", Translate(new Rectangle(0, y, WIDTH, LINE_HEIGHT)), ModernHudTheme.TextWhite, 12f, Alpha);
+            PlayerShopUi.DrawTextCentered(sb, $"{vm.OwnRankText}   {vm.OwnDamageText}   {UiLanguage.T("Time", "Thời gian")}: {vm.DurationText}", Translate(new Rectangle(0, y, WIDTH, LINE_HEIGHT)), ModernHudTheme.TextWhite, 12f, Alpha);
             y += LINE_HEIGHT;
             PlayerShopUi.DrawTextCentered(sb, vm.RewardText, Translate(new Rectangle(0, y, WIDTH, LINE_HEIGHT)), ModernHudTheme.TextGold, 12f, Alpha);
             y += LINE_HEIGHT;
@@ -212,8 +215,8 @@ namespace Client.Main.Controls.UI.Game.Hud
                 int rankX = table.X + 8, nameX = table.X + 34, damageX = table.X + 300;
                 sb.Draw(pixel, new Rectangle(table.X + 1, table.Y + 1, table.Width - 2, ROW_HEIGHT - 2), ModernHudTheme.BgMid * Alpha);
                 PlayerShopUi.DrawText(sb, "#", new Vector2(rankX, table.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
-                PlayerShopUi.DrawText(sb, "Name", new Vector2(nameX, table.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
-                PlayerShopUi.DrawText(sb, "Damage", new Vector2(damageX, table.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
+                PlayerShopUi.DrawText(sb, UiLanguage.T("Name", "Tên"), new Vector2(nameX, table.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
+                PlayerShopUi.DrawText(sb, UiLanguage.T("Damage", "Sát thương"), new Vector2(damageX, table.Y + 3), ModernHudTheme.TextGold, 11f, Alpha);
 
                 for (int i = 0; i < vm.TopRows.Count; i++)
                 {
@@ -231,7 +234,7 @@ namespace Client.Main.Controls.UI.Game.Hud
                 }
             }
 
-            PlayerShopUi.DrawButton(sb, Translate(CloseButtonLocal), "CLOSE", _closeHovered, true, ModernHudTheme.Accent, Alpha, 13f);
+            PlayerShopUi.DrawButton(sb, Translate(CloseButtonLocal), UiLanguage.T("CLOSE", "ĐÓNG"), _closeHovered, true, ModernHudTheme.Accent, Alpha, 13f);
         }
     }
 }

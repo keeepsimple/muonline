@@ -7,6 +7,7 @@ using Client.Main.Controls.UI.Common;
 using Client.Main.Controls.UI.Game.Common;
 using Client.Main.Controls.UI.Game.Inventory;
 using Client.Main.Core.Client;
+using Client.Main.Core.Utilities;
 using Client.Main.Models;
 using Client.Main.Networking.PacketHandling;
 using Microsoft.Xna.Framework;
@@ -98,13 +99,13 @@ namespace Client.Main.Controls.UI.Game.Hud
                     entry.IsSelf));
             }
 
-            string phaseLabel = raid.Phase == WorldBossRaidPackets.PhaseCountdown ? "PREPARING" : "WORLD BOSS RAID";
+            string phaseLabel = raid.Phase == WorldBossRaidPackets.PhaseCountdown ? UiLanguage.T("PREPARING", "CHUẨN BỊ") : "WORLD BOSS RAID";
             string timer = $"{raid.RemainingSeconds / 60}:{raid.RemainingSeconds % 60:00}";
             return new WorldBossRaidHudViewModel(
                 raid.Phase,
                 phaseLabel,
                 raid.BossName,
-                $"Map {raid.MapNumber}",
+                $"{UiLanguage.T("Map", "Bản đồ")} {raid.MapNumber}",
                 $"({raid.PosX}, {raid.PosY})",
                 raid.CurrentHealth,
                 raid.MaxHealth,
@@ -114,9 +115,9 @@ namespace Client.Main.Controls.UI.Game.Hud
                 timer,
                 raid.ParticipantCount,
                 raid.OwnRank,
-                raid.OwnRank > 0 ? $"Rank #{raid.OwnRank}" : "Rank -",
+                raid.OwnRank > 0 ? $"{UiLanguage.T("Rank", "Hạng")} #{raid.OwnRank}" : UiLanguage.T("Rank -", "Hạng -"),
                 raid.OwnDamage,
-                $"Damage {raid.OwnDamage.ToString("N0", CultureInfo.InvariantCulture)}",
+                $"{UiLanguage.T("Damage", "Sát thương")} {raid.OwnDamage.ToString("N0", CultureInfo.InvariantCulture)}",
                 rows);
         }
 
@@ -158,7 +159,7 @@ namespace Client.Main.Controls.UI.Game.Hud
 
                 string bossLine = PlayerShopUi.Ellipsize(vm.BossName, 13f, width - 72);
                 PlayerShopUi.DrawText(sb, bossLine, new Vector2(x, y), ModernHudTheme.TextWhite, 13f, Alpha);
-                string timerText = $"TIME {vm.TimerText}";
+                string timerText = $"{UiLanguage.T("TIME", "CÒN")} {vm.TimerText}";
                 PlayerShopUi.DrawText(sb, timerText, new Vector2(x + width - PlayerShopUi.Measure(timerText, 12f).X, y + 1),
                     vm.RemainingSeconds <= 10 ? ModernHudTheme.Danger : ModernHudTheme.Warning, 12f, Alpha);
                 y += 17;
@@ -179,11 +180,11 @@ namespace Client.Main.Controls.UI.Game.Hud
                 PlayerShopUi.DrawText(sb, $"HP {vm.HealthText}   {vm.MapText} {vm.CoordinatesText}",
                     new Vector2(x, y), ModernHudTheme.TextGray, 10.5f, Alpha);
                 y += 14;
-                PlayerShopUi.DrawText(sb, $"{vm.OwnRankText}   {vm.OwnDamageText}   Players {vm.ParticipantCount}",
+                PlayerShopUi.DrawText(sb, $"{vm.OwnRankText}   {vm.OwnDamageText}   {UiLanguage.T("Players", "Người chơi")} {vm.ParticipantCount}",
                     new Vector2(x, y), ModernHudTheme.TextWhite, 11f, Alpha);
                 y += 16;
 
-                PlayerShopUi.DrawText(sb, "TOP DAMAGE", new Vector2(x, y), ModernHudTheme.TextGold, 10.5f, Alpha);
+                PlayerShopUi.DrawText(sb, UiLanguage.T("TOP DAMAGE", "TOP SÁT THƯƠNG"), new Vector2(x, y), ModernHudTheme.TextGold, 10.5f, Alpha);
                 y += 13;
 
                 for (int i = 0; i < vm.TopRows.Count; i++)
