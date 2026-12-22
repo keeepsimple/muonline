@@ -322,6 +322,84 @@ Check(WorldBossRaidHudControl.BuildViewModel(null) is null
       && WorldBossRaidResultControl.BuildViewModel(null) is null,
     "null manager produces no HUD or result view model");
 
+// 7. Exact fixed-header packet boundary lengths and truncated trailing entry bytes.
+var exactEmptyState = C1(54, 0xBF, 0x60);
+exactEmptyState[4] = WorldBossRaidPackets.PhaseActive;
+BinaryPrimitives.WriteUInt32LittleEndian(exactEmptyState.AsSpan(11), 250);
+BinaryPrimitives.WriteUInt32LittleEndian(exactEmptyState.AsSpan(15), 1000);
+Str(exactEmptyState, 29, 24, "ExactHeaderBoss");
+Check(WorldBossRaidPackets.TryParseState(exactEmptyState, out var parsedExactState)
+      && parsedExactState.IsHudVisible && parsedExactState.TopEntries.Count == 0
+      && Math.Abs(parsedExactState.HealthFraction - 0.25f) < 0.0001f,
+    "exact 54-byte state packet with 0 entries parses cleanly");
+
+var exactEmptyResult = C1(58, 0xBF, 0x61);
+exactEmptyResult[4] = WorldBossRaidPackets.OutcomeEscaped;
+BinaryPrimitives.WriteUInt16LittleEndian(exactEmptyResult.AsSpan(7), 605);
+Str(exactEmptyResult, 23, 24, "ExactResultBoss");
+Check(WorldBossRaidPackets.TryParseResult(exactEmptyResult, out var parsedExactResult)
+      && !parsedExactResult.Defeated && parsedExactResult.TopEntries.Count == 0
+      && parsedExactResult.DurationSeconds == 605,
+    "exact 58-byte result packet with 0 entries parses cleanly");
+
+// Partial trailing entry (14 bytes instead of 15) must not throw IndexOutOfRangeException.
+var partialEntryState = new byte[54 + 14];
+Array.Copy(exactEmptyState, partialEntryState, 54);
+partialEntryState[1] = (byte)partialEntryState.Length;
+partialEntryState[53] = 1;
+Check(WorldBossRaidPackets.TryParseState(partialEntryState, out var parsedPartialState)
+      && parsedPartialState.TopEntries.Count == 0,
+    "partial 14-byte trailing entry in state packet is ignored safely");
+
+var partialEntryResult = new byte[58 + 14];
+Array.Copy(exactEmptyResult, partialEntryResult, 58);
+partialEntryResult[1] = (byte)partialEntryResult.Length;
+partialEntryResult[57] = 1;
+Check(WorldBossRaidPackets.TryParseResult(partialEntryResult, out var parsedPartialResult)
+      && parsedPartialResult.TopEntries.Count == 0,
+    "partial 14-byte trailing entry in result packet is ignored safely");
+
+// 8. Out-of-order trailing Inactive state after Result does NOT wipe out an open Result summary,
+//    while large uint.MaxValue rewards/damage and multi-hour timers format cleanly.
+await Route(BuildResult(0, 57, 3665, 1, uint.MaxValue, uint.MaxValue, uint.MaxValue, "Selupan", "Hero",
+    ("Hero", uint.MaxValue, false, true)));
+await Route(BuildState(WorldBossRaidPackets.PhaseInactive, 459, 57, 0, 0, 0, 0, 0, 0, 0, 0, "Selupan"));
+var maxResultVm = WorldBossRaidResultControl.BuildViewModel(manager);
+Check(manager.IsResultVisible && !manager.IsHudVisible && maxResultVm is not null
+      && maxResultVm.DurationText == "61:05"
+      && maxResultVm.OwnDamageText.Contains("4,294,967,295")
+      && maxResultVm.RewardText.Contains("4,294,967,295 Zen")
+      && maxResultVm.TopRows[0].DamageText == "4,294,967,295",
+    "trailing inactive state preserves open result window and uint.MaxValue / 61:05 timer format cleanly");
+
+// 9. Control & handler constructor guards, ResultControl.Hide() dismissal, and logout ScheduleSessionReset().
+bool hudNullGuard = false, resultNullGuard = false, handlerNullGuard = false;
+try { _ = new WorldBossRaidHudControl(null!); } catch (ArgumentNullException) { hudNullGuard = true; }
+try { _ = new WorldBossRaidResultControl(null!); } catch (ArgumentNullException) { resultNullGuard = true; }
+try { _ = new Client.Main.Networking.PacketHandling.Handlers.WorldBossRaidHandler(null!); } catch (ArgumentNullException) { handlerNullGuard = true; }
+Check(hudNullGuard && resultNullGuard && handlerNullGuard,
+    "HUD control, result control and packet handler reject null manager");
+
+var hudControl = new WorldBossRaidHudControl(manager);
+var resultControl = new WorldBossRaidResultControl(manager);
+await Route(BuildState(WorldBossRaidPackets.PhaseCountdown, 44, 0, 100, 110, 5000, 5000, 3605, 3, 0, 0, "Red Dragon"));
+hudControl.Update(new Microsoft.Xna.Framework.GameTime());
+Check(hudControl.Visible && hudControl.ViewModel?.TimerText == "60:05",
+    "HUD control becomes visible on Update during active countdown and formats 60:05 timer");
+
+resultControl.Hide();
+Check(!manager.IsResultVisible && manager.IsHudVisible,
+    "ResultControl.Hide() dismisses result without clearing active HUD state");
+
+var scheduleSessionReset = typeof(NetworkManager).GetMethod("ScheduleSessionReset", BindingFlags.Instance | BindingFlags.NonPublic)!;
+await Route(BuildResult(0, 0, 45, 1, 1000, 500, 1000, "Red Dragon", "Hero"));
+await Route(BuildState(WorldBossRaidPackets.PhaseActive, 49, 7, 20, 25, 9000, 10000, 180, 2, 1, 1000, "Hydra"));
+scheduleSessionReset.Invoke(network, null);
+dispatcher.ProcessPending();
+hudControl.Update(new Microsoft.Xna.Framework.GameTime());
+Check(!manager.IsHudVisible && !manager.IsResultVisible && !hudControl.Visible,
+    "NetworkManager.ScheduleSessionReset (logout) clears both active raid state and open result");
+
 manager.Reset();
 
 Console.WriteLine(failures == 0 ? "ALL WORLD BOSS CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
