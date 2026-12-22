@@ -46,7 +46,23 @@ namespace Client.Main.Core.Utilities
         private static async Task<Dictionary<(byte, short), ItemDefinition>> InitializeItemDataAsync()
         {
             var data = new Dictionary<(byte, short), ItemDefinition>();
+            await LoadBmdItems(data).ConfigureAwait(false);
 
+            try
+            {
+                using var json = EmbeddedS6Data.Open("custom-items.json");
+                ApplyCustomItems(data, json);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error while loading 'custom-items.json': {ex}");
+            }
+
+            return data;
+        }
+
+        internal static async Task LoadBmdItems(Dictionary<(byte, short), ItemDefinition> data)
+        {
             try
             {
                 var reader = new ItemBMDReader();
@@ -133,8 +149,65 @@ namespace Client.Main.Core.Utilities
             {
                 Console.WriteLine($"Error while loading 'items.bmd': {ex}");
             }
+        }
 
-            return data;
+        private sealed class CustomItemJson
+        {
+            public byte Group { get; set; }
+            public short Number { get; set; }
+            public string Name { get; set; }
+            public int Width { get; set; } = 1;
+            public int Height { get; set; } = 1;
+            public string TexturePath { get; set; }
+            public int Defense { get; set; }
+            public int DamageMin { get; set; }
+            public int DamageMax { get; set; }
+            public int DropLevel { get; set; }
+            public int RequiredLevel { get; set; }
+            public int RequiredStrength { get; set; }
+            public int RequiredDexterity { get; set; }
+            public int RequiredEnergy { get; set; }
+            public int[] RequireClass { get; set; } = new int[7];
+        }
+
+        /// <summary>
+        /// Adds/overrides definitions from a custom-items JSON array. Never throws: a bad file is logged
+        /// and leaves <paramref name="data"/> as it was. The texture path is stored as a string only.
+        /// </summary>
+        internal static void ApplyCustomItems(Dictionary<(byte, short), ItemDefinition> data, Stream json)
+        {
+            try
+            {
+                var items = System.Text.Json.JsonSerializer.Deserialize<List<CustomItemJson>>(
+                    json, new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                var parsed = new List<((byte, short), ItemDefinition)>();
+                foreach (var c in items ?? new())
+                {
+                    var requireClass = (c.RequireClass ?? new int[7]).Select(v => (byte)v).ToArray();
+                    parsed.Add(((c.Group, c.Number), new ItemDefinition(c.Number, c.Name, c.Width, c.Height, c.TexturePath)
+                    {
+                        Group = c.Group,
+                        IsCustom = true,
+                        Defense = c.Defense,
+                        DamageMin = c.DamageMin,
+                        DamageMax = c.DamageMax,
+                        DropLevel = c.DropLevel,
+                        RequiredLevel = c.RequiredLevel,
+                        RequiredStrength = c.RequiredStrength,
+                        RequiredDexterity = c.RequiredDexterity,
+                        RequiredEnergy = c.RequiredEnergy,
+                        RequireClass = requireClass,
+                        AllowedClasses = BuildAllowedClasses(requireClass),
+                    }));
+                }
+
+                foreach (var (key, def) in parsed)
+                    data[key] = def;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error while loading custom items: {ex}");
+            }
         }
 
         #region Public API ------------------------------------------------------
@@ -419,20 +492,21 @@ namespace Client.Main.Core.Utilities
 
         #region Helpers ---------------------------------------------------------
 
-        private static List<string> BuildAllowedClasses(ItemBMD item)
+        private static readonly string[] ClassNames =
+        {
+            "Dark Wizard", "Dark Knight", "Fairy Elf", "Magic Gladiator", "Dark Lord", "Summoner", "Rage Fighter",
+            "Grow Lancer", "Rune Wizard", "Slayer", "Gun Crusher",
+        };
+
+        private static List<string> BuildAllowedClasses(ItemBMD item) => BuildAllowedClasses(
+            new[] { item.DW, item.DK, item.FE, item.MG, item.DL, item.SU, item.RF, item.GL, item.RW, item.SL, item.GC });
+
+        /// <summary>Class flags in order DW, DK, Elf, MG, DL, SU, RF, GL, RW, SL, GC.</summary>
+        private static List<string> BuildAllowedClasses(IReadOnlyList<byte> flags)
         {
             var classes = new List<string>();
-            if (item.DW != 0) classes.Add("Dark Wizard");
-            if (item.DK != 0) classes.Add("Dark Knight");
-            if (item.FE != 0) classes.Add("Fairy Elf");
-            if (item.MG != 0) classes.Add("Magic Gladiator");
-            if (item.DL != 0) classes.Add("Dark Lord");
-            if (item.SU != 0) classes.Add("Summoner");
-            if (item.RF != 0) classes.Add("Rage Fighter");
-            if (item.GL != 0) classes.Add("Grow Lancer");
-            if (item.RW != 0) classes.Add("Rune Wizard");
-            if (item.SL != 0) classes.Add("Slayer");
-            if (item.GC != 0) classes.Add("Gun Crusher");
+            for (int i = 0; i < flags.Count && i < ClassNames.Length; i++)
+                if (flags[i] != 0) classes.Add(ClassNames[i]);
             return classes;
         }
 

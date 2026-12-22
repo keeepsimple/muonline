@@ -69,6 +69,8 @@
   <ItemGroup>
     <EmbeddedResource Include="Controls\UI\Game\Layouts\*.json" />
     <EmbeddedResource Include="Data\S6\item.bmd" />
+    <EmbeddedResource Include="Data\S6\custom-items.json" />
+    <InternalsVisibleTo Include="CustomItemsChecks" />
     <EmbeddedResource Include="Data\S6\mix.bmd" />
     <EmbeddedResource Include="Data\S6\movereq_eng.bmd" />
     <EmbeddedResource Include="Data\S6\player.bmd" />
