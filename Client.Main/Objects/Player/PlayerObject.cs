@@ -75,9 +75,9 @@ namespace Client.Main.Objects.Player
         private bool _weaponsHolstered;
         private FlyingHelperKind _equippedHelperSlotKind = FlyingHelperKind.None;
         private bool _darkRavenWeaponEquipped;
-        // Custom wing/pet of a remote player (0xBF/0x62). While set they win over the standard appearance.
-        private short? _customWing;
-        private short? _customPet;
+        // Custom wing/pet of a remote player (0xBF/0x62) win over the standard ones; the tracker keeps the
+        // last standard wing/pet (also while hidden by a custom one) so clearing restores what is worn.
+        private readonly AppearanceTracker _appearanceTracker = new();
         private short _customHelperNumber = -1;
 
         // Vehicle/mount state
@@ -4615,6 +4615,9 @@ namespace Client.Main.Objects.Player
                     break;
 
                 case InventoryConstants.PetSlot:
+                    _appearanceTracker.OnStandardPetRemoved();
+                    if (_appearanceTracker.IsCustomPet)
+                        break;
                     _equippedHelperSlotKind = FlyingHelperKind.None;
                     await RefreshEquippedHelperAsync();
                     break;
@@ -4704,49 +4707,54 @@ namespace Client.Main.Objects.Player
             short? wing = IsCustomItem(12, state?.WingNumber) ? state!.Value.WingNumber : null;
             short? pet = IsCustomItem(13, state?.PetNumber) ? state!.Value.PetNumber : null;
 
-            _customWing = null; // let the standard path through; set again below
-            if (wing.HasValue)
-            {
-                ShowEquippedWings(wing.Value);
-                _customWing = wing;
-                if (EquippedWings != null)
-                    EquippedWings.ItemLevel = state!.Value.WingLevel;
-            }
-            else
-            {
-                ApplyStandardWingsFromAppearance();
-            }
+            _appearanceTracker.OnCustom(wing.HasValue || pet.HasValue
+                ? new CustomAppearanceState(state!.Value.PlayerId, wing, state.Value.WingLevel, pet)
+                : null);
+            RenderWings();
 
-            _customPet = pet;
             if (pet.HasValue)
             {
                 _equippedHelperSlotKind = FlyingHelperKind.Custom;
                 _customHelperNumber = pet.Value;
-                await RefreshEquippedHelperAsync();
             }
             else
             {
-                await UpdateHelperFromAppearanceAsync();
+                short? std = _appearanceTracker.DisplayedPet;
+                _equippedHelperSlotKind = std.HasValue ? MapEquippedHelper(13, std.Value) : FlyingHelperKind.None;
             }
+            await RefreshEquippedHelperAsync();
         }
 
         private void ShowEquippedWings(short wingItemIndex)
         {
-            if (EquippedWings == null || _customWing.HasValue)
-                return;
-
-            EquippedWings.LinkParentAnimation = false;
-            EquippedWings.Hidden = false;
-            EquippedWings.ItemIndex = wingItemIndex;
+            _appearanceTracker.OnStandardWingChanged(wingItemIndex, 0);
+            RenderWings();
         }
 
         private void HideEquippedWings()
         {
-            if (EquippedWings == null || _customWing.HasValue)
+            _appearanceTracker.OnStandardWingRemoved();
+            RenderWings();
+        }
+
+        private void RenderWings()
+        {
+            if (EquippedWings == null)
                 return;
 
-            EquippedWings.Hidden = true;
-            EquippedWings.ItemIndex = -1;
+            short? wing = _appearanceTracker.DisplayedWing;
+            if (!wing.HasValue)
+            {
+                EquippedWings.Hidden = true;
+                EquippedWings.ItemIndex = -1;
+                return;
+            }
+
+            EquippedWings.LinkParentAnimation = false;
+            EquippedWings.Hidden = false;
+            EquippedWings.ItemIndex = wing.Value;
+            if (_appearanceTracker.IsCustomWing)
+                EquippedWings.ItemLevel = _appearanceTracker.DisplayedWingLevel;
         }
 
         private Task UpdateWingsSlotAsync(EquipmentSlotData equipmentData)
@@ -4816,7 +4824,11 @@ namespace Client.Main.Objects.Player
 
         private Task UpdateHelperFromAppearanceAsync()
         {
-            if (_customPet.HasValue)
+            _appearanceTracker.OnStandardPetChanged(
+                Appearance.TryGetHelperItem(out byte helperGroup, out short helperNumber) && helperGroup == 13
+                    ? helperNumber
+                    : null);
+            if (_appearanceTracker.IsCustomPet)
                 return Task.CompletedTask; // custom pet from 0xBF/0x62 wins over the standard appearance
 
             _equippedHelperSlotKind = Appearance.TryGetHelperItem(
@@ -4855,6 +4867,11 @@ namespace Client.Main.Objects.Player
 
         private Task UpdateHelperSlotAsync(EquipmentSlotData equipmentData)
         {
+            _appearanceTracker.OnStandardPetChanged(
+                equipmentData.ItemGroup == 13 ? (short)equipmentData.ItemNumber : null);
+            if (_appearanceTracker.IsCustomPet)
+                return Task.CompletedTask;
+
             _equippedHelperSlotKind = MapEquippedHelper(
                 equipmentData.ItemGroup,
                 (short)equipmentData.ItemNumber);

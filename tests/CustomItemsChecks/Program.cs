@@ -134,5 +134,39 @@ Check(PlayerObject.MapFlyingHelper(13, 200) == FlyingHelperKind.Custom
     && PlayerObject.MapFlyingHelper(13, 1) == FlyingHelperKind.Imp
     && PlayerObject.MapFlyingHelper(12, 200) == FlyingHelperKind.None, "MapFlyingHelperRecognisesCustomPet");
 
+// Standard wing/pet record survives a custom state (I1)
+{
+    var cust = new CustomAppearanceState(1, 247, 9, 200);
+    var t = new AppearanceTracker();
+    t.OnStandardWingChanged(36, 3); t.OnCustom(cust);
+    t.OnStandardWingRemoved(); // 0x25 unequip while custom is active
+    t.OnCustom(null);
+    Check(t.DisplayedWing == null, "ClearingCustomAfterUnequipShowsNoWing", t.DisplayedWing?.ToString() ?? "none");
+
+    t = new AppearanceTracker();
+    t.OnStandardWingChanged(36, 3); t.OnCustom(cust);
+    Check(t.DisplayedWing == 247 && t.DisplayedWingLevel == 9, "CustomWingWinsWhileActive");
+    t.OnCustom(null);
+    Check(t.DisplayedWing == 36 && t.DisplayedWingLevel == 3, "ClearingCustomRestoresCurrentStandardWing");
+
+    t = new AppearanceTracker();
+    t.OnStandardWingChanged(36, 0); t.OnCustom(cust);
+    t.OnStandardWingChanged(5, 0);
+    Check(t.DisplayedWing == 247, "StandardChangeDoesNotOverrideCustom");
+    t.OnCustom(null);
+    Check(t.DisplayedWing == 5, "StandardChangeWhileCustomIsRemembered");
+
+    t = new AppearanceTracker();
+    t.OnStandardPetChanged(0); t.OnCustom(cust);
+    t.OnStandardPetRemoved();
+    Check(t.DisplayedPet == 200, "CustomPetWinsWhileActive");
+    t.OnCustom(null);
+    Check(t.DisplayedPet == null, "ClearingCustomAfterUnequipShowsNoPet");
+
+    t = new AppearanceTracker();
+    t.OnStandardPetChanged(0); t.OnCustom(cust); t.OnStandardPetChanged(1); t.OnCustom(null);
+    Check(t.DisplayedPet == 1, "StandardPetChangeWhileCustomIsRemembered");
+}
+
 Console.WriteLine(failures == 0 ? "ALL PASSED" : $"{failures} FAILED");
 return failures == 0 ? 0 : 1;

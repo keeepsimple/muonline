@@ -87,10 +87,10 @@ namespace Client.Main.Controls.UI.Game.Inventory
         public int RequiredVitality { get; set; }    // RequireVitality
         public int RequiredCommand { get; set; }     // RequireCharisma
         public int SetAttribute { get; set; }        // AttType (ancient stamina option type)
-        /// <summary>RequireClass[MAX_CLASS]: 0 = no, 1..3 = required class step (DW, DK, FE, MG, DL, SU, RF).</summary>
         /// <summary>True for items defined in custom-items.json (not in item.bmd).</summary>
         public bool IsCustom { get; init; }
 
+        /// <summary>RequireClass[MAX_CLASS]: 0 = no, 1..3 = required class step (DW, DK, FE, MG, DL, SU, RF).</summary>
         public byte[] RequireClass { get; set; } = new byte[7];
         /// <summary>Resistance[MAX_RESISTANCE] (ice, poison, lightning, fire, earth, wind, water).</summary>
         public byte[] Resistance { get; set; } = new byte[7];
