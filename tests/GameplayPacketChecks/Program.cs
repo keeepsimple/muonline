@@ -457,6 +457,29 @@ Check(network.GetGensManager().TryGetPlayerGens(0x43, out var playerGens, out va
       playerGens == MUnique.OpenMU.Network.Packets.ClientToServer.GensType.Duprian && gensRank == 3,
     "F8/05 gens of a player in scope stored", $"{playerGens} rank {gensRank}");
 
+// F3/03 CharacterInformationExtended with the 93 bytes sent by OpenMU (the packet library says 96).
+var characterInfo = new byte[93 - 2];
+characterInfo[0] = 0xF3; characterInfo[1] = 0x03;
+foreach (var (offset, value) in new[] { (36, 800u), (40, 857u), (44, 170u), (48, 176u), (68, 1234567u) })
+    BinaryPrimitives.WriteUInt32LittleEndian(characterInfo.AsSpan(offset - 2), value);
+characterInfo[88 - 2] = 2;
+await Route(C1(characterInfo));
+Check(state.CurrentHealth == 800 && state.MaximumHealth == 857 && state.CurrentMana == 170 && state.MaximumMana == 176 &&
+      state.InventoryZen == 1234567 && state.InventoryExpansionState == 2,
+    "F3/03 extended character information (93 bytes)",
+    $"HP {state.CurrentHealth}/{state.MaximumHealth}, mana {state.CurrentMana}/{state.MaximumMana}, zen {state.InventoryZen}, extensions {state.InventoryExpansionState}");
+
+// C6 AddLetter with a subject of 60 bytes; the packet library only knows 32.
+var letterPacket = new byte[107 - 4];
+var longSubject = "A subject which is longer than thirty-two bytes";
+Encoding.UTF8.GetBytes("Sender").CopyTo(letterPacket, 6 - 4);
+Encoding.UTF8.GetBytes(longSubject).CopyTo(letterPacket, 46 - 4);
+letterPacket[^1] = (byte)MUnique.OpenMU.Network.Packets.ServerToClient.AddLetter.LetterState.Read;
+await Route(C2(0xC6, letterPacket));
+var storedLetter = network.GetFriendManager().GetLetters().FirstOrDefault();
+Check(storedLetter is { IsRead: true } && storedLetter.Subject == longSubject && storedLetter.Sender == "Sender",
+    "C6 letter header with a long subject", $"{storedLetter?.Sender}: {storedLetter?.Subject}, read {storedLetter?.IsRead}");
+
 // Nothing of the above may end up as unhandled.
 var unhandled = router.GetUnhandledPacketCounts();
 Check(unhandled.Count == 0, "All packets were routed to a handler", string.Join(", ", unhandled.Select(u => $"{u.Key.Code:X2}-{u.Key.SubCode:X2}")));

@@ -130,6 +130,10 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             }
         }
 
+        // OpenMU sends 93 bytes, the struct of the packet library still has the older length of 96. The fields read
+        // here have the same positions in both and end with the inventory extensions at 88; the short packet has 72.
+        private const int CharacterInformationExtendedMinimumLength = 89;
+
         [PacketHandler(0xF3, 0x03)] // CharacterInformation
         public Task HandleCharacterInformationAsync(Memory<byte> packet)
         {
@@ -158,7 +162,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 switch (_targetVersion)
                 {
                     case TargetProtocolVersion.Season6:
-                        if (packet.Length >= CharacterInformationExtended.Length)
+                        if (packet.Length >= CharacterInformationExtendedMinimumLength)
                         {
                             var info = new CharacterInformationExtended(packet);
                             mapId = info.MapId; x = info.X; y = info.Y;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 using System.Threading.Tasks;
 using Client.Main.Controls.UI;
 using Client.Main.Core.Client;
@@ -150,6 +151,8 @@ namespace Client.Main.Networking.PacketHandling.Handlers
             return Task.CompletedTask;
         }
 
+        private const int LetterSubjectOffset = 46;
+
         /// <summary>AddLetter (0xC6): letter header after entering the game or when a new letter arrives.</summary>
         [PacketHandler(0xC6, PacketRouter.NoSubCode)]
         public Task HandleAddLetterAsync(Memory<byte> packet)
@@ -160,14 +163,19 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                     return Task.CompletedTask;
 
                 var letter = new AddLetter(packet);
-                bool isNew = letter.State == AddLetter.LetterState.New;
+                // The subject got longer in newer servers (60 instead of 32 bytes); the state is always the last byte.
+                var state = (AddLetter.LetterState)packet.Span[^1];
+                var subjectBytes = packet.Span[LetterSubjectOffset..^1];
+                int subjectEnd = subjectBytes.IndexOf((byte)0);
+                string subject = Encoding.UTF8.GetString(subjectEnd < 0 ? subjectBytes : subjectBytes[..subjectEnd]);
+                bool isNew = state == AddLetter.LetterState.New;
                 var entry = new LetterEntry
                 {
                     Index = letter.LetterIndex,
                     Sender = letter.SenderName,
                     Timestamp = letter.Timestamp,
-                    Subject = letter.Subject,
-                    IsRead = letter.State == AddLetter.LetterState.Read,
+                    Subject = subject,
+                    IsRead = state == AddLetter.LetterState.Read,
                 };
                 MuGame.ScheduleOnMainThread(() =>
                 {
