@@ -1,11 +1,15 @@
-// Live checks that need a game master account (OpenMU chat commands):
+// Live checks that need a game master account (OpenMU chat commands) and the running GM tool (gm-tool-mu), which creates the tickets:
 //  - /skin: an observer sees the GM as a monster (AddTransformedCharactersToScope C2 45)
 //  - /fireworks: ServerCommand fireworks (F3/40)
-//  - /item 13 29: Armor of Guardsman → MiniGameOpeningState (91) → ChaosCastleEnterRequest (AF/01) → Chaos Castle states (9B)
+//  - Armor of Guardsman (13,29) given to the observer by the GM tool → MiniGameOpeningState (91) → ChaosCastleEnterRequest (AF/01) → Chaos Castle states (9B)
+// The GM tool refuses to change game masters, so the tickets go to the normal account.
+// MU_GM_TOOL_URL is the address of the GM tool, default http://127.0.0.1:5080.
 // Usage: MU_TEST_GM_USER=<account> MU_TEST_GM_PASSWORD=<password> MU_TEST_USER=<account> MU_TEST_PASSWORD=<password> dotnet run --project tests/GmLiveChecks
 using System.Collections.Concurrent;
+using System.Net.Http.Json;
 using System.Reflection;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Client.Main;
 using Client.Main.Configuration;
 using Client.Main.Controllers;
@@ -81,28 +85,50 @@ async Task ToLorenciaAsync(NetworkManager network, CharacterState state)
     await WaitFor(() => false, 2);
 }
 
-var (gm, gmState, gmName) = await EnterGameAsync(Env("MU_TEST_GM_USER"), Env("MU_TEST_GM_PASSWORD"));
+using var gmTool = new HttpClient { BaseAddress = new Uri(Environment.GetEnvironmentVariable("MU_GM_TOOL_URL") ?? "http://127.0.0.1:5080") };
+
+// Creates an item with the GM tool (preview, then confirm) and returns the inventory slot in which it arrived.
+async Task<(byte? Slot, string Error)> GiveItemAsync(string character, CharacterState state, int group, int number, int level = 0)
+{
+    var before = state.GetInventoryItems().Keys.ToHashSet();
+    string? token = null;
+    foreach (var apply in new[] { false, true })
+    {
+        using var response = await gmTool.PostAsJsonAsync("/api/give", new
+        {
+            character,
+            item = new { group, number, level, skill = false, luck = false, optionLevel = 0, excellentOptions = 0, ancientSet = 0, ancientBonusLevel = 1 },
+            apply,
+            confirmationToken = token,
+        });
+        var body = await response.Content.ReadAsStringAsync();
+        if (!response.IsSuccessStatusCode) return (null, $"HTTP {(int)response.StatusCode} {body}");
+        token = JsonNode.Parse(body)?["confirmationToken"]?.GetValue<string>();
+    }
+
+    byte? slot = null;
+    await WaitFor(() => (slot = state.GetInventoryItems()
+        .Where(e => !before.Contains(e.Key) && ItemDatabase.GetItemDefinition(e.Value) is { } d && d.Group == group && d.Id == number)
+        .Select(e => (byte?)e.Key).FirstOrDefault()) != null, 8);
+    return (slot, slot == null ? "created, but not received by the client" : "");
+}
+
 if (Environment.GetEnvironmentVariable("MU_TEST_TICKETS") == "1")
 {
+    var (player, playerState, playerName) = await EnterGameAsync(Env("MU_TEST_USER"), Env("MU_TEST_PASSWORD"));
     // Devil's Invitation +1 (14,19) and Invisibility Cloak +1 (13,18) as recognised by the event enter windows.
     foreach (var (group, number) in new[] { (14, 19), (13, 18) })
     {
-        var seen = new HashSet<ushort>(gm.GetScopeManager().GetScopeItems(ScopeObjectType.Item).Select(i => i.Id));
-        await gm.SendPublicChatMessageAsync($"/item {group} {number} 1");
-        ItemScopeObject? droppedTicket = null;
-        await WaitFor(() => (droppedTicket = gm.GetScopeManager().GetScopeItems(ScopeObjectType.Item).OfType<ItemScopeObject>()
-            .FirstOrDefault(i => !seen.Contains(i.Id) && ItemDatabase.GetItemDefinition(i.ItemData.ToArray()) is { } d && d.Group == group && d.Id == number)) != null, 8);
-        if (droppedTicket == null) { Report(false, $"/item {group} {number} 1 dropped"); continue; }
-        await gm.GetCharacterService().SendPickupItemRequestAsync(droppedTicket.RawId, TargetProtocolVersion.Season6);
-        KeyValuePair<byte, byte[]> owned = default;
-        bool found = await WaitFor(() => (owned = gmState.GetInventoryItems().FirstOrDefault(e => e.Key >= 12 && ItemDatabase.GetItemDefinition(e.Value) is { } d && d.Group == group && d.Id == number)).Value != null, 8);
-        var data = owned.Value ?? Array.Empty<byte>();
-        Report(found && ItemDatabase.ParseItemDetails(data).Level == 1, $"Ticket ({group},{number}) +1 recognised from the inventory",
-            $"slot {owned.Key}, level {ItemDatabase.ParseItemDetails(data).Level}, {data.Length} bytes {Convert.ToHexString(data)}, old check (len>=6, data[0]=={number}): {data.Length >= 6 && data[0] == number}");
+        var (slot, error) = await GiveItemAsync(playerName, playerState, group, number, 1);
+        if (slot == null) { Report(false, $"Ticket ({group},{number}) +1 created", error); continue; }
+        var data = playerState.GetInventoryItems()[slot.Value];
+        Report(ItemDatabase.ParseItemDetails(data).Level == 1, $"Ticket ({group},{number}) +1 recognised from the inventory",
+            $"slot {slot}, level {ItemDatabase.ParseItemDetails(data).Level}, {data.Length} bytes {Convert.ToHexString(data)}, old check (len>=6, data[0]=={number}): {data.Length >= 6 && data[0] == number}");
     }
-    await gm.DisposeAsync();
+    await player.DisposeAsync();
     return failures == 0 ? 0 : 1;
 }
+var (gm, gmState, gmName) = await EnterGameAsync(Env("MU_TEST_GM_USER"), Env("MU_TEST_GM_PASSWORD"));
 if (Environment.GetEnvironmentVariable("MU_TEST_SHOW_RINGS") is { } restore)
 {
     foreach (var (slot, data) in gmState.GetInventoryItems().OrderBy(e => e.Key))
@@ -161,27 +187,16 @@ captured.Clear();
 await gm.SendPublicChatMessageAsync($"/fireworks {gmState.PositionX} {gmState.PositionY}");
 Report(await WaitFor(() => captured.Any(m => m.Contains("Fireworks")), 8), "ServerCommand fireworks (F3/40)", captured.FirstOrDefault(m => m.Contains("Fireworks")) ?? "");
 
-// 3. Chaos Castle ticket from /item, pick it up.
-var dropped = new HashSet<ushort>(gm.GetScopeManager().GetScopeItems(ScopeObjectType.Item).Select(i => i.Id));
-await gm.SendPublicChatMessageAsync("/item 13 29");
-ItemScopeObject? ticketOnGround = null;
-await WaitFor(() => (ticketOnGround = gm.GetScopeManager().GetScopeItems(ScopeObjectType.Item).OfType<ItemScopeObject>()
-    .FirstOrDefault(i => !dropped.Contains(i.Id) && ItemDatabase.GetItemDefinition(i.ItemData.ToArray()) is { Group: 13, Id: 29 })) != null, 8);
-Report(ticketOnGround != null, "/item 13 29 dropped an Armor of Guardsman", ticketOnGround != null ? $"id {ticketOnGround.Id:X4}" : "");
-byte? ticketSlot = null;
-if (ticketOnGround != null)
-{
-    await gm.GetCharacterService().SendPickupItemRequestAsync(ticketOnGround.RawId, TargetProtocolVersion.Season6);
-    await WaitFor(() => (ticketSlot = gmState.GetInventoryItems().Where(e => ItemDatabase.GetItemDefinition(e.Value) is { Group: 13, Id: 29 }).Select(e => (byte?)e.Key).FirstOrDefault()) != null, 8);
-    Report(ticketSlot != null, "Ticket picked up into the inventory", $"slot {ticketSlot}");
-}
+// 3. Chaos Castle ticket from the GM tool.
+var (ticketSlot, ticketError) = await GiveItemAsync(obsName, obsState, 13, 29);
+Report(ticketSlot != null, "Armor of Guardsman created in the inventory", ticketSlot != null ? $"slot {ticketSlot}" : ticketError);
 
 // 4. Opening state (91) → enter (AF/01) → Chaos Castle map and states (9B).
 if (ticketSlot != null)
 {
     (byte Type, int Minutes, byte Users)? opening = null;
-    gmState.MiniGameOpeningStateReceived += (t, m, u) => opening = (t, m, u);
-    await gm.GetCharacterService().SendMiniGameOpeningStateRequestAsync(4, 1);
+    obsState.MiniGameOpeningStateReceived += (t, m, u) => opening = (t, m, u);
+    await obs.GetCharacterService().SendMiniGameOpeningStateRequestAsync(4, 1);
     await WaitFor(() => opening.HasValue, 8);
     if (opening is not { Minutes: 0 })
     {
@@ -191,34 +206,34 @@ if (ticketSlot != null)
         {
             opening = null;
             await WaitFor(() => false, 5);
-            await gm.GetCharacterService().SendMiniGameOpeningStateRequestAsync(4, 1);
+            await obs.GetCharacterService().SendMiniGameOpeningStateRequestAsync(4, 1);
             await WaitFor(() => opening.HasValue, 5);
         }
     }
     Report(opening is { Minutes: 0 }, "MiniGameOpeningState (91): Chaos Castle open", $"{opening}");
 
-    ushort mapBefore = gmState.MapId;
+    ushort mapBefore = obsState.MapId;
     var hud = BloodCastleTimeControl.Instance;
     var states = new List<string>();
     captured.Clear();
-    await gm.GetCharacterService().SendChaosCastleEnterRequestAsync(1, ticketSlot.Value);
-    bool entered = await WaitFor(() => gmState.MapId is >= 18 and <= 23 or 53, 15);
+    await obs.GetCharacterService().SendChaosCastleEnterRequestAsync(1, ticketSlot.Value);
+    bool entered = await WaitFor(() => obsState.MapId is >= 18 and <= 23 or 53, 15);
     var enterError = captured.FirstOrDefault(m => m.Contains("Chaos Castle", StringComparison.OrdinalIgnoreCase) && m.Contains("fail", StringComparison.OrdinalIgnoreCase));
-    Report(entered, "ChaosCastleEnterRequest (AF/01) moves the GM into Chaos Castle", $"map {mapBefore} -> {gmState.MapId} {enterError}");
+    Report(entered, "ChaosCastleEnterRequest (AF/01) moves the player into Chaos Castle", $"map {mapBefore} -> {obsState.MapId} {enterError}");
     if (entered)
     {
-        await gm.SendClientReadyAfterMapChangeAsync();
+        await obs.SendClientReadyAfterMapChangeAsync();
         // The match starts when the entry time is over; wait for the Chaos Castle states.
         bool hudShown = await WaitFor(() => hud.Visible, 360);
         Report(hudShown, "BloodCastleState (9B) Chaos Castle states show the HUD");
         var scoreWindowSeen = false;
-        bool ended = await WaitFor(() => !hud.Visible || gmState.MapId is not (>= 18 and <= 23 or 53), 1200);
+        bool ended = await WaitFor(() => !hud.Visible || obsState.MapId is not (>= 18 and <= 23 or 53), 1200);
         await WaitFor(() => false, 5);
         scoreWindowSeen = captured.Any(m => m.Contains("(0x93)"));
         Report(scoreWindowSeen && BloodCastleResultControl.Instance.Visible, "Event score (0x93) after the match opens the result window",
             captured.FirstOrDefault(m => m.Contains("(0x93)")) ?? "");
-        Report(ended, "Chaos Castle ended (9B ChaosCastleEnded / leaving the map)", $"map {gmState.MapId}, HUD visible {hud.Visible}");
-        Console.WriteLine($"After the match: map {gmState.MapId}, HUD visible {hud.Visible}.");
+        Report(ended, "Chaos Castle ended (9B ChaosCastleEnded / leaving the map)", $"map {obsState.MapId}, HUD visible {hud.Visible}");
+        Console.WriteLine($"After the match: map {obsState.MapId}, HUD visible {hud.Visible}.");
     }
 }
 
