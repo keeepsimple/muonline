@@ -355,7 +355,7 @@ namespace Client.Main.Controls.Terrain
                         continue;
                     }
 
-                    float height = _grassTextures[textureIndex].Height * GrassHeightMultiplier;
+                    float height = TextureLoader.LogicalSize(_grassTextures[textureIndex]).Y * GrassHeightMultiplier;
                     Vector3 bottomLeft = CreateTerrainPosition(x, y, index1);
                     Vector3 bottomRight = CreateTerrainPosition(x + 1, y + 1, index3);
                     float u = x * GrassUvWidth + rowOffsets[y & terrainMask];

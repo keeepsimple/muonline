@@ -17,6 +17,11 @@ Commands:
   generate <manifest> [--only a,b] [--jobs 4]   Codex remaster, original attached -> .work/<set>/gen/<name>.png
   blend    <manifest> [--only a,b] [--detail 0.9] [--depth 0.35]   -> Client.Main/Assets/Remaster/<folder>/<name>.webp
   sheet    <manifest>                     original | generated | result -> .work/<set>/sheet.png
+
+A whole folder without a manifest or image generation (needs the realesrgan-ncnn-vulkan binary and its models folder,
+https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0):
+  upscale  <Data> <folder> [--only a,b] [--force]   4x Real-ESRGAN -> Client.Main/Assets/Remaster/<folder>/<name>.webp
+           Existing remasters are kept unless --force is given.
 """
 
 import argparse
@@ -28,6 +33,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 
 import numpy as np
 from PIL import Image, ImageFilter
@@ -306,6 +312,86 @@ def cmd_sheet(args):
     print(out)
 
 
+# --- upscale ------------------------------------------------------------------------------------------------
+
+PAD = 16
+MIN_SIZE = 32       # smaller ones are flat colours, gradients and particles
+UPSCALE_SKIP = {"terrainlight", "rain03"}   # a light map; a weather sprite drawn at its pixel size
+
+
+def upscale_sources(folder):
+    """name -> path of the textures worth upscaling."""
+    found = {}
+    for file in sorted(os.listdir(folder)):
+        name, ext = os.path.splitext(file)
+        if ext.lower() in (".ozj", ".ozt"):
+            found.setdefault(name.lower(), []).append((name, os.path.join(folder, file)))
+    # The client finds a remaster by name without extension: x.OZJ next to x.OZT cannot be told apart.
+    # ponytail: those keep their original texture; put the extension in RemasterKey if they matter.
+    return {files[0][0]: files[0][1] for key, files in found.items() if len(files) == 1 and key not in UPSCALE_SKIP}
+
+
+def repeats(pixels, axis):
+    """True when the opposite edges continue each other, i.e. the texture tiles along the axis."""
+    a = np.moveaxis(pixels.astype(np.float32), axis, 0)
+    seam = np.abs(a[0] - a[-1]).mean()
+    inside = np.abs(np.diff(a, axis=0)).mean()
+    return seam <= inside * 1.5 + 2
+
+
+def cmd_upscale(args):
+    binary = shutil.which(args.realesrgan)
+    if not binary:
+        sys.exit(f"{args.realesrgan} not found, pass --realesrgan <path>")
+    only = {n.lower() for n in args.only.split(",")} if args.only else None
+    out_dir = os.path.join(OUT_ROOT, args.folder)
+    os.makedirs(out_dir, exist_ok=True)
+    done = {os.path.splitext(f)[0].lower() for f in os.listdir(out_dir)}
+    with tempfile.TemporaryDirectory() as tmp:
+        source, target = os.path.join(tmp, "in"), os.path.join(tmp, "out")
+        os.makedirs(source)
+        os.makedirs(target)
+        images = {}
+        for name, path in upscale_sources(os.path.join(args.data, args.folder)).items():
+            if (only and name.lower() not in only) or (name.lower() in done and not args.force):
+                continue
+            image = decode(path)[0]
+            if min(image.size) < MIN_SIZE:
+                continue
+            rgb = np.asarray(image.convert("RGB"))
+            wrap = [repeats(rgb, 0), repeats(rgb, 1)]
+            # Surroundings for the edge pixels: the other side of a tiling texture, else the edge itself.
+            padded = rgb
+            for axis in (0, 1):
+                pad = [(0, 0)] * 3
+                pad[axis] = (PAD, PAD)
+                padded = np.pad(padded, pad, mode="wrap" if wrap[axis] else "edge")
+            Image.fromarray(padded).save(os.path.join(source, name + ".png"))
+            images[name] = (image, all(wrap))
+        if not images:
+            print("nothing to do")
+            return
+        subprocess.run([binary, "-i", source, "-o", target, "-n", "realesrgan-x4plus", "-s", "4", "-f", "png",
+                        "-m", os.path.join(os.path.dirname(os.path.realpath(binary)), "models")],
+                       check=True, stderr=subprocess.DEVNULL)
+        for name, (image, tiles) in images.items():
+            size = (image.width * 4, image.height * 4)
+            big = Image.open(os.path.join(target, name + ".png")).convert("RGB")
+            big = np.asarray(big.crop((PAD * 4, PAD * 4, PAD * 4 + size[0], PAD * 4 + size[1])), dtype=np.float32)
+            base = np.asarray(image.convert("RGB").resize(size, Image.BICUBIC), dtype=np.float32)
+            # Broad colour of the original, plus a part of its own grain: the network paints fine noise away.
+            result = big - blur(big, 8, tiles) + blur(base, 8, tiles)
+            result += (base - blur(base, 3, tiles)) * args.grain
+            result = np.clip(result, 0, 255).astype(np.uint8)
+            if image.mode == "RGBA":
+                alpha = np.asarray(image.split()[3].resize(size, Image.BICUBIC))
+                result = np.dstack([result, alpha])
+            Image.fromarray(result).save(os.path.join(out_dir, name + ".webp"), "WEBP", quality=args.quality,
+                                         method=6, alpha_quality=100, exact=True)
+            record_size(args.folder, name, image.size)
+            print(f"{name}: {image.size[0]}x{image.size[1]} -> {size[0]}x{size[1]}{' tiling' if tiles else ''}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -318,8 +404,17 @@ def main():
         if command == "blend":
             p.add_argument("--detail", type=float, default=0.9)
             p.add_argument("--depth", type=float, default=0.35)
+    p = sub.add_parser("upscale")
+    p.add_argument("data")
+    p.add_argument("folder")
+    p.add_argument("--only")
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--realesrgan", default="realesrgan-ncnn-vulkan")
+    p.add_argument("--grain", type=float, default=0.25)
+    p.add_argument("--quality", type=int, default=88)
     args = parser.parse_args()
-    {"extract": cmd_extract, "generate": cmd_generate, "blend": cmd_blend, "sheet": cmd_sheet}[args.command](args)
+    {"extract": cmd_extract, "generate": cmd_generate, "blend": cmd_blend, "sheet": cmd_sheet,
+     "upscale": cmd_upscale}[args.command](args)
 
 
 if __name__ == "__main__":

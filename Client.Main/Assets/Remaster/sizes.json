@@ -1,6 +1,38 @@
 {
+ "Object1/Butterfly": [
+  32,
+  32
+ ],
+ "Object1/TileGround03": [
+  128,
+  128
+ ],
+ "Object1/Tree_a": [
+  128,
+  128
+ ],
+ "Object1/angel_stone_statue": [
+  128,
+  128
+ ],
+ "Object1/badge_02": [
+  32,
+  64
+ ],
  "Object1/badge_03": [
   64,
+  64
+ ],
+ "Object1/bigwolf": [
+  128,
+  128
+ ],
+ "Object1/bigwolffur": [
+  32,
+  32
+ ],
+ "Object1/bird": [
+  32,
   64
  ],
  "Object1/bookshelf": [
@@ -35,9 +67,65 @@
   32,
   32
  ],
+ "Object1/copra_gate": [
+  128,
+  128
+ ],
  "Object1/desk_big": [
   128,
   128
+ ],
+ "Object1/drum": [
+  128,
+  128
+ ],
+ "Object1/fire_01": [
+  32,
+  32
+ ],
+ "Object1/fire_02": [
+  32,
+  32
+ ],
+ "Object1/fish": [
+  64,
+  32
+ ],
+ "Object1/grass_01": [
+  32,
+  64
+ ],
+ "Object1/grave_01": [
+  128,
+  128
+ ],
+ "Object1/grave_02": [
+  128,
+  128
+ ],
+ "Object1/herochair1": [
+  128,
+  128
+ ],
+ "Object1/herochair2": [
+  64,
+  64
+ ],
+ "Object1/herochair3": [
+  128,
+  128
+ ],
+ "Object1/horse_drawn_01": [
+  256,
+  256
+ ],
+ "Object1/horse_drawn_02": [
+  32,
+  32
+ ],
+ "Object1/horse_drawn_03": [
+  64,
+  64
  ],
  "Object1/jar_01": [
   128,
@@ -46,6 +134,38 @@
  "Object1/joint": [
   32,
   32
+ ],
+ "Object1/light": [
+  64,
+  64
+ ],
+ "Object1/light2": [
+  32,
+  32
+ ],
+ "Object1/light3": [
+  32,
+  32
+ ],
+ "Object1/merchant_moster_a01": [
+  256,
+  128
+ ],
+ "Object1/merchant_moster_a02": [
+  64,
+  64
+ ],
+ "Object1/merchant_moster_b01": [
+  128,
+  128
+ ],
+ "Object1/mushroom": [
+  32,
+  32
+ ],
+ "Object1/notice": [
+  64,
+  64
  ],
  "Object1/plate": [
   32,
@@ -71,6 +191,26 @@
   128,
   128
  ],
+ "Object1/ship01": [
+  128,
+  128
+ ],
+ "Object1/ship03": [
+  64,
+  64
+ ],
+ "Object1/ship04": [
+  64,
+  64
+ ],
+ "Object1/signboard": [
+  64,
+  32
+ ],
+ "Object1/steel": [
+  32,
+  32
+ ],
  "Object1/steel_barred_a": [
   64,
   128
@@ -91,9 +231,21 @@
   128,
   128
  ],
+ "Object1/stone_statue01": [
+  128,
+  128
+ ],
  "Object1/stone_statue02": [
   64,
   128
+ ],
+ "Object1/streetlight": [
+  64,
+  128
+ ],
+ "Object1/streetlight_brightness2": [
+  32,
+  32
  ],
  "Object1/tile_01": [
   64,
@@ -107,13 +259,37 @@
   64,
   64
  ],
+ "Object1/tile_house01": [
+  128,
+  128
+ ],
+ "Object1/tile_space01": [
+  32,
+  32
+ ],
+ "Object1/tile_ston01": [
+  128,
+  128
+ ],
  "Object1/tile_ston04": [
+  128,
+  128
+ ],
+ "Object1/tile_ston05": [
   128,
   128
  ],
  "Object1/tile_ston06": [
   128,
   128
+ ],
+ "Object1/tile_ston07": [
+  128,
+  128
+ ],
+ "Object1/tile_windows01": [
+  64,
+  64
  ],
  "Object1/tile_wood01": [
   128,
@@ -127,6 +303,50 @@
   128,
   128
  ],
+ "Object1/tombstone": [
+  128,
+  128
+ ],
+ "Object1/tombstone_big": [
+  128,
+  128
+ ],
+ "Object1/treasure_chest": [
+  128,
+  128
+ ],
+ "Object1/tree": [
+  128,
+  128
+ ],
+ "Object1/tree_03": [
+  128,
+  64
+ ],
+ "Object1/tree_05": [
+  64,
+  64
+ ],
+ "Object1/tree_06": [
+  128,
+  128
+ ],
+ "Object1/tree_07": [
+  32,
+  32
+ ],
+ "Object1/tree_08": [
+  32,
+  32
+ ],
+ "Object1/tree_09": [
+  32,
+  64
+ ],
+ "Object1/tub": [
+  128,
+  64
+ ],
  "Object1/well": [
   128,
   128
@@ -134,6 +354,582 @@
  "Object1/winecup": [
   32,
   32
+ ],
+ "Object3/Javelins03": [
+  32,
+  32
+ ],
+ "Object3/art": [
+  128,
+  64
+ ],
+ "Object3/aurora": [
+  128,
+  128
+ ],
+ "Object3/badge_01": [
+  64,
+  64
+ ],
+ "Object3/badge_02": [
+  64,
+  64
+ ],
+ "Object3/badge_03": [
+  64,
+  64
+ ],
+ "Object3/blockhead": [
+  64,
+  32
+ ],
+ "Object3/books": [
+  32,
+  32
+ ],
+ "Object3/bookshelf": [
+  128,
+  128
+ ],
+ "Object3/boots_11": [
+  64,
+  64
+ ],
+ "Object3/bottle": [
+  32,
+  32
+ ],
+ "Object3/candle": [
+  32,
+  32
+ ],
+ "Object3/chair": [
+  64,
+  64
+ ],
+ "Object3/chair2": [
+  32,
+  32
+ ],
+ "Object3/cho_wedding_01": [
+  256,
+  128
+ ],
+ "Object3/cho_wedding_01_a": [
+  64,
+  64
+ ],
+ "Object3/cho_wedding_02": [
+  256,
+  256
+ ],
+ "Object3/cho_wedding_03": [
+  128,
+  128
+ ],
+ "Object3/cho_wedding_04": [
+  128,
+  128
+ ],
+ "Object3/cho_wedding_05": [
+  128,
+  128
+ ],
+ "Object3/cho_wedding_06": [
+  128,
+  128
+ ],
+ "Object3/cho_wedding_07": [
+  64,
+  64
+ ],
+ "Object3/deer": [
+  128,
+  128
+ ],
+ "Object3/desk": [
+  128,
+  128
+ ],
+ "Object3/desk_big": [
+  128,
+  128
+ ],
+ "Object3/devgate1": [
+  256,
+  256
+ ],
+ "Object3/devgateice": [
+  256,
+  256
+ ],
+ "Object3/devgateice_R": [
+  128,
+  128
+ ],
+ "Object3/dog_g99": [
+  128,
+  128
+ ],
+ "Object3/dog_g991": [
+  128,
+  128
+ ],
+ "Object3/drum": [
+  128,
+  128
+ ],
+ "Object3/drum2": [
+  128,
+  64
+ ],
+ "Object3/drums": [
+  128,
+  128
+ ],
+ "Object3/fire_01": [
+  64,
+  64
+ ],
+ "Object3/fire_02": [
+  32,
+  32
+ ],
+ "Object3/fireplace": [
+  64,
+  64
+ ],
+ "Object3/fireplace_down": [
+  128,
+  128
+ ],
+ "Object3/giftbox_blue": [
+  128,
+  128
+ ],
+ "Object3/giftbox_green": [
+  128,
+  128
+ ],
+ "Object3/giftbox_red": [
+  128,
+  128
+ ],
+ "Object3/gloves_11": [
+  64,
+  64
+ ],
+ "Object3/gold": [
+  64,
+  64
+ ],
+ "Object3/guard_hair": [
+  32,
+  32
+ ],
+ "Object3/han_ax1": [
+  32,
+  32
+ ],
+ "Object3/han_ax2": [
+  128,
+  64
+ ],
+ "Object3/han_ctreeax2": [
+  64,
+  64
+ ],
+ "Object3/han_ctreeax4": [
+  128,
+  128
+ ],
+ "Object3/han_misle": [
+  128,
+  128
+ ],
+ "Object3/han_mistl2": [
+  128,
+  64
+ ],
+ "Object3/han_xtree": [
+  256,
+  256
+ ],
+ "Object3/head_11": [
+  64,
+  64
+ ],
+ "Object3/house_stone_out": [
+  128,
+  128
+ ],
+ "Object3/hsGatelight_R": [
+  128,
+  128
+ ],
+ "Object3/hs_GateA": [
+  256,
+  256
+ ],
+ "Object3/hs_GateC": [
+  128,
+  128
+ ],
+ "Object3/hs_GateD": [
+  128,
+  128
+ ],
+ "Object3/hs_GateE": [
+  64,
+  128
+ ],
+ "Object3/hs_Gaterope": [
+  64,
+  32
+ ],
+ "Object3/hs_whitecartC": [
+  64,
+  64
+ ],
+ "Object3/hs_whitecarta": [
+  128,
+  128
+ ],
+ "Object3/hs_whitecartb": [
+  64,
+  64
+ ],
+ "Object3/ice": [
+  128,
+  128
+ ],
+ "Object3/ice01": [
+  128,
+  128
+ ],
+ "Object3/ice_block01": [
+  256,
+  256
+ ],
+ "Object3/ice_block07": [
+  256,
+  256
+ ],
+ "Object3/knifestone": [
+  128,
+  64
+ ],
+ "Object3/leaf": [
+  64,
+  64
+ ],
+ "Object3/light": [
+  64,
+  64
+ ],
+ "Object3/light2": [
+  32,
+  32
+ ],
+ "Object3/light3": [
+  32,
+  32
+ ],
+ "Object3/lower_11": [
+  128,
+  128
+ ],
+ "Object3/man": [
+  128,
+  128
+ ],
+ "Object3/plate": [
+  64,
+  64
+ ],
+ "Object3/plate2": [
+  64,
+  64
+ ],
+ "Object3/pot": [
+  32,
+  32
+ ],
+ "Object3/pot2": [
+  32,
+  32
+ ],
+ "Object3/pot3": [
+  32,
+  32
+ ],
+ "Object3/sd_minecart02": [
+  64,
+  64
+ ],
+ "Object3/sd_nickrock03": [
+  256,
+  256
+ ],
+ "Object3/sd_nickrock04": [
+  256,
+  256
+ ],
+ "Object3/shield02": [
+  64,
+  64
+ ],
+ "Object3/shield03": [
+  64,
+  64
+ ],
+ "Object3/show_ston01": [
+  128,
+  128
+ ],
+ "Object3/snotice": [
+  64,
+  64
+ ],
+ "Object3/snotice02": [
+  64,
+  64
+ ],
+ "Object3/snotice03": [
+  64,
+  64
+ ],
+ "Object3/snow_ston": [
+  128,
+  128
+ ],
+ "Object3/snowmachine2": [
+  128,
+  128
+ ],
+ "Object3/ssignboard": [
+  64,
+  32
+ ],
+ "Object3/sston": [
+  128,
+  128
+ ],
+ "Object3/sword04": [
+  32,
+  32
+ ],
+ "Object3/sword08": [
+  128,
+  32
+ ],
+ "Object3/ti01": [
+  128,
+  128
+ ],
+ "Object3/ti02": [
+  128,
+  64
+ ],
+ "Object3/ti03": [
+  32,
+  32
+ ],
+ "Object3/ti05": [
+  128,
+  128
+ ],
+ "Object3/ti06": [
+  64,
+  64
+ ],
+ "Object3/tile_02": [
+  64,
+  64
+ ],
+ "Object3/tile_wood04": [
+  128,
+  128
+ ],
+ "Object3/titel_a03": [
+  128,
+  128
+ ],
+ "Object3/titel_a04": [
+  128,
+  128
+ ],
+ "Object3/titel_a05": [
+  128,
+  128
+ ],
+ "Object3/titel_a06": [
+  32,
+  128
+ ],
+ "Object3/titel_b01": [
+  32,
+  32
+ ],
+ "Object3/titel_b03": [
+  128,
+  128
+ ],
+ "Object3/titel_b04": [
+  128,
+  128
+ ],
+ "Object3/titel_b05": [
+  128,
+  128
+ ],
+ "Object3/titel_b06": [
+  128,
+  128
+ ],
+ "Object3/treasure_chest": [
+  64,
+  64
+ ],
+ "Object3/tree_03": [
+  128,
+  64
+ ],
+ "Object3/upper_11": [
+  128,
+  128
+ ],
+ "Object3/wall_door01": [
+  128,
+  128
+ ],
+ "Object3/wall_door02": [
+  64,
+  64
+ ],
+ "Object3/wall_door03": [
+  128,
+  128
+ ],
+ "Object3/winecup": [
+  32,
+  32
+ ],
+ "Object4/filling_up04": [
+  32,
+  32
+ ],
+ "Object4/filling_up05": [
+  32,
+  64
+ ],
+ "Object4/flower": [
+  64,
+  64
+ ],
+ "Object4/flower02": [
+  64,
+  64
+ ],
+ "Object4/flower03": [
+  64,
+  64
+ ],
+ "Object4/flower05": [
+  32,
+  32
+ ],
+ "Object4/flower10": [
+  32,
+  32
+ ],
+ "Object4/flower2": [
+  128,
+  128
+ ],
+ "Object4/flower3": [
+  32,
+  64
+ ],
+ "Object4/flower4": [
+  64,
+  64
+ ],
+ "Object4/flower5": [
+  64,
+  32
+ ],
+ "Object4/flower6": [
+  128,
+  128
+ ],
+ "Object4/flower7": [
+  128,
+  128
+ ],
+ "Object4/flower9": [
+  128,
+  128
+ ],
+ "Object4/htht01": [
+  256,
+  256
+ ],
+ "Object4/metal01": [
+  32,
+  32
+ ],
+ "Object4/ob3": [
+  128,
+  128
+ ],
+ "Object4/ston001": [
+  128,
+  128
+ ],
+ "Object4/treea00": [
+  128,
+  128
+ ],
+ "Object4/treea01": [
+  32,
+  64
+ ],
+ "Object4/treea02": [
+  128,
+  64
+ ],
+ "Object4/treea03": [
+  256,
+  128
+ ],
+ "Object4/wd": [
+  32,
+  128
+ ],
+ "Object4/wood001": [
+  256,
+  128
+ ],
+ "Object4/wood002": [
+  128,
+  128
+ ],
+ "Object4/wood01": [
+  128,
+  64
+ ],
+ "Object4/wood02": [
+  32,
+  32
+ ],
+ "Object4/wood03": [
+  128,
+  128
+ ],
+ "World1/TileGrass02": [
+  128,
+  128
  ],
  "World1/TileGround01": [
   256,
@@ -160,6 +956,94 @@
   256
  ],
  "World1/TileWood01": [
+  128,
+  128
+ ],
+ "World3/TileGrass01": [
+  256,
+  256
+ ],
+ "World3/TileGround01": [
+  256,
+  256
+ ],
+ "World3/TileGround02": [
+  128,
+  128
+ ],
+ "World3/TileGround03": [
+  128,
+  128
+ ],
+ "World3/TileRock01": [
+  256,
+  256
+ ],
+ "World3/TileRock02": [
+  128,
+  128
+ ],
+ "World3/TileRock03": [
+  128,
+  128
+ ],
+ "World3/TileRock04": [
+  128,
+  128
+ ],
+ "World3/TileRock05": [
+  256,
+  256
+ ],
+ "World3/TileRock06": [
+  128,
+  128
+ ],
+ "World3/TileRock07": [
+  256,
+  256
+ ],
+ "World3/TileWater01": [
+  256,
+  256
+ ],
+ "World3/TileWood01": [
+  128,
+  128
+ ],
+ "World4/TileGrass03": [
+  256,
+  128
+ ],
+ "World4/TileGround01": [
+  128,
+  128
+ ],
+ "World4/TileGround03": [
+  128,
+  128
+ ],
+ "World4/TileRock01": [
+  128,
+  128
+ ],
+ "World4/TileRock02": [
+  256,
+  256
+ ],
+ "World4/TileRock03": [
+  256,
+  256
+ ],
+ "World4/TileRock04": [
+  256,
+  256
+ ],
+ "World4/TileWater01": [
+  256,
+  256
+ ],
+ "World4/TileWood01": [
   128,
   128
  ]

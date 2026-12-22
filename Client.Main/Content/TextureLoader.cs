@@ -214,7 +214,9 @@ namespace Client.Main.Content
 
                 string fullPath = FindTexturePath(dataPath, ext);
                 TextureData data;
-                if (Constants.REMASTERED_TEXTURES &&
+                // Remasters are named without extension: only replace a file that exists in the requested format, or the
+                // ground tile TileGrass01.OZJ would also stand in for a grass sprite TileGrass01.ozt the map lacks.
+                if (Constants.REMASTERED_TEXTURES && fullPath != null &&
                     _remasterResources.Value.TryGetValue(RemasterKey(path), out string remaster))
                 {
                     using var stream = typeof(TextureLoader).Assembly.GetManifestResourceStream(remaster);

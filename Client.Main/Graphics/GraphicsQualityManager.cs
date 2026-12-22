@@ -222,7 +222,10 @@ namespace Client.Main.Graphics
                                 name.Contains("xe graphics") ||
                                 name.Contains("integrated");
 
-            bool isDiscrete = isNvidia || (isAmd && !isAmdIntegrated);
+            // Apple silicon ("Apple M2 Max") shares memory with the CPU but runs the High preset easily.
+            bool isAppleSilicon = name.Contains("apple m");
+
+            bool isDiscrete = isNvidia || isAppleSilicon || (isAmd && !isAmdIntegrated);
 
             return new GraphicsAdapterInfo(description, deviceName, vendorId, deviceId, isIntegrated, isDiscrete, isSoftware);
         }
