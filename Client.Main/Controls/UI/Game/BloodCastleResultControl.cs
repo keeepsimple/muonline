@@ -55,6 +55,7 @@ namespace Client.Main.Controls.UI.Game
         private ulong _experience;
         private int _zen;
         private int _score;
+        private (int Monsters, int Players)? _chaosCastleKills;
 
         private BloodCastleResultControl()
         {
@@ -131,9 +132,16 @@ namespace Client.Main.Controls.UI.Game
             _experience = experience;
             _zen = zen;
             _score = score;
+            _chaosCastleKills = null;
             InvalidateStaticSurface();
             Visible = true;
             BringToFront();
+        }
+
+        public void ShowChaosCastleResult(bool success, ulong experience, int monsterKills, int playerKills)
+        {
+            ShowResult(success, experience, 0, 0);
+            _chaosCastleKills = (monsterKills, playerKills);
         }
 
         public void CloseWindow()
@@ -195,7 +203,7 @@ namespace Client.Main.Controls.UI.Game
             float y = rect.Y + 20;
 
             // Title
-            string title = "BLOOD CASTLE RESULT";
+            string title = _chaosCastleKills == null ? "BLOOD CASTLE RESULT" : "CHAOS CASTLE RESULT";
             Vector2 titleSize = _font.MeasureString(title) * FONT_SCALE_TITLE;
             float titleX = rect.X + (rect.Width - titleSize.X) / 2f;
             DrawTextWithShadow(sb, _font, title, titleX, y, FONT_SCALE_TITLE, Theme.TextWhite);
@@ -204,7 +212,9 @@ namespace Client.Main.Controls.UI.Game
             // Success/Failure message
             Color resultColor = _success ? Theme.Success : Theme.Failure;
             string line1 = _success ? "Mission Complete!" : "Mission Failed!";
-            string line2 = _success ? "You have successfully protected the Saint." : "The Saint has been slain.";
+            string line2 = _chaosCastleKills != null
+                ? (_success ? "You are the last one standing." : "You did not survive the Chaos Castle.")
+                : (_success ? "You have successfully protected the Saint." : "The Saint has been slain.");
 
             Vector2 line1Size = _font.MeasureString(line1) * FONT_SCALE_BODY;
             float line1X = rect.X + (rect.Width - line1Size.X) / 2f;
@@ -224,7 +234,7 @@ namespace Client.Main.Controls.UI.Game
             y += expSize.Y + 10;
 
             // Zen (only on success)
-            if (_success)
+            if (_success && _chaosCastleKills == null)
             {
                 string zenText = $"Zen Gained: {_zen:N0}";
                 Vector2 zenSize = _font.MeasureString(zenText) * FONT_SCALE_BODY;
@@ -234,7 +244,9 @@ namespace Client.Main.Controls.UI.Game
             }
 
             // Score
-            string scoreText = $"Score: {_score:N0}";
+            string scoreText = _chaosCastleKills is { } kills
+                ? $"Monsters killed: {kills.Monsters:N0}   Players killed: {kills.Players:N0}"
+                : $"Score: {_score:N0}";
             Vector2 scoreSize = _font.MeasureString(scoreText) * FONT_SCALE_BODY;
             float scoreX = rect.X + (rect.Width - scoreSize.X) / 2f;
             DrawTextWithShadow(sb, _font, scoreText, scoreX, y, FONT_SCALE_BODY, Theme.ScoreColor);

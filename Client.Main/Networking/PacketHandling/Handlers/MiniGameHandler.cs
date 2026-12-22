@@ -120,7 +120,7 @@ namespace Client.Main.Networking.PacketHandling.Handlers
         }
 
         /// <summary>
-        /// 0x93: BloodCastleScore (Type 0xFF, 29 bytes) or MiniGameScoreTable (Devil Square / Chaos Castle ranking).
+        /// 0x93: BloodCastleScore (Type 0xFF, 29 bytes), ChaosCastleScore (Type 0xFE, 29 bytes) or MiniGameScoreTable (Devil Square ranking).
         /// </summary>
         [PacketHandler(0x93, PacketRouter.NoSubCode)]
         public Task HandleScoreAsync(Memory<byte> packet)
@@ -134,12 +134,26 @@ namespace Client.Main.Networking.PacketHandling.Handlers
                 uint score = BinaryPrimitives.ReadUInt32LittleEndian(span[17..]);
                 uint exp = BinaryPrimitives.ReadUInt32LittleEndian(span[21..]);
                 uint zen = BinaryPrimitives.ReadUInt32LittleEndian(span[25..]);
-                // Blood Castle and Chaos Castle (OpenMU IBloodCastleScoreTableViewPlugin) use this layout.
                 _logger.LogInformation("Event score (0x93): success {Success}, score {Score}, exp {Exp}, zen {Zen}.", success, score, exp, zen);
                 MuGame.ScheduleOnMainThread(() =>
                 {
                     BloodCastleResultControl.Instance?.ShowResult(success, exp, (int)zen, (int)score);
                     // One-shot result track; the castle maps have no map music, the warp out restores the next map's.
+                    SoundController.Instance.PlayBackgroundMusic(success ? "Music/victory.mp3" : "Music/lose.mp3", loop: false);
+                });
+                return Task.CompletedTask;
+            }
+
+            if (span[4] == 0xFE && span.Length >= 29)
+            {
+                bool success = span[3] != 0;
+                uint monsterKills = BinaryPrimitives.ReadUInt32LittleEndian(span[17..]);
+                uint exp = BinaryPrimitives.ReadUInt32LittleEndian(span[21..]);
+                uint playerKills = BinaryPrimitives.ReadUInt32LittleEndian(span[25..]);
+                _logger.LogInformation("Chaos Castle score (0x93): success {Success}, monsters {Monsters}, players {Players}, exp {Exp}.", success, monsterKills, playerKills, exp);
+                MuGame.ScheduleOnMainThread(() =>
+                {
+                    BloodCastleResultControl.Instance?.ShowChaosCastleResult(success, exp, (int)monsterKills, (int)playerKills);
                     SoundController.Instance.PlayBackgroundMusic(success ? "Music/victory.mp3" : "Music/lose.mp3", loop: false);
                 });
                 return Task.CompletedTask;
