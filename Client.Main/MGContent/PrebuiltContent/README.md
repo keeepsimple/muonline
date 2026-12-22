@@ -30,14 +30,19 @@ Expected files in `DesktopGL/Content`:
 
 - `AlphaRGB.xnb`
 - `Arial.xnb`
+- `ArialSmall.xnb`
+- `ArialUi9.xnb` … `ArialUi42.xnb`
 - `Background.xnb`
 - `Bubbles.xnb`
 - `DynamicLighting.xnb`
 - `FXAA.xnb`
 - `GammaCorrection.xnb`
-- `Grass.xnb`
+- `GrassShadow.xnb`
+- `HudOrb.xnb`
 - `ItemMaterial.xnb`
 - `MonsterMaterial.xnb`
 - `NotoKR.xnb`
+- `SceneBloom.xnb`
+- `SceneWater.xnb`
 - `Shadow.xnb`
 - `WaterSplashParticle.xnb`
