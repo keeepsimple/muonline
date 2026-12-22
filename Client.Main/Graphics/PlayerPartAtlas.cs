@@ -13,7 +13,8 @@ namespace Client.Main.Graphics
     /// </summary>
     internal static class PlayerPartAtlas
     {
-        public const int PageSize = 2048;
+        // Remastered body textures are up to 512 px: 2048 would hold only a handful of players per page.
+        public static readonly int PageSize = OperatingSystem.IsAndroid() || OperatingSystem.IsIOS() ? 2048 : 4096;
         private const int MaxPages = 4;
         private const int MinCell = 16;
         private const int MaxTextureSize = 1024;

@@ -1,4 +1,6472 @@
 {
+ "Item/AHeroSpirit": [
+  128,
+  128
+ ],
+ "Item/AHeroSpiritUP": [
+  128,
+  128
+ ],
+ "Item/Absolute_Mace": [
+  128,
+  128
+ ],
+ "Item/AlacranLance": [
+  128,
+  128
+ ],
+ "Item/AlacranShield": [
+  128,
+  256
+ ],
+ "Item/AmbitionShield": [
+  256,
+  256
+ ],
+ "Item/Ancient_Stick": [
+  128,
+  128
+ ],
+ "Item/ArchangelusWeapon": [
+  256,
+  256
+ ],
+ "Item/Axes02": [
+  32,
+  32
+ ],
+ "Item/Axes03": [
+  32,
+  32
+ ],
+ "Item/Axes04": [
+  64,
+  64
+ ],
+ "Item/Axes05": [
+  64,
+  64
+ ],
+ "Item/Axes07": [
+  64,
+  64
+ ],
+ "Item/Axes08": [
+  64,
+  64
+ ],
+ "Item/Axes09": [
+  64,
+  64
+ ],
+ "Item/Axes10": [
+  64,
+  64
+ ],
+ "Item/BIllusionBead": [
+  128,
+  128
+ ],
+ "Item/BlueEyeAnvil": [
+  128,
+  128
+ ],
+ "Item/Blue_eyebow02": [
+  128,
+  128
+ ],
+ "Item/BookPiece": [
+  64,
+  64
+ ],
+ "Item/Book_of_Neil": [
+  64,
+  64
+ ],
+ "Item/Book_of_Rargle": [
+  64,
+  64
+ ],
+ "Item/Book_of_Sahamutt": [
+  64,
+  64
+ ],
+ "Item/CGshield_a": [
+  128,
+  128
+ ],
+ "Item/ChangeCharmGreen": [
+  64,
+  64
+ ],
+ "Item/ChangeCharmMagenta": [
+  64,
+  64
+ ],
+ "Item/ChangeCharmRed": [
+  64,
+  64
+ ],
+ "Item/ChangeCharmYellow": [
+  64,
+  64
+ ],
+ "Item/ConmocionLance": [
+  128,
+  128
+ ],
+ "Item/Cove_bow": [
+  32,
+  32
+ ],
+ "Item/Cove_spear": [
+  32,
+  32
+ ],
+ "Item/CrazyWind": [
+  256,
+  256
+ ],
+ "Item/Curemark": [
+  64,
+  64
+ ],
+ "Item/DMhorn": [
+  128,
+  128
+ ],
+ "Item/DarkLordRobe": [
+  128,
+  256
+ ],
+ "Item/DarkPhoenixBz": [
+  128,
+  128
+ ],
+ "Item/DeathKingBone": [
+  128,
+  128
+ ],
+ "Item/DefenseMedicine": [
+  64,
+  64
+ ],
+ "Item/Deye": [
+  64,
+  64
+ ],
+ "Item/Deyebody": [
+  128,
+  128
+ ],
+ "Item/Drax": [
+  64,
+  128
+ ],
+ "Item/Drax_N": [
+  32,
+  64
+ ],
+ "Item/Drax_R": [
+  32,
+  32
+ ],
+ "Item/Dstic": [
+  64,
+  128
+ ],
+ "Item/EPotionB": [
+  64,
+  64
+ ],
+ "Item/EPotionR": [
+  64,
+  64
+ ],
+ "Item/ESDPotion": [
+  128,
+  128
+ ],
+ "Item/EXPpotion_blue": [
+  64,
+  128
+ ],
+ "Item/EXPpotion_red": [
+  64,
+  128
+ ],
+ "Item/EXPscroll": [
+  128,
+  128
+ ],
+ "Item/EXbond": [
+  256,
+  256
+ ],
+ "Item/EXbondJewel": [
+  32,
+  32
+ ],
+ "Item/Earring5th": [
+  64,
+  64
+ ],
+ "Item/Earring5th_ML": [
+  32,
+  32
+ ],
+ "Item/Earring5th_MR": [
+  32,
+  32
+ ],
+ "Item/Earring6th_L": [
+  128,
+  128
+ ],
+ "Item/Earring6th_ML": [
+  32,
+  32
+ ],
+ "Item/Earring7th": [
+  128,
+  128
+ ],
+ "Item/Earring7th_red": [
+  64,
+  64
+ ],
+ "Item/Ebow4": [
+  64,
+  128
+ ],
+ "Item/Elixir": [
+  128,
+  128
+ ],
+ "Item/ElixirPiece": [
+  128,
+  128
+ ],
+ "Item/Estic": [
+  32,
+  64
+ ],
+ "Item/Estic2": [
+  32,
+  32
+ ],
+ "Item/Estic2_R": [
+  32,
+  32
+ ],
+ "Item/ExtremeErthel": [
+  128,
+  128
+ ],
+ "Item/FRpotionA": [
+  64,
+  64
+ ],
+ "Item/FRpotionC": [
+  64,
+  64
+ ],
+ "Item/FRpotionD": [
+  64,
+  64
+ ],
+ "Item/FlawSealArmor": [
+  64,
+  64
+ ],
+ "Item/FlawSealBoot": [
+  64,
+  64
+ ],
+ "Item/FlawSealGlove": [
+  64,
+  64
+ ],
+ "Item/FlawSealHelm": [
+  64,
+  64
+ ],
+ "Item/FlawSealPant": [
+  64,
+  64
+ ],
+ "Item/FlawSealPiece": [
+  64,
+  64
+ ],
+ "Item/GBctA": [
+  128,
+  128
+ ],
+ "Item/GBcticemap": [
+  64,
+  64
+ ],
+ "Item/GBnotA": [
+  128,
+  128
+ ],
+ "Item/GBnotB": [
+  128,
+  128
+ ],
+ "Item/GDshield_a": [
+  128,
+  128
+ ],
+ "Item/GDshield_b": [
+  128,
+  128
+ ],
+ "Item/GL380LanceA": [
+  128,
+  256
+ ],
+ "Item/GL380shieldA": [
+  128,
+  256
+ ],
+ "Item/GarudaFeather": [
+  128,
+  128
+ ],
+ "Item/GarudaFlame": [
+  64,
+  64
+ ],
+ "Item/Gogi": [
+  64,
+  64
+ ],
+ "Item/GuarCapsule": [
+  64,
+  64
+ ],
+ "Item/GuardRing": [
+  64,
+  64
+ ],
+ "Item/GuardianSTP": [
+  64,
+  64
+ ],
+ "Item/GuardianSTS": [
+  64,
+  64
+ ],
+ "Item/Gunmanw01": [
+  128,
+  128
+ ],
+ "Item/HawkStatue": [
+  128,
+  128
+ ],
+ "Item/HawkStatueB": [
+  64,
+  64
+ ],
+ "Item/HighRefineStone": [
+  64,
+  64
+ ],
+ "Item/IllusionBead_blue": [
+  128,
+  128
+ ],
+ "Item/IllusionBead_cyan": [
+  128,
+  128
+ ],
+ "Item/IllusionBead_green": [
+  128,
+  128
+ ],
+ "Item/IllusionBead_pink": [
+  128,
+  128
+ ],
+ "Item/IllusionBead_violet": [
+  128,
+  128
+ ],
+ "Item/Item762_Sword": [
+  256,
+  256
+ ],
+ "Item/ItemBoxKey_gold": [
+  128,
+  128
+ ],
+ "Item/ItemBoxKey_silver": [
+  128,
+  128
+ ],
+ "Item/James_anvil": [
+  128,
+  128
+ ],
+ "Item/Jamesanvil_6master": [
+  128,
+  128
+ ],
+ "Item/Javelins01": [
+  32,
+  32
+ ],
+ "Item/Javelins03": [
+  32,
+  32
+ ],
+ "Item/Javelins04": [
+  32,
+  32
+ ],
+ "Item/Javelins05": [
+  128,
+  32
+ ],
+ "Item/Ksword": [
+  64,
+  128
+ ],
+ "Item/Ktext": [
+  64,
+  64
+ ],
+ "Item/LifeMedicine": [
+  64,
+  64
+ ],
+ "Item/LowRefineStone": [
+  64,
+  64
+ ],
+ "Item/MDHsword1a": [
+  32,
+  128
+ ],
+ "Item/MDHsword4b": [
+  64,
+  128
+ ],
+ "Item/MDfur": [
+  128,
+  128
+ ],
+ "Item/MMsS": [
+  32,
+  32
+ ],
+ "Item/MMsS2": [
+  64,
+  32
+ ],
+ "Item/MMsS_r": [
+  32,
+  64
+ ],
+ "Item/MMsSs_r": [
+  64,
+  64
+ ],
+ "Item/MagicCloth": [
+  64,
+  64
+ ],
+ "Item/ManaMedicine": [
+  64,
+  64
+ ],
+ "Item/Mastery_Stick6": [
+  128,
+  128
+ ],
+ "Item/Masteryshild_dk02": [
+  128,
+  128
+ ],
+ "Item/Masteryshild_dk03": [
+  128,
+  128
+ ],
+ "Item/Mbag": [
+  128,
+  128
+ ],
+ "Item/MiracleStaff": [
+  256,
+  256
+ ],
+ "Item/Msword": [
+  128,
+  256
+ ],
+ "Item/NCcape": [
+  128,
+  256
+ ],
+ "Item/NDW": [
+  128,
+  64
+ ],
+ "Item/NDW_R": [
+  128,
+  64
+ ],
+ "Item/NEWWW": [
+  128,
+  64
+ ],
+ "Item/NEWW_R": [
+  128,
+  64
+ ],
+ "Item/NewingEl": [
+  128,
+  128
+ ],
+ "Item/NobleErthel": [
+  128,
+  128
+ ],
+ "Item/PBshield_a": [
+  64,
+  128
+ ],
+ "Item/PBshield_b": [
+  64,
+  128
+ ],
+ "Item/PandaPet": [
+  256,
+  256
+ ],
+ "Item/PentaCintamani": [
+  64,
+  64
+ ],
+ "Item/PeriodRingBlue": [
+  64,
+  64
+ ],
+ "Item/PeriodRingRed": [
+  64,
+  64
+ ],
+ "Item/PeriodRingViolet": [
+  64,
+  64
+ ],
+ "Item/PeriodRingYellow": [
+  64,
+  64
+ ],
+ "Item/PetEgg": [
+  64,
+  64
+ ],
+ "Item/PhoenixSoul": [
+  256,
+  256
+ ],
+ "Item/PlumaLance": [
+  128,
+  128
+ ],
+ "Item/PlumaShield": [
+  128,
+  128
+ ],
+ "Item/Polearms02": [
+  64,
+  64
+ ],
+ "Item/Polearms03": [
+  64,
+  64
+ ],
+ "Item/Polearms04": [
+  128,
+  32
+ ],
+ "Item/Polearms05": [
+  64,
+  64
+ ],
+ "Item/PoundingBall_red": [
+  64,
+  64
+ ],
+ "Item/PowerMedicine": [
+  64,
+  64
+ ],
+ "Item/PrickleLance": [
+  128,
+  128
+ ],
+ "Item/ProGuardRing": [
+  64,
+  64
+ ],
+ "Item/RageErthel": [
+  128,
+  128
+ ],
+ "Item/RapideLance": [
+  256,
+  128
+ ],
+ "Item/RedDragonT": [
+  128,
+  128
+ ],
+ "Item/ResuPiece": [
+  64,
+  64
+ ],
+ "Item/SMshield_a": [
+  128,
+  128
+ ],
+ "Item/SheepStatue": [
+  128,
+  128
+ ],
+ "Item/SheepStatueB": [
+  64,
+  64
+ ],
+ "Item/SkeletonRing": [
+  128,
+  128
+ ],
+ "Item/SoulTranslatorL1": [
+  64,
+  64
+ ],
+ "Item/SoulTranslatorL2": [
+  64,
+  64
+ ],
+ "Item/SoulTranslatorL3": [
+  64,
+  64
+ ],
+ "Item/SoulTranslatorL4": [
+  64,
+  64
+ ],
+ "Item/SoulTranslatorL5": [
+  64,
+  64
+ ],
+ "Item/SpaceCloth": [
+  64,
+  64
+ ],
+ "Item/SpecialPetEgg": [
+  64,
+  64
+ ],
+ "Item/SpecialPotion": [
+  32,
+  64
+ ],
+ "Item/SpecialPotion2": [
+  32,
+  64
+ ],
+ "Item/SpeedMedicine": [
+  64,
+  64
+ ],
+ "Item/SpellMedicine": [
+  64,
+  64
+ ],
+ "Item/SpiritDust": [
+  128,
+  128
+ ],
+ "Item/SpiritMap": [
+  128,
+  128
+ ],
+ "Item/SpiritMapPiece": [
+  128,
+  128
+ ],
+ "Item/Statue": [
+  64,
+  128
+ ],
+ "Item/StonePet": [
+  256,
+  256
+ ],
+ "Item/Stormblitz_Stick": [
+  128,
+  128
+ ],
+ "Item/StrengamuletBlue": [
+  64,
+  64
+ ],
+ "Item/Sumbk": [
+  64,
+  64
+ ],
+ "Item/Swordeff_mono": [
+  64,
+  64
+ ],
+ "Item/TIstamp": [
+  128,
+  128
+ ],
+ "Item/Thunder01": [
+  64,
+  64
+ ],
+ "Item/VisLance": [
+  128,
+  128
+ ],
+ "Item/Yigye1Book": [
+  64,
+  64
+ ],
+ "Item/Yigye2Book": [
+  64,
+  64
+ ],
+ "Item/Yigye3Book": [
+  64,
+  64
+ ],
+ "Item/Yigye4Book": [
+  64,
+  64
+ ],
+ "Item/Yigye5Book": [
+  64,
+  64
+ ],
+ "Item/a9": [
+  32,
+  64
+ ],
+ "Item/aa": [
+  256,
+  64
+ ],
+ "Item/absolute02_sword": [
+  128,
+  128
+ ],
+ "Item/af": [
+  64,
+  128
+ ],
+ "Item/agnecklace": [
+  32,
+  32
+ ],
+ "Item/alicewing4da": [
+  128,
+  128
+ ],
+ "Item/alicewing4db": [
+  256,
+  256
+ ],
+ "Item/alicewing_01": [
+  128,
+  128
+ ],
+ "Item/alicewing_02body": [
+  128,
+  128
+ ],
+ "Item/alicewing_02cover": [
+  64,
+  64
+ ],
+ "Item/alicewing_03body": [
+  128,
+  128
+ ],
+ "Item/alicewing_03cover": [
+  64,
+  64
+ ],
+ "Item/alicewing_leather": [
+  32,
+  32
+ ],
+ "Item/angel_wing": [
+  128,
+  128
+ ],
+ "Item/angelscroll01": [
+  64,
+  64
+ ],
+ "Item/apocalypse_lance": [
+  128,
+  128
+ ],
+ "Item/bb": [
+  64,
+  32
+ ],
+ "Item/bksword": [
+  256,
+  64
+ ],
+ "Item/blade01": [
+  128,
+  128
+ ],
+ "Item/blade02": [
+  128,
+  128
+ ],
+ "Item/blast_r": [
+  64,
+  64
+ ],
+ "Item/blastbreak": [
+  128,
+  128
+ ],
+ "Item/bloodangel_bow": [
+  128,
+  256
+ ],
+ "Item/bloodangellance01": [
+  256,
+  256
+ ],
+ "Item/bloodangelstaff01": [
+  128,
+  128
+ ],
+ "Item/bloodangelstick01": [
+  128,
+  128
+ ],
+ "Item/blue_eye_ws": [
+  128,
+  128
+ ],
+ "Item/blur02_mono": [
+  64,
+  128
+ ],
+ "Item/blwind": [
+  32,
+  32
+ ],
+ "Item/bone02": [
+  64,
+  64
+ ],
+ "Item/book": [
+  64,
+  64
+ ],
+ "Item/booldangel_sapter": [
+  128,
+  256
+ ],
+ "Item/bottle": [
+  32,
+  32
+ ],
+ "Item/bow01": [
+  32,
+  32
+ ],
+ "Item/bow02": [
+  64,
+  64
+ ],
+ "Item/bow03": [
+  64,
+  64
+ ],
+ "Item/bow04": [
+  64,
+  64
+ ],
+ "Item/bow06": [
+  64,
+  64
+ ],
+ "Item/bow07": [
+  64,
+  128
+ ],
+ "Item/bow77": [
+  128,
+  64
+ ],
+ "Item/bowbox": [
+  64,
+  64
+ ],
+ "Item/box": [
+  32,
+  32
+ ],
+ "Item/bubsa": [
+  64,
+  128
+ ],
+ "Item/bujuck01": [
+  64,
+  64
+ ],
+ "Item/bujuck01_blue": [
+  64,
+  64
+ ],
+ "Item/cap": [
+  64,
+  64
+ ],
+ "Item/change": [
+  32,
+  64
+ ],
+ "Item/changeamulet01": [
+  128,
+  128
+ ],
+ "Item/cherrybox": [
+  64,
+  64
+ ],
+ "Item/chpetal": [
+  64,
+  64
+ ],
+ "Item/cobraset_wand_s": [
+  64,
+  128
+ ],
+ "Item/coin7": [
+  128,
+  128
+ ],
+ "Item/cokcangki": [
+  128,
+  128
+ ],
+ "Item/condols": [
+  64,
+  64
+ ],
+ "Item/condolswing": [
+  32,
+  64
+ ],
+ "Item/coulposion": [
+  64,
+  64
+ ],
+ "Item/cristal3cha_R": [
+  64,
+  64
+ ],
+ "Item/crossbow01": [
+  32,
+  32
+ ],
+ "Item/crossbow02": [
+  64,
+  64
+ ],
+ "Item/crossbow03": [
+  64,
+  64
+ ],
+ "Item/crossbow04": [
+  64,
+  64
+ ],
+ "Item/crossbow05": [
+  128,
+  64
+ ],
+ "Item/crossbow06_R": [
+  32,
+  64
+ ],
+ "Item/crossbow_box": [
+  32,
+  32
+ ],
+ "Item/crossshield_body": [
+  128,
+  256
+ ],
+ "Item/crossshield_cross": [
+  64,
+  128
+ ],
+ "Item/crystal01": [
+  32,
+  32
+ ],
+ "Item/crystal02": [
+  32,
+  32
+ ],
+ "Item/crystal03": [
+  32,
+  32
+ ],
+ "Item/dark": [
+  128,
+  128
+ ],
+ "Item/darkdevilS": [
+  256,
+  256
+ ],
+ "Item/darkepsostep_Cepter": [
+  128,
+  128
+ ],
+ "Item/darklordwing4db": [
+  128,
+  128
+ ],
+ "Item/darklordwing4dc": [
+  64,
+  64
+ ],
+ "Item/darklordwing4de": [
+  128,
+  256
+ ],
+ "Item/darklordwing4df": [
+  64,
+  64
+ ],
+ "Item/darkwapon_06": [
+  64,
+  128
+ ],
+ "Item/dcoulblood": [
+  64,
+  64
+ ],
+ "Item/deathbeamstone": [
+  128,
+  128
+ ],
+ "Item/deathsoul": [
+  128,
+  128
+ ],
+ "Item/demonicstick": [
+  128,
+  128
+ ],
+ "Item/devil_wing": [
+  128,
+  128
+ ],
+ "Item/devilcrossbow": [
+  128,
+  128
+ ],
+ "Item/devileye": [
+  32,
+  32
+ ],
+ "Item/devilkey": [
+  64,
+  32
+ ],
+ "Item/dkScroll": [
+  64,
+  64
+ ],
+ "Item/dkScroll2_R": [
+  64,
+  64
+ ],
+ "Item/dkScroll_R": [
+  64,
+  64
+ ],
+ "Item/dknightwing4da": [
+  128,
+  128
+ ],
+ "Item/dknightwing4db": [
+  256,
+  256
+ ],
+ "Item/dknightwing4dc": [
+  64,
+  64
+ ],
+ "Item/dl_redwings01": [
+  64,
+  64
+ ],
+ "Item/dl_redwings02": [
+  128,
+  256
+ ],
+ "Item/dl_redwings03": [
+  32,
+  128
+ ],
+ "Item/dn3_darksw": [
+  64,
+  128
+ ],
+ "Item/doubt_paper": [
+  128,
+  128
+ ],
+ "Item/dragon02_pet": [
+  256,
+  256
+ ],
+ "Item/du_shield1": [
+  32,
+  32
+ ],
+ "Item/du_shield2": [
+  32,
+  32
+ ],
+ "Item/earringbox": [
+  128,
+  128
+ ],
+ "Item/elfin_wing": [
+  64,
+  64
+ ],
+ "Item/elfw3_06": [
+  64,
+  128
+ ],
+ "Item/elfw_06": [
+  64,
+  64
+ ],
+ "Item/elfwing3d_R": [
+  256,
+  256
+ ],
+ "Item/elfwing4da_R": [
+  256,
+  256
+ ],
+ "Item/elfwing4db": [
+  128,
+  128
+ ],
+ "Item/elfwing4dc": [
+  64,
+  64
+ ],
+ "Item/elitescroll_anger": [
+  128,
+  128
+ ],
+ "Item/elitescroll_c": [
+  32,
+  32
+ ],
+ "Item/elitescroll_depence": [
+  128,
+  128
+ ],
+ "Item/elitescroll_magic": [
+  128,
+  128
+ ],
+ "Item/elitescroll_mana": [
+  128,
+  128
+ ],
+ "Item/elitescroll_quick": [
+  128,
+  128
+ ],
+ "Item/elitescroll_strenth": [
+  128,
+  128
+ ],
+ "Item/entrancegray": [
+  64,
+  128
+ ],
+ "Item/entrancegreen": [
+  64,
+  128
+ ],
+ "Item/entrancepurple": [
+  64,
+  128
+ ],
+ "Item/entrancered": [
+  64,
+  128
+ ],
+ "Item/eternalwingstick": [
+  128,
+  128
+ ],
+ "Item/evolutionstone": [
+  64,
+  64
+ ],
+ "Item/eyecoloreffect_R": [
+  128,
+  128
+ ],
+ "Item/eyejam_R": [
+  128,
+  128
+ ],
+ "Item/fairy2": [
+  32,
+  32
+ ],
+ "Item/fenril01": [
+  64,
+  64
+ ],
+ "Item/fenril02": [
+  64,
+  64
+ ],
+ "Item/fenril03": [
+  64,
+  64
+ ],
+ "Item/fenril05": [
+  64,
+  64
+ ],
+ "Item/fenril06": [
+  128,
+  128
+ ],
+ "Item/finalgori": [
+  64,
+  64
+ ],
+ "Item/fire_15fmono": [
+  256,
+  256
+ ],
+ "Item/fire_15frame": [
+  256,
+  256
+ ],
+ "Item/fire_15frame2": [
+  256,
+  256
+ ],
+ "Item/firehik02": [
+  64,
+  64
+ ],
+ "Item/flail02": [
+  32,
+  32
+ ],
+ "Item/flame_chrom": [
+  128,
+  128
+ ],
+ "Item/flamestani": [
+  256,
+  256
+ ],
+ "Item/ft6": [
+  64,
+  128
+ ],
+ "Item/ft72": [
+  64,
+  32
+ ],
+ "Item/gamble_bow": [
+  256,
+  256
+ ],
+ "Item/gamble_stick": [
+  128,
+  128
+ ],
+ "Item/gamble_wand": [
+  128,
+  128
+ ],
+ "Item/gamblebow_R": [
+  32,
+  32
+ ],
+ "Item/gamblestick_R": [
+  32,
+  32
+ ],
+ "Item/gemmix": [
+  128,
+  128
+ ],
+ "Item/giftbox_blue": [
+  128,
+  128
+ ],
+ "Item/giftbox_green": [
+  128,
+  128
+ ],
+ "Item/giftbox_red": [
+  128,
+  128
+ ],
+ "Item/glass_R": [
+  64,
+  64
+ ],
+ "Item/gloryearringL": [
+  64,
+  64
+ ],
+ "Item/gloryearringR": [
+  64,
+  64
+ ],
+ "Item/gloryearringst": [
+  64,
+  64
+ ],
+ "Item/goldarms01": [
+  64,
+  64
+ ],
+ "Item/goldenork_cham": [
+  32,
+  64
+ ],
+ "Item/gra": [
+  256,
+  64
+ ],
+ "Item/gunmanB01": [
+  128,
+  128
+ ],
+ "Item/hardnecklace": [
+  64,
+  64
+ ],
+ "Item/hellhorn": [
+  128,
+  64
+ ],
+ "Item/hellmine": [
+  128,
+  128
+ ],
+ "Item/hellnights": [
+  256,
+  256
+ ],
+ "Item/holinessmark": [
+  128,
+  128
+ ],
+ "Item/holyangelanvil": [
+  128,
+  128
+ ],
+ "Item/hound_shield1": [
+  32,
+  64
+ ],
+ "Item/hound_shield2": [
+  64,
+  64
+ ],
+ "Item/hound_sword1": [
+  128,
+  32
+ ],
+ "Item/hs_2GuadianiceCA": [
+  64,
+  64
+ ],
+ "Item/hs_2GuadianiceCB": [
+  64,
+  64
+ ],
+ "Item/hs_2GuadianiceD": [
+  64,
+  64
+ ],
+ "Item/hs_3Guadianice": [
+  64,
+  64
+ ],
+ "Item/hs_Earring4th_L": [
+  32,
+  32
+ ],
+ "Item/hs_Earring4th_R": [
+  32,
+  32
+ ],
+ "Item/hs_hammerA": [
+  32,
+  32
+ ],
+ "Item/hs_quiverLV1": [
+  64,
+  64
+ ],
+ "Item/hs_quiverLV2": [
+  64,
+  128
+ ],
+ "Item/hs_spiritprotection": [
+  64,
+  64
+ ],
+ "Item/icenecklace": [
+  32,
+  32
+ ],
+ "Item/icewalker": [
+  64,
+  128
+ ],
+ "Item/indicationA": [
+  128,
+  128
+ ],
+ "Item/indicationB_R": [
+  32,
+  32
+ ],
+ "Item/indicationC_R": [
+  32,
+  32
+ ],
+ "Item/indulgence": [
+  64,
+  64
+ ],
+ "Item/inightheart": [
+  128,
+  128
+ ],
+ "Item/itembox_gold": [
+  128,
+  128
+ ],
+ "Item/itembox_silver": [
+  128,
+  128
+ ],
+ "Item/jack01": [
+  128,
+  128
+ ],
+ "Item/jack03_R": [
+  32,
+  32
+ ],
+ "Item/jh01": [
+  64,
+  64
+ ],
+ "Item/jh03": [
+  64,
+  128
+ ],
+ "Item/jk00": [
+  128,
+  64
+ ],
+ "Item/jk01": [
+  64,
+  32
+ ],
+ "Item/jo00": [
+  128,
+  64
+ ],
+ "Item/jo01": [
+  64,
+  32
+ ],
+ "Item/jos": [
+  64,
+  64
+ ],
+ "Item/juju": [
+  64,
+  128
+ ],
+ "Item/key": [
+  128,
+  128
+ ],
+ "Item/kmap": [
+  32,
+  32
+ ],
+ "Item/ksing01": [
+  64,
+  64
+ ],
+ "Item/kundunStic": [
+  64,
+  128
+ ],
+ "Item/kundunStic2": [
+  32,
+  64
+ ],
+ "Item/kundunStic_R": [
+  32,
+  64
+ ],
+ "Item/leaf": [
+  64,
+  64
+ ],
+ "Item/light_road": [
+  256,
+  256
+ ],
+ "Item/lightning_stone": [
+  128,
+  128
+ ],
+ "Item/lightningblast": [
+  256,
+  64
+ ],
+ "Item/lightweightscroll": [
+  128,
+  128
+ ],
+ "Item/lower_14m": [
+  64,
+  64
+ ],
+ "Item/mace": [
+  64,
+  64
+ ],
+ "Item/mace02": [
+  32,
+  32
+ ],
+ "Item/maceB": [
+  32,
+  32
+ ],
+ "Item/magic_piece": [
+  32,
+  32
+ ],
+ "Item/magician_wing": [
+  256,
+  256
+ ],
+ "Item/magicianwing4da": [
+  256,
+  256
+ ],
+ "Item/magicianwing4db": [
+  128,
+  256
+ ],
+ "Item/magictext": [
+  32,
+  32
+ ],
+ "Item/mangto04": [
+  64,
+  64
+ ],
+ "Item/manticoremoru": [
+  64,
+  64
+ ],
+ "Item/mastery_book06": [
+  64,
+  64
+ ],
+ "Item/mastery_darkoad7": [
+  128,
+  128
+ ],
+ "Item/maul03": [
+  32,
+  32
+ ],
+ "Item/mave_mastery07": [
+  128,
+  128
+ ],
+ "Item/medicine1": [
+  32,
+  32
+ ],
+ "Item/megawater": [
+  64,
+  64
+ ],
+ "Item/mgladiatorwing4da": [
+  128,
+  128
+ ],
+ "Item/mgladiatorwing4db": [
+  128,
+  128
+ ],
+ "Item/mgladiatorwing4dc": [
+  128,
+  128
+ ],
+ "Item/monk_manto01": [
+  32,
+  256
+ ],
+ "Item/monk_manto02": [
+  64,
+  64
+ ],
+ "Item/monke_manto": [
+  128,
+  256
+ ],
+ "Item/monmark01": [
+  64,
+  64
+ ],
+ "Item/monmark02": [
+  64,
+  64
+ ],
+ "Item/monmark03": [
+  64,
+  64
+ ],
+ "Item/mr2earringL": [
+  64,
+  64
+ ],
+ "Item/mr2earringR": [
+  64,
+  64
+ ],
+ "Item/mr2earringst": [
+  64,
+  64
+ ],
+ "Item/msword01": [
+  128,
+  128
+ ],
+ "Item/msword02": [
+  32,
+  128
+ ],
+ "Item/mu_rgb_lights": [
+  128,
+  128
+ ],
+ "Item/mystery": [
+  64,
+  128
+ ],
+ "Item/nds01": [
+  64,
+  128
+ ],
+ "Item/nds02": [
+  64,
+  64
+ ],
+ "Item/necklace05": [
+  64,
+  32
+ ],
+ "Item/nfb": [
+  128,
+  128
+ ],
+ "Item/nfb2_R": [
+  64,
+  32
+ ],
+ "Item/nfb4": [
+  64,
+  64
+ ],
+ "Item/ni99": [
+  64,
+  128
+ ],
+ "Item/nks01": [
+  32,
+  64
+ ],
+ "Item/nks02": [
+  64,
+  64
+ ],
+ "Item/nks04": [
+  32,
+  64
+ ],
+ "Item/ork_cham": [
+  64,
+  64
+ ],
+ "Item/ork_cham_R": [
+  32,
+  64
+ ],
+ "Item/pandapetringa": [
+  128,
+  128
+ ],
+ "Item/pandapetringb": [
+  64,
+  64
+ ],
+ "Item/pearl": [
+  32,
+  32
+ ],
+ "Item/pentaD": [
+  64,
+  128
+ ],
+ "Item/pentaHR": [
+  64,
+  128
+ ],
+ "Item/pentagramA01": [
+  64,
+  64
+ ],
+ "Item/pentagramB01": [
+  64,
+  64
+ ],
+ "Item/phoenixfeather": [
+  64,
+  128
+ ],
+ "Item/pot3": [
+  32,
+  32
+ ],
+ "Item/puckitemz": [
+  64,
+  64
+ ],
+ "Item/pumpkincup": [
+  64,
+  64
+ ],
+ "Item/punja": [
+  32,
+  32
+ ],
+ "Item/ragefighterwing4da": [
+  128,
+  128
+ ],
+ "Item/ragefighterwing4db": [
+  128,
+  256
+ ],
+ "Item/ragefighterwing4dc": [
+  128,
+  128
+ ],
+ "Item/rapideshield": [
+  128,
+  64
+ ],
+ "Item/requitalbox_flame_blue": [
+  128,
+  128
+ ],
+ "Item/requitalbox_flame_red": [
+  128,
+  128
+ ],
+ "Item/requitalbox_flame_violet": [
+  128,
+  128
+ ],
+ "Item/requitalbox_flame_wood": [
+  128,
+  128
+ ],
+ "Item/requitalbox_wood": [
+  64,
+  64
+ ],
+ "Item/requitalbox_woodblue": [
+  32,
+  32
+ ],
+ "Item/requitalbox_woodred": [
+  32,
+  32
+ ],
+ "Item/requitalbox_woodviolet": [
+  32,
+  32
+ ],
+ "Item/resetfruit_command": [
+  64,
+  64
+ ],
+ "Item/resetfruit_energe": [
+  64,
+  64
+ ],
+ "Item/resetfruit_power": [
+  64,
+  64
+ ],
+ "Item/resetfruit_quick": [
+  64,
+  64
+ ],
+ "Item/resetfruit_strenth": [
+  64,
+  64
+ ],
+ "Item/rewardbox01": [
+  64,
+  64
+ ],
+ "Item/rewardbox02": [
+  64,
+  64
+ ],
+ "Item/rewardbox03": [
+  64,
+  64
+ ],
+ "Item/rewardbox04": [
+  64,
+  64
+ ],
+ "Item/rewardbox05": [
+  64,
+  64
+ ],
+ "Item/rewardbox06": [
+  64,
+  64
+ ],
+ "Item/rgb_mix": [
+  256,
+  256
+ ],
+ "Item/roboxgreen": [
+  128,
+  128
+ ],
+ "Item/roboxpurple": [
+  128,
+  128
+ ],
+ "Item/roboxred": [
+  128,
+  128
+ ],
+ "Item/rollofpaper": [
+  128,
+  128
+ ],
+ "Item/rollofpaperelena": [
+  128,
+  128
+ ],
+ "Item/rs": [
+  64,
+  64
+ ],
+ "Item/saint": [
+  64,
+  128
+ ],
+ "Item/satan2": [
+  32,
+  32
+ ],
+ "Item/scrollpaper_01": [
+  64,
+  64
+ ],
+ "Item/scrollpaper_R": [
+  64,
+  64
+ ],
+ "Item/scroolc": [
+  64,
+  128
+ ],
+ "Item/sd_AwakeningSoul01": [
+  128,
+  128
+ ],
+ "Item/sd_pentagram01": [
+  128,
+  128
+ ],
+ "Item/sd_propertycard01": [
+  64,
+  64
+ ],
+ "Item/sd_propertycard02": [
+  64,
+  64
+ ],
+ "Item/sd_propertycard03": [
+  64,
+  64
+ ],
+ "Item/sd_propertycard04": [
+  64,
+  64
+ ],
+ "Item/sd_propertycard05": [
+  64,
+  64
+ ],
+ "Item/sd_rune01": [
+  64,
+  64
+ ],
+ "Item/sealmove": [
+  128,
+  64
+ ],
+ "Item/secromicon": [
+  128,
+  128
+ ],
+ "Item/secromicon_piece": [
+  128,
+  128
+ ],
+ "Item/sep01": [
+  32,
+  64
+ ],
+ "Item/sep011": [
+  32,
+  64
+ ],
+ "Item/sep02": [
+  64,
+  128
+ ],
+ "Item/sep0202": [
+  64,
+  128
+ ],
+ "Item/sep04": [
+  32,
+  64
+ ],
+ "Item/sep0404": [
+  32,
+  64
+ ],
+ "Item/sep05": [
+  64,
+  128
+ ],
+ "Item/sep055": [
+  32,
+  64
+ ],
+ "Item/sep062": [
+  64,
+  256
+ ],
+ "Item/sep063": [
+  128,
+  128
+ ],
+ "Item/sep064": [
+  32,
+  32
+ ],
+ "Item/shield02": [
+  64,
+  64
+ ],
+ "Item/shield03": [
+  64,
+  64
+ ],
+ "Item/shield05": [
+  64,
+  64
+ ],
+ "Item/shield06": [
+  64,
+  128
+ ],
+ "Item/shield08": [
+  64,
+  128
+ ],
+ "Item/shield09": [
+  32,
+  64
+ ],
+ "Item/shield10": [
+  32,
+  64
+ ],
+ "Item/shield11": [
+  32,
+  128
+ ],
+ "Item/shield_a_01": [
+  32,
+  64
+ ],
+ "Item/shield_a_02": [
+  32,
+  64
+ ],
+ "Item/skeleton_dragon": [
+  256,
+  256
+ ],
+ "Item/skillbeads": [
+  32,
+  32
+ ],
+ "Item/so_den01": [
+  64,
+  64
+ ],
+ "Item/so_imaple01": [
+  128,
+  128
+ ],
+ "Item/so_stet01bl": [
+  128,
+  128
+ ],
+ "Item/so_stone01": [
+  64,
+  64
+ ],
+ "Item/so_stor01": [
+  64,
+  64
+ ],
+ "Item/socketelf_frostmace": [
+  64,
+  64
+ ],
+ "Item/soimixg02": [
+  32,
+  32
+ ],
+ "Item/soket_arrows": [
+  128,
+  128
+ ],
+ "Item/soketmagic_stape01": [
+  64,
+  128
+ ],
+ "Item/soketmagum_deadstape01": [
+  64,
+  128
+ ],
+ "Item/soketmagum_sword01": [
+  64,
+  128
+ ],
+ "Item/soketnight_mulagzuberuzu": [
+  64,
+  64
+ ],
+ "Item/soketnight_sword01": [
+  128,
+  256
+ ],
+ "Item/soketnight_sword02": [
+  32,
+  128
+ ],
+ "Item/songbl": [
+  64,
+  64
+ ],
+ "Item/songbl_R": [
+  64,
+  64
+ ],
+ "Item/songko2_R": [
+  64,
+  64
+ ],
+ "Item/songko3_R": [
+  64,
+  64
+ ],
+ "Item/soulanvil": [
+  128,
+  128
+ ],
+ "Item/speculum_R": [
+  64,
+  64
+ ],
+ "Item/speculum_body": [
+  128,
+  128
+ ],
+ "Item/spellst01": [
+  64,
+  64
+ ],
+ "Item/spellstone1": [
+  64,
+  128
+ ],
+ "Item/spellstone2": [
+  64,
+  128
+ ],
+ "Item/spellstone3": [
+  64,
+  128
+ ],
+ "Item/spellstone4": [
+  64,
+  128
+ ],
+ "Item/sphere_item": [
+  128,
+  128
+ ],
+ "Item/strengamulet": [
+  64,
+  64
+ ],
+ "Item/sword015": [
+  64,
+  64
+ ],
+ "Item/sword015_2": [
+  32,
+  32
+ ],
+ "Item/sword03": [
+  128,
+  32
+ ],
+ "Item/sword04": [
+  32,
+  32
+ ],
+ "Item/sword06": [
+  128,
+  32
+ ],
+ "Item/sword07": [
+  64,
+  64
+ ],
+ "Item/sword077": [
+  64,
+  32
+ ],
+ "Item/sword07_2": [
+  32,
+  32
+ ],
+ "Item/sword08": [
+  128,
+  32
+ ],
+ "Item/sword09": [
+  128,
+  32
+ ],
+ "Item/sword13": [
+  128,
+  64
+ ],
+ "Item/sword15": [
+  64,
+  64
+ ],
+ "Item/sword15_2": [
+  64,
+  64
+ ],
+ "Item/sword44_R": [
+  32,
+  64
+ ],
+ "Item/swordmagum_06": [
+  128,
+  32
+ ],
+ "Item/swordmagum_06e": [
+  128,
+  32
+ ],
+ "Item/treasurebox": [
+  64,
+  64
+ ],
+ "Item/trophy": [
+  128,
+  128
+ ],
+ "Item/u2u": [
+  32,
+  64
+ ],
+ "Item/unicon": [
+  128,
+  128
+ ],
+ "Item/unicon01": [
+  32,
+  32
+ ],
+ "Item/upper_09": [
+  128,
+  128
+ ],
+ "Item/upper_09b": [
+  32,
+  32
+ ],
+ "Item/violentwind": [
+  128,
+  128
+ ],
+ "Item/visitor": [
+  32,
+  32
+ ],
+ "Item/wand02": [
+  64,
+  64
+ ],
+ "Item/wand04": [
+  64,
+  64
+ ],
+ "Item/wand05": [
+  32,
+  64
+ ],
+ "Item/wand06": [
+  64,
+  64
+ ],
+ "Item/wand44_R": [
+  32,
+  64
+ ],
+ "Item/warrant": [
+  128,
+  128
+ ],
+ "Item/waternecklace": [
+  32,
+  32
+ ],
+ "Item/wdrop2": [
+  32,
+  64
+ ],
+ "Item/wdrop3": [
+  32,
+  64
+ ],
+ "Item/whitedaybox": [
+  128,
+  128
+ ],
+ "Item/whitedaybox02": [
+  128,
+  128
+ ],
+ "Item/whitedaybox03": [
+  128,
+  128
+ ],
+ "Item/whitedayribon": [
+  64,
+  64
+ ],
+ "Item/whitedayribon01": [
+  64,
+  64
+ ],
+ "Item/whitedayribon02": [
+  64,
+  64
+ ],
+ "Item/whitedayrose": [
+  64,
+  64
+ ],
+ "Item/whitedayrose02": [
+  64,
+  64
+ ],
+ "Item/whitedaytrap": [
+  64,
+  64
+ ],
+ "Item/windnecklace": [
+  32,
+  32
+ ],
+ "Item/wingstick": [
+  128,
+  128
+ ],
+ "Item/wwe": [
+  64,
+  64
+ ],
+ "Item/wwe00": [
+  64,
+  32
+ ],
+ "Item/xmasfire": [
+  64,
+  64
+ ],
+ "Monster/AssassinLeader_alpha": [
+  128,
+  128
+ ],
+ "Monster/AssassinLeader_alpha_black": [
+  128,
+  128
+ ],
+ "Monster/AssassinLeader_body": [
+  256,
+  256
+ ],
+ "Monster/AssassinLeader_bodyBlack": [
+  256,
+  256
+ ],
+ "Monster/AssassinLeader_weapon": [
+  128,
+  128
+ ],
+ "Monster/AssassinLeader_weaponBlack": [
+  128,
+  128
+ ],
+ "Monster/BDrillmaster_alpha": [
+  128,
+  128
+ ],
+ "Monster/BDrillmaster_body": [
+  256,
+  256
+ ],
+ "Monster/BDrillmaster_bodyBlack": [
+  256,
+  256
+ ],
+ "Monster/BDrillmaster_weapon": [
+  256,
+  256
+ ],
+ "Monster/BDrillmaster_weapon_black": [
+  256,
+  256
+ ],
+ "Monster/BGcl": [
+  128,
+  32
+ ],
+ "Monster/Baski_Body": [
+  256,
+  256
+ ],
+ "Monster/Baski_Fire": [
+  64,
+  64
+ ],
+ "Monster/Bee03_R": [
+  64,
+  64
+ ],
+ "Monster/BladeHunter": [
+  256,
+  256
+ ],
+ "Monster/BoneS": [
+  256,
+  256
+ ],
+ "Monster/Boss_Karane_body": [
+  256,
+  256
+ ],
+ "Monster/Boss_Karane_cloth": [
+  128,
+  256
+ ],
+ "Monster/Boss_Karane_head": [
+  128,
+  128
+ ],
+ "Monster/Boss_Karane_pants": [
+  256,
+  256
+ ],
+ "Monster/Boss_Karane_r": [
+  64,
+  64
+ ],
+ "Monster/Boss_Karane_sward": [
+  128,
+  256
+ ],
+ "Monster/Bugbear": [
+  256,
+  256
+ ],
+ "Monster/BugbearA": [
+  256,
+  256
+ ],
+ "Monster/BugbearB": [
+  256,
+  256
+ ],
+ "Monster/BugbearWood": [
+  64,
+  64
+ ],
+ "Monster/Bugbearweapon": [
+  128,
+  128
+ ],
+ "Monster/ChaosGoblin": [
+  256,
+  256
+ ],
+ "Monster/ChickenBasic": [
+  128,
+  128
+ ],
+ "Monster/ChickenGreen": [
+  128,
+  128
+ ],
+ "Monster/ChickenMagenta": [
+  128,
+  128
+ ],
+ "Monster/ChickenRed": [
+  128,
+  128
+ ],
+ "Monster/ChickenWhite": [
+  128,
+  128
+ ],
+ "Monster/Chu_rabbit": [
+  128,
+  128
+ ],
+ "Monster/Corncoat_Goblin_Alpha": [
+  64,
+  64
+ ],
+ "Monster/Corncoat_Goblin_Body": [
+  256,
+  256
+ ],
+ "Monster/Corncoat_Goblin_Crystal": [
+  64,
+  64
+ ],
+ "Monster/Cromsonlycan_01_": [
+  256,
+  256
+ ],
+ "Monster/Cromsonlycan_01_01": [
+  32,
+  32
+ ],
+ "Monster/Cromsonlycan_02": [
+  256,
+  256
+ ],
+ "Monster/DEKnight_alpha": [
+  128,
+  128
+ ],
+ "Monster/DEKnight_armor": [
+  256,
+  256
+ ],
+ "Monster/DEKnight_red": [
+  256,
+  256
+ ],
+ "Monster/DEKnight_weapon": [
+  256,
+  256
+ ],
+ "Monster/DSilpheedA": [
+  256,
+  256
+ ],
+ "Monster/DSilpheedB": [
+  256,
+  256
+ ],
+ "Monster/DeadminePickaxe_body": [
+  256,
+  256
+ ],
+ "Monster/DeadminePickaxe_crystal": [
+  64,
+  64
+ ],
+ "Monster/DeadmineShovel_Body": [
+  256,
+  256
+ ],
+ "Monster/DeadmineShovel_Crystal": [
+  64,
+  64
+ ],
+ "Monster/DevilFairyW": [
+  128,
+  128
+ ],
+ "Monster/DevilFairy_red": [
+  256,
+  256
+ ],
+ "Monster/Digger_Orc_alpha": [
+  64,
+  64
+ ],
+ "Monster/Digger_Orc_body": [
+  256,
+  256
+ ],
+ "Monster/Digger_Orc_crystal": [
+  64,
+  64
+ ],
+ "Monster/Digger_Orc_weapon": [
+  128,
+  128
+ ],
+ "Monster/Dtree_eyes": [
+  64,
+  64
+ ],
+ "Monster/Dtree_nomarms": [
+  256,
+  256
+ ],
+ "Monster/Dtree_nomback": [
+  256,
+  256
+ ],
+ "Monster/Dtree_nomfrontbody": [
+  256,
+  256
+ ],
+ "Monster/Dtree_nomhead": [
+  256,
+  256
+ ],
+ "Monster/Dtree_nomleg": [
+  256,
+  256
+ ],
+ "Monster/Dtree_sataguni": [
+  128,
+  128
+ ],
+ "Monster/Ebeast": [
+  256,
+  256
+ ],
+ "Monster/EbeastRed": [
+  256,
+  256
+ ],
+ "Monster/EnightRed": [
+  256,
+  256
+ ],
+ "Monster/FMammor": [
+  256,
+  256
+ ],
+ "Monster/FMammor_2": [
+  256,
+  256
+ ],
+ "Monster/FMbody_2_R": [
+  128,
+  128
+ ],
+ "Monster/FMbody_R": [
+  128,
+  128
+ ],
+ "Monster/FereaArcherCape": [
+  128,
+  128
+ ],
+ "Monster/FereaArcher_red": [
+  256,
+  256
+ ],
+ "Monster/FereaFighter_red": [
+  256,
+  256
+ ],
+ "Monster/FereaKing": [
+  256,
+  256
+ ],
+ "Monster/FereaKingAlpha": [
+  128,
+  128
+ ],
+ "Monster/FereaKingWeapon": [
+  64,
+  128
+ ],
+ "Monster/FereaKnight_red": [
+  256,
+  256
+ ],
+ "Monster/Genocider_1": [
+  256,
+  256
+ ],
+ "Monster/Genocider_2": [
+  256,
+  256
+ ],
+ "Monster/Giant_darkW_Black": [
+  256,
+  256
+ ],
+ "Monster/Giant_darkW_Gray2": [
+  256,
+  256
+ ],
+ "Monster/Giant_darkW_Neon_Gray1": [
+  128,
+  128
+ ],
+ "Monster/GoblinBody3111": [
+  256,
+  256
+ ],
+ "Monster/GoblinBoxBlue": [
+  128,
+  128
+ ],
+ "Monster/GoblinBoxGreen": [
+  128,
+  128
+ ],
+ "Monster/GoblinBoxRed": [
+  128,
+  128
+ ],
+ "Monster/GoblinBoxYellow": [
+  128,
+  128
+ ],
+ "Monster/GoblinWing1": [
+  256,
+  256
+ ],
+ "Monster/Goblintail021": [
+  256,
+  256
+ ],
+ "Monster/GodofDarknessA": [
+  256,
+  256
+ ],
+ "Monster/GodofDarknessB": [
+  128,
+  128
+ ],
+ "Monster/GodofDarknessB1": [
+  256,
+  256
+ ],
+ "Monster/Goldcow_blue": [
+  64,
+  64
+ ],
+ "Monster/Goldcow_green": [
+  64,
+  64
+ ],
+ "Monster/Goldcow_purple": [
+  64,
+  64
+ ],
+ "Monster/Goldcow_red": [
+  64,
+  64
+ ],
+ "Monster/Green": [
+  256,
+  256
+ ],
+ "Monster/Gremlin_Armor": [
+  256,
+  256
+ ],
+ "Monster/Gremlin_Body": [
+  256,
+  256
+ ],
+ "Monster/Gremlin_Purple": [
+  64,
+  64
+ ],
+ "Monster/HS_ObeliskA02": [
+  256,
+  256
+ ],
+ "Monster/HS_ObeliskB02": [
+  256,
+  256
+ ],
+ "Monster/HS_ObeliskB03": [
+  64,
+  128
+ ],
+ "Monster/HS_ObeliskB04": [
+  64,
+  128
+ ],
+ "Monster/HS_ObeliskC02": [
+  256,
+  256
+ ],
+ "Monster/HS_ObeliskC03": [
+  32,
+  128
+ ],
+ "Monster/HilashaH": [
+  256,
+  256
+ ],
+ "Monster/HilashaHD": [
+  256,
+  256
+ ],
+ "Monster/HilashaJ": [
+  256,
+  256
+ ],
+ "Monster/HilashaJD": [
+  256,
+  256
+ ],
+ "Monster/HilashaS": [
+  256,
+  256
+ ],
+ "Monster/HilashaSD": [
+  256,
+  256
+ ],
+ "Monster/Iceja": [
+  256,
+  256
+ ],
+ "Monster/Icejb": [
+  256,
+  256
+ ],
+ "Monster/Item1157_Armor": [
+  256,
+  256
+ ],
+ "Monster/Item1157_Boot": [
+  128,
+  128
+ ],
+ "Monster/Item1157_Glove": [
+  128,
+  128
+ ],
+ "Monster/Item1157_Helm": [
+  128,
+  128
+ ],
+ "Monster/Item1157_Pant": [
+  256,
+  256
+ ],
+ "Monster/Item1157_skirt": [
+  128,
+  128
+ ],
+ "Monster/JointSpirit01": [
+  256,
+  32
+ ],
+ "Monster/Krypta": [
+  256,
+  256
+ ],
+ "Monster/KryptaBall": [
+  64,
+  64
+ ],
+ "Monster/KryptaBall_red": [
+  64,
+  64
+ ],
+ "Monster/Krypta_red": [
+  256,
+  256
+ ],
+ "Monster/Ktutl": [
+  256,
+  256
+ ],
+ "Monster/Lizard_man_Red": [
+  256,
+  256
+ ],
+ "Monster/Magma_Gladiator_01_1": [
+  256,
+  256
+ ],
+ "Monster/Magma_Gladiator_01_3": [
+  128,
+  128
+ ],
+ "Monster/Magma_Gladiator_01_4": [
+  128,
+  128
+ ],
+ "Monster/Magma_shaman_1": [
+  256,
+  256
+ ],
+ "Monster/Magma_shaman_3": [
+  256,
+  256
+ ],
+ "Monster/Magma_shaman_4": [
+  256,
+  256
+ ],
+ "Monster/Mermaid_Red": [
+  128,
+  256
+ ],
+ "Monster/Mon2_01": [
+  256,
+  256
+ ],
+ "Monster/Mon2_02": [
+  256,
+  128
+ ],
+ "Monster/Mon_01": [
+  256,
+  256
+ ],
+ "Monster/Mon_05": [
+  128,
+  128
+ ],
+ "Monster/Monster81": [
+  64,
+  64
+ ],
+ "Monster/Monster81_R2": [
+  64,
+  64
+ ],
+ "Monster/NIX": [
+  256,
+  256
+ ],
+ "Monster/NIX_ice_1": [
+  128,
+  128
+ ],
+ "Monster/NIX_ice_11": [
+  256,
+  256
+ ],
+ "Monster/NIX_ice_21": [
+  256,
+  256
+ ],
+ "Monster/NarsBeast_red": [
+  256,
+  256
+ ],
+ "Monster/NarsFairyAlpha_red": [
+  64,
+  128
+ ],
+ "Monster/NarsFairyBody_red": [
+  256,
+  256
+ ],
+ "Monster/NarsNight_red": [
+  256,
+  256
+ ],
+ "Monster/NarsWeapon_red": [
+  64,
+  128
+ ],
+ "Monster/NarsWing_red": [
+  128,
+  128
+ ],
+ "Monster/Nixice": [
+  128,
+  256
+ ],
+ "Monster/Nixice2_R": [
+  64,
+  128
+ ],
+ "Monster/Nixice_R": [
+  128,
+  128
+ ],
+ "Monster/Orcus": [
+  256,
+  256
+ ],
+ "Monster/OrcusAlpha": [
+  128,
+  128
+ ],
+ "Monster/OrcusWeapon": [
+  128,
+  128
+ ],
+ "Monster/OrecartGoblin_body": [
+  256,
+  256
+ ],
+ "Monster/OrecartGoblin_crystal": [
+  64,
+  64
+ ],
+ "Monster/OrepotOrc_Alpha": [
+  64,
+  64
+ ],
+ "Monster/OrepotOrc_Body": [
+  256,
+  256
+ ],
+ "Monster/OrepotOrc_Body2": [
+  256,
+  256
+ ],
+ "Monster/OrepotOrc_Crystal": [
+  64,
+  64
+ ],
+ "Monster/OrepotOrc_Crystal2": [
+  128,
+  128
+ ],
+ "Monster/OrepotOrc_Weapon": [
+  128,
+  128
+ ],
+ "Monster/Paraka_Body": [
+  256,
+  256
+ ],
+ "Monster/PigHappy128": [
+  128,
+  128
+ ],
+ "Monster/PigHappy_blue": [
+  64,
+  64
+ ],
+ "Monster/PigHappy_green": [
+  64,
+  64
+ ],
+ "Monster/PigHappy_magenta": [
+  64,
+  64
+ ],
+ "Monster/PigHappy_red": [
+  64,
+  64
+ ],
+ "Monster/Pnix": [
+  256,
+  256
+ ],
+ "Monster/Pnix_renew": [
+  256,
+  256
+ ],
+ "Monster/Polearms03": [
+  64,
+  64
+ ],
+ "Monster/Red": [
+  256,
+  256
+ ],
+ "Monster/Robot_01_Brown": [
+  256,
+  256
+ ],
+ "Monster/Robot_01_Neon": [
+  128,
+  128
+ ],
+ "Monster/RogeulA": [
+  256,
+  256
+ ],
+ "Monster/RogeulAAlpha": [
+  128,
+  128
+ ],
+ "Monster/RogeulBAlpha": [
+  128,
+  128
+ ],
+ "Monster/RogeulBa": [
+  256,
+  256
+ ],
+ "Monster/RogeulBb": [
+  256,
+  256
+ ],
+ "Monster/RsylvesterA": [
+  256,
+  256
+ ],
+ "Monster/RsylvesterG": [
+  128,
+  256
+ ],
+ "Monster/Rsylvester_lance": [
+  64,
+  256
+ ],
+ "Monster/SapiDuo_body": [
+  256,
+  256
+ ],
+ "Monster/SapiDuo_body01": [
+  128,
+  128
+ ],
+ "Monster/SapiDuoleaf_R": [
+  128,
+  128
+ ],
+ "Monster/SapiTres_body01": [
+  128,
+  128
+ ],
+ "Monster/SapiTres_root": [
+  64,
+  64
+ ],
+ "Monster/SapiTresl_body": [
+  256,
+  256
+ ],
+ "Monster/SapiTresleaf_R": [
+  128,
+  128
+ ],
+ "Monster/SapiUnus_body": [
+  256,
+  256
+ ],
+ "Monster/SapiUnus_body01": [
+  128,
+  128
+ ],
+ "Monster/SapiUnusleaf_R": [
+  128,
+  128
+ ],
+ "Monster/Scochid_assassin": [
+  256,
+  256
+ ],
+ "Monster/Scochid_assassin_effect_R": [
+  128,
+  128
+ ],
+ "Monster/Scochid_warrior": [
+  256,
+  256
+ ],
+ "Monster/Scochid_warrior_effect_R": [
+  128,
+  128
+ ],
+ "Monster/ScorchedMagician": [
+  256,
+  256
+ ],
+ "Monster/ScorchedMagician_Effect_R": [
+  64,
+  64
+ ],
+ "Monster/SilpheedA": [
+  256,
+  256
+ ],
+ "Monster/SilpheedB": [
+  256,
+  256
+ ],
+ "Monster/SoultreeA": [
+  256,
+  256
+ ],
+ "Monster/SoultreeB": [
+  256,
+  256
+ ],
+ "Monster/SoultreeC": [
+  256,
+  256
+ ],
+ "Monster/Stormfiends_armor": [
+  256,
+  256
+ ],
+ "Monster/Stormfiends_body": [
+  256,
+  256
+ ],
+ "Monster/Stormfiends_skirt": [
+  64,
+  128
+ ],
+ "Monster/Stormgard_armor": [
+  256,
+  256
+ ],
+ "Monster/Stormgard_body": [
+  256,
+  256
+ ],
+ "Monster/Stormgard_gemstone": [
+  32,
+  32
+ ],
+ "Monster/Stormleaper_armor": [
+  256,
+  256
+ ],
+ "Monster/Stormleaper_body": [
+  256,
+  256
+ ],
+ "Monster/Stormleaper_wea": [
+  128,
+  128
+ ],
+ "Monster/SwordEffor2": [
+  64,
+  64
+ ],
+ "Monster/Swordeff_mono": [
+  64,
+  64
+ ],
+ "Monster/TowerGate_R": [
+  32,
+  32
+ ],
+ "Monster/UEFairy_alpha": [
+  256,
+  256
+ ],
+ "Monster/UEFairy_armor": [
+  256,
+  256
+ ],
+ "Monster/UEFairy_red": [
+  128,
+  128
+ ],
+ "Monster/UEKnight_alpha": [
+  64,
+  64
+ ],
+ "Monster/UEKnight_armor": [
+  256,
+  256
+ ],
+ "Monster/UEKnight_red": [
+  128,
+  256
+ ],
+ "Monster/UEKnight_weapon": [
+  128,
+  128
+ ],
+ "Monster/UMbeastbody": [
+  256,
+  256
+ ],
+ "Monster/UMbeastgab": [
+  128,
+  256
+ ],
+ "Monster/UMbeasthair": [
+  128,
+  128
+ ],
+ "Monster/UbaidDevilFairyW": [
+  128,
+  128
+ ],
+ "Monster/UbaidDevilFairyWing": [
+  256,
+  256
+ ],
+ "Monster/UbaidDevilFairy_red": [
+  256,
+  256
+ ],
+ "Monster/UbaidEKnight_red": [
+  256,
+  256
+ ],
+ "Monster/UebeastRed": [
+  256,
+  256
+ ],
+ "Monster/UndineA": [
+  256,
+  256
+ ],
+ "Monster/UndineAlpha": [
+  128,
+  128
+ ],
+ "Monster/UndineB": [
+  256,
+  256
+ ],
+ "Monster/UndineB_neo01": [
+  256,
+  256
+ ],
+ "Monster/Valkyrie_pin_Red": [
+  64,
+  64
+ ],
+ "Monster/Valkyrie_red": [
+  256,
+  256
+ ],
+ "Monster/Violet": [
+  256,
+  256
+ ],
+ "Monster/Weapon": [
+  128,
+  128
+ ],
+ "Monster/Yellow": [
+  256,
+  256
+ ],
+ "Monster/anaconda": [
+  256,
+  256
+ ],
+ "Monster/anaconda_mega": [
+  256,
+  256
+ ],
+ "Monster/anacondasword": [
+  64,
+  256
+ ],
+ "Monster/anacondasword_mega": [
+  64,
+  256
+ ],
+ "Monster/anawing": [
+  256,
+  128
+ ],
+ "Monster/anawing_mega": [
+  256,
+  128
+ ],
+ "Monster/ar1": [
+  128,
+  128
+ ],
+ "Monster/arme128": [
+  128,
+  128
+ ],
+ "Monster/arme128_power": [
+  128,
+  128
+ ],
+ "Monster/armor_lower2": [
+  128,
+  128
+ ],
+ "Monster/armor_up2": [
+  128,
+  128
+ ],
+ "Monster/as": [
+  256,
+  256
+ ],
+ "Monster/b4": [
+  256,
+  256
+ ],
+ "Monster/badsanta": [
+  256,
+  256
+ ],
+ "Monster/badsanta_baggage": [
+  128,
+  128
+ ],
+ "Monster/baron": [
+  64,
+  64
+ ],
+ "Monster/baron01": [
+  128,
+  128
+ ],
+ "Monster/bass_body": [
+  256,
+  256
+ ],
+ "Monster/bass_fire": [
+  64,
+  64
+ ],
+ "Monster/bbb01": [
+  128,
+  128
+ ],
+ "Monster/bbb02": [
+  32,
+  64
+ ],
+ "Monster/bbbb": [
+  256,
+  256
+ ],
+ "Monster/bbbb00": [
+  256,
+  256
+ ],
+ "Monster/bbbb02": [
+  32,
+  32
+ ],
+ "Monster/big_magiction_accessories": [
+  32,
+  64
+ ],
+ "Monster/big_magiction_arms": [
+  128,
+  128
+ ],
+ "Monster/big_magiction_body": [
+  256,
+  256
+ ],
+ "Monster/big_magiction_cloth": [
+  128,
+  256
+ ],
+ "Monster/big_spider": [
+  128,
+  128
+ ],
+ "Monster/bird_body": [
+  256,
+  256
+ ],
+ "Monster/bird_wing_1": [
+  128,
+  256
+ ],
+ "Monster/black_gold_crom04": [
+  64,
+  64
+ ],
+ "Monster/black_rabbit": [
+  128,
+  128
+ ],
+ "Monster/blackrabbit_blue": [
+  64,
+  64
+ ],
+ "Monster/blackrabbit_green": [
+  64,
+  64
+ ],
+ "Monster/blackrabbit_purple": [
+  64,
+  64
+ ],
+ "Monster/blackrabbit_red": [
+  64,
+  64
+ ],
+ "Monster/blast_r": [
+  64,
+  64
+ ],
+ "Monster/blood_beam_light": [
+  256,
+  256
+ ],
+ "Monster/blood_beamhair": [
+  64,
+  64
+ ],
+ "Monster/bloodywolf3": [
+  256,
+  256
+ ],
+ "Monster/blue_shadowmontype": [
+  256,
+  256
+ ],
+ "Monster/blue_shadowschma": [
+  128,
+  128
+ ],
+ "Monster/bluedragon": [
+  256,
+  256
+ ],
+ "Monster/bluedragon_blue": [
+  64,
+  64
+ ],
+ "Monster/bluedragon_green": [
+  64,
+  64
+ ],
+ "Monster/bluedragon_purple": [
+  64,
+  64
+ ],
+ "Monster/bluedragon_red": [
+  64,
+  64
+ ],
+ "Monster/blwolf_hair1": [
+  32,
+  32
+ ],
+ "Monster/body": [
+  256,
+  256
+ ],
+ "Monster/body256": [
+  256,
+  256
+ ],
+ "Monster/body256_power": [
+  256,
+  256
+ ],
+ "Monster/bons": [
+  128,
+  128
+ ],
+ "Monster/boots2": [
+  64,
+  64
+ ],
+ "Monster/bora_golem": [
+  256,
+  256
+ ],
+ "Monster/bora_golem2": [
+  256,
+  256
+ ],
+ "Monster/boss": [
+  256,
+  256
+ ],
+ "Monster/boss_body": [
+  256,
+  256
+ ],
+ "Monster/boss_weapon": [
+  64,
+  128
+ ],
+ "Monster/boss_wing_1": [
+  128,
+  256
+ ],
+ "Monster/bossmap1": [
+  256,
+  256
+ ],
+ "Monster/bossmap2": [
+  256,
+  256
+ ],
+ "Monster/bossseptormap2": [
+  256,
+  256
+ ],
+ "Monster/bossstart01": [
+  256,
+  256
+ ],
+ "Monster/bossstart011": [
+  256,
+  256
+ ],
+ "Monster/bossstart02": [
+  128,
+  128
+ ],
+ "Monster/bosswingbone": [
+  32,
+  256
+ ],
+ "Monster/branch": [
+  32,
+  128
+ ],
+ "Monster/branch_2": [
+  32,
+  128
+ ],
+ "Monster/bsh01": [
+  128,
+  256
+ ],
+ "Monster/bsh02": [
+  32,
+  64
+ ],
+ "Monster/bsh03": [
+  32,
+  32
+ ],
+ "Monster/bug": [
+  128,
+  128
+ ],
+ "Monster/bug2": [
+  32,
+  64
+ ],
+ "Monster/bug3": [
+  32,
+  64
+ ],
+ "Monster/bulldug": [
+  256,
+  256
+ ],
+ "Monster/bulldughair": [
+  32,
+  32
+ ],
+ "Monster/buserbody": [
+  256,
+  256
+ ],
+ "Monster/busersword": [
+  128,
+  128
+ ],
+ "Monster/bv01": [
+  256,
+  128
+ ],
+ "Monster/bv01_11": [
+  256,
+  128
+ ],
+ "Monster/bv02": [
+  128,
+  256
+ ],
+ "Monster/bv02_11": [
+  128,
+  256
+ ],
+ "Monster/cannon": [
+  256,
+  256
+ ],
+ "Monster/cantas": [
+  128,
+  128
+ ],
+ "Monster/cantas_01": [
+  256,
+  256
+ ],
+ "Monster/cantas_02": [
+  128,
+  128
+ ],
+ "Monster/cantas_04": [
+  128,
+  128
+ ],
+ "Monster/captainknight_body": [
+  256,
+  256
+ ],
+ "Monster/captainknight_bodyBlack": [
+  256,
+  256
+ ],
+ "Monster/captainknight_clothBlack": [
+  128,
+  256
+ ],
+ "Monster/captainknight_weapon": [
+  128,
+  256
+ ],
+ "Monster/captainknight_weaponBlack": [
+  128,
+  256
+ ],
+ "Monster/cavalryman_monster01": [
+  256,
+  256
+ ],
+ "Monster/cavalryman_monster02": [
+  128,
+  128
+ ],
+ "Monster/cavalryman_officer": [
+  256,
+  256
+ ],
+ "Monster/chest": [
+  256,
+  256
+ ],
+ "Monster/chest_R": [
+  128,
+  128
+ ],
+ "Monster/chogate02": [
+  128,
+  128
+ ],
+ "Monster/cloak": [
+  128,
+  256
+ ],
+ "Monster/cloak_R": [
+  64,
+  128
+ ],
+ "Monster/cocun1": [
+  128,
+  64
+ ],
+ "Monster/coolertin_R": [
+  64,
+  64
+ ],
+ "Monster/coolertin_body": [
+  256,
+  256
+ ],
+ "Monster/coolertinleg_R": [
+  64,
+  64
+ ],
+ "Monster/cotton2_Item1157": [
+  128,
+  128
+ ],
+ "Monster/cow": [
+  128,
+  128
+ ],
+ "Monster/cr_werewolf01": [
+  256,
+  256
+ ],
+ "Monster/cr_werewolf02": [
+  256,
+  256
+ ],
+ "Monster/crimsonminos1": [
+  256,
+  256
+ ],
+ "Monster/crimsonminos2": [
+  256,
+  256
+ ],
+ "Monster/cundun1": [
+  256,
+  256
+ ],
+ "Monster/cundun1_1": [
+  256,
+  256
+ ],
+ "Monster/cundun2": [
+  64,
+  128
+ ],
+ "Monster/cundun2_1": [
+  64,
+  128
+ ],
+ "Monster/cundun3": [
+  256,
+  128
+ ],
+ "Monster/cundun3_1": [
+  256,
+  128
+ ],
+ "Monster/cundun4_1": [
+  64,
+  128
+ ],
+ "Monster/cundun4_1_1": [
+  128,
+  256
+ ],
+ "Monster/cundun5": [
+  256,
+  128
+ ],
+ "Monster/cundunHead": [
+  128,
+  128
+ ],
+ "Monster/cundunskin": [
+  64,
+  64
+ ],
+ "Monster/curse_rich": [
+  256,
+  256
+ ],
+ "Monster/darital_1": [
+  64,
+  64
+ ],
+ "Monster/darital_red": [
+  64,
+  64
+ ],
+ "Monster/deasuler_armor": [
+  256,
+  256
+ ],
+ "Monster/deasuler_body": [
+  256,
+  256
+ ],
+ "Monster/deasuler_hear2": [
+  128,
+  256
+ ],
+ "Monster/deasuler_sword": [
+  128,
+  256
+ ],
+ "Monster/deathbl01": [
+  64,
+  128
+ ],
+ "Monster/deathbl02": [
+  64,
+  64
+ ],
+ "Monster/defencenpc_1_head": [
+  64,
+  64
+ ],
+ "Monster/defencenpc_1_should": [
+  64,
+  64
+ ],
+ "Monster/defencenpc_2_food": [
+  64,
+  64
+ ],
+ "Monster/defencenpc_2_head": [
+  64,
+  64
+ ],
+ "Monster/defencenpc_2_should": [
+  64,
+  64
+ ],
+ "Monster/defencenpc_body": [
+  256,
+  256
+ ],
+ "Monster/defencenpc_weapon": [
+  128,
+  128
+ ],
+ "Monster/devil": [
+  256,
+  256
+ ],
+ "Monster/devilhair": [
+  32,
+  32
+ ],
+ "Monster/devilhair5": [
+  32,
+  32
+ ],
+ "Monster/devilwing": [
+  256,
+  128
+ ],
+ "Monster/devilwing_1": [
+  256,
+  128
+ ],
+ "Monster/door_01": [
+  256,
+  256
+ ],
+ "Monster/doorc01": [
+  128,
+  256
+ ],
+ "Monster/drr_01": [
+  256,
+  256
+ ],
+ "Monster/drr_02": [
+  256,
+  256
+ ],
+ "Monster/drr_03": [
+  256,
+  256
+ ],
+ "Monster/drt00": [
+  64,
+  64
+ ],
+ "Monster/drt00_renew": [
+  64,
+  64
+ ],
+ "Monster/drt01": [
+  256,
+  256
+ ],
+ "Monster/drt01_renew": [
+  256,
+  256
+ ],
+ "Monster/drt02_renew": [
+  256,
+  256
+ ],
+ "Monster/eagle": [
+  32,
+  64
+ ],
+ "Monster/eagle01": [
+  64,
+  64
+ ],
+ "Monster/epiboss_armor": [
+  256,
+  256
+ ],
+ "Monster/epibossskin": [
+  256,
+  256
+ ],
+ "Monster/epibosswing": [
+  256,
+  256
+ ],
+ "Monster/eunice_cloth": [
+  256,
+  256
+ ],
+ "Monster/eunice_hair": [
+  128,
+  128
+ ],
+ "Monster/eunice_metal": [
+  256,
+  256
+ ],
+ "Monster/eunice_metal_render": [
+  128,
+  128
+ ],
+ "Monster/eunice_skin": [
+  128,
+  128
+ ],
+ "Monster/eunice_sword": [
+  128,
+  128
+ ],
+ "Monster/ex01FMammor": [
+  256,
+  256
+ ],
+ "Monster/ex01FMbody_R": [
+  128,
+  128
+ ],
+ "Monster/ex01Genocider_1": [
+  256,
+  256
+ ],
+ "Monster/ex01Genocider_2": [
+  256,
+  256
+ ],
+ "Monster/ex01Iceja": [
+  256,
+  256
+ ],
+ "Monster/ex01Icejb": [
+  256,
+  256
+ ],
+ "Monster/ex01SapiTres_body": [
+  256,
+  256
+ ],
+ "Monster/ex01SapiTres_body01": [
+  128,
+  128
+ ],
+ "Monster/ex01SapiTres_root": [
+  64,
+  64
+ ],
+ "Monster/ex01SapiTresleaf_R": [
+  128,
+  128
+ ],
+ "Monster/ex01SoultreeC": [
+  256,
+  256
+ ],
+ "Monster/ex01branch": [
+  32,
+  128
+ ],
+ "Monster/ex01buserbody": [
+  256,
+  256
+ ],
+ "Monster/ex01busersword": [
+  128,
+  128
+ ],
+ "Monster/ex01cantas_01": [
+  256,
+  256
+ ],
+ "Monster/ex01cantas_02": [
+  128,
+  128
+ ],
+ "Monster/ex01cantas_04": [
+  128,
+  128
+ ],
+ "Monster/ex01cantas_R": [
+  128,
+  128
+ ],
+ "Monster/ex01coolertin_R": [
+  64,
+  64
+ ],
+ "Monster/ex01coolertin_body": [
+  256,
+  256
+ ],
+ "Monster/ex01coolertinleg_R": [
+  64,
+  64
+ ],
+ "Monster/ex01forestgost": [
+  256,
+  256
+ ],
+ "Monster/ex01forestgost_should": [
+  128,
+  128
+ ],
+ "Monster/ex01giantmemud_R": [
+  64,
+  64
+ ],
+ "Monster/ex01giantmemud_body": [
+  256,
+  256
+ ],
+ "Monster/ex01giantmemud_fur01": [
+  128,
+  128
+ ],
+ "Monster/ex01gigantis": [
+  256,
+  256
+ ],
+ "Monster/ex01gigantis_axl": [
+  256,
+  256
+ ],
+ "Monster/ex01gigantiscorn_R": [
+  64,
+  64
+ ],
+ "Monster/ex01green_shadowmontype": [
+  256,
+  256
+ ],
+ "Monster/ex01green_shadowschma": [
+  128,
+  128
+ ],
+ "Monster/ex01icenight": [
+  256,
+  256
+ ],
+ "Monster/ex01icenight2": [
+  256,
+  256
+ ],
+ "Monster/ex01leaves": [
+  64,
+  64
+ ],
+ "Monster/ex01ma": [
+  256,
+  256
+ ],
+ "Monster/ex01mono3": [
+  256,
+  256
+ ],
+ "Monster/ex01prizm": [
+  32,
+  64
+ ],
+ "Monster/ex01shadow_weapons": [
+  128,
+  128
+ ],
+ "Monster/ex01shadowmontype": [
+  128,
+  128
+ ],
+ "Monster/ex01weaponA": [
+  128,
+  128
+ ],
+ "Monster/ex01weaponB": [
+  128,
+  128
+ ],
+ "Monster/eyecoloreffect_R": [
+  128,
+  128
+ ],
+ "Monster/fairybody": [
+  256,
+  256
+ ],
+ "Monster/fairyface": [
+  128,
+  128
+ ],
+ "Monster/fairywe": [
+  64,
+  128
+ ],
+ "Monster/fairywing": [
+  128,
+  256
+ ],
+ "Monster/ferea_general_cloak_base": [
+  128,
+  256
+ ],
+ "Monster/ferea_general_items_base": [
+  256,
+  256
+ ],
+ "Monster/ferea_general_shoulder_base": [
+  128,
+  128
+ ],
+ "Monster/ferea_generalbody_base": [
+  256,
+  256
+ ],
+ "Monster/fireeffect": [
+  128,
+  128
+ ],
+ "Monster/floorlight2_R": [
+  64,
+  128
+ ],
+ "Monster/forestgost": [
+  256,
+  256
+ ],
+ "Monster/forestgost_2": [
+  256,
+  256
+ ],
+ "Monster/forestgost_should": [
+  128,
+  128
+ ],
+ "Monster/forestgost_should_2": [
+  128,
+  128
+ ],
+ "Monster/fr00": [
+  256,
+  256
+ ],
+ "Monster/fs00": [
+  256,
+  128
+ ],
+ "Monster/fs00Bhamutred_R": [
+  256,
+  128
+ ],
+ "Monster/fs00_Bhamut_Red": [
+  256,
+  128
+ ],
+ "Monster/fs00_Bhamut_Red2": [
+  256,
+  128
+ ],
+ "Monster/fs01": [
+  128,
+  128
+ ],
+ "Monster/fs01Bhamutred_R": [
+  128,
+  128
+ ],
+ "Monster/fs01_Bhamut_Red": [
+  128,
+  128
+ ],
+ "Monster/fs01_Bhamut_Red2": [
+  128,
+  128
+ ],
+ "Monster/gallia_dragon_wing": [
+  256,
+  256
+ ],
+ "Monster/gallia_mainbody": [
+  256,
+  256
+ ],
+ "Monster/gallia_spear": [
+  32,
+  256
+ ],
+ "Monster/gargoyle1": [
+  256,
+  256
+ ],
+ "Monster/gargoyle2": [
+  256,
+  256
+ ],
+ "Monster/garp": [
+  64,
+  64
+ ],
+ "Monster/gate": [
+  128,
+  256
+ ],
+ "Monster/gh1": [
+  256,
+  256
+ ],
+ "Monster/gh2": [
+  256,
+  256
+ ],
+ "Monster/giantmemud_R": [
+  64,
+  64
+ ],
+ "Monster/giantmemud_body": [
+  256,
+  256
+ ],
+ "Monster/giantmemud_fur": [
+  128,
+  128
+ ],
+ "Monster/gigantis": [
+  256,
+  256
+ ],
+ "Monster/gigantis_axl": [
+  256,
+  256
+ ],
+ "Monster/gigantiscorn_R": [
+  64,
+  64
+ ],
+ "Monster/glass": [
+  128,
+  64
+ ],
+ "Monster/gloves2": [
+  128,
+  128
+ ],
+ "Monster/gorizungal": [
+  128,
+  128
+ ],
+ "Monster/gp01": [
+  256,
+  256
+ ],
+ "Monster/gp02": [
+  64,
+  64
+ ],
+ "Monster/gra": [
+  256,
+  64
+ ],
+ "Monster/gra3": [
+  128,
+  128
+ ],
+ "Monster/green_shadowmontype": [
+  256,
+  256
+ ],
+ "Monster/green_shadowschma": [
+  128,
+  128
+ ],
+ "Monster/guard_alpha": [
+  128,
+  128
+ ],
+ "Monster/guard_body": [
+  256,
+  256
+ ],
+ "Monster/guard_weapon": [
+  128,
+  128
+ ],
+ "Monster/h_r": [
+  64,
+  128
+ ],
+ "Monster/harehair": [
+  64,
+  128
+ ],
+ "Monster/harpy_01": [
+  256,
+  256
+ ],
+ "Monster/harpy_02": [
+  256,
+  256
+ ],
+ "Monster/head": [
+  128,
+  128
+ ],
+ "Monster/head_1_3": [
+  64,
+  128
+ ],
+ "Monster/head_blood_2": [
+  64,
+  128
+ ],
+ "Monster/healer": [
+  256,
+  256
+ ],
+ "Monster/helmat_01": [
+  32,
+  32
+ ],
+ "Monster/helmet2": [
+  64,
+  64
+ ],
+ "Monster/hend01f": [
+  128,
+  128
+ ],
+ "Monster/hend03": [
+  256,
+  256
+ ],
+ "Monster/hendnail_R": [
+  32,
+  32
+ ],
+ "Monster/hendnailr_R": [
+  32,
+  32
+ ],
+ "Monster/hh": [
+  32,
+  64
+ ],
+ "Monster/ho9_11": [
+  256,
+  256
+ ],
+ "Monster/ho9_2": [
+  128,
+  64
+ ],
+ "Monster/hop01": [
+  256,
+  256
+ ],
+ "Monster/hound_head01": [
+  64,
+  64
+ ],
+ "Monster/hound_head02": [
+  64,
+  64
+ ],
+ "Monster/hound_lower": [
+  128,
+  128
+ ],
+ "Monster/hp00": [
+  128,
+  256
+ ],
+ "Monster/hp01": [
+  128,
+  128
+ ],
+ "Monster/hs_horse02A": [
+  64,
+  64
+ ],
+ "Monster/hs_horse02B": [
+  64,
+  64
+ ],
+ "Monster/hs_horse02C": [
+  64,
+  64
+ ],
+ "Monster/hs_horse02D": [
+  64,
+  64
+ ],
+ "Monster/hs_horseA": [
+  128,
+  128
+ ],
+ "Monster/hs_horseB": [
+  128,
+  128
+ ],
+ "Monster/hs_horseC": [
+  128,
+  128
+ ],
+ "Monster/hs_horseD": [
+  128,
+  128
+ ],
+ "Monster/ibghost": [
+  256,
+  256
+ ],
+ "Monster/ice_m": [
+  128,
+  128
+ ],
+ "Monster/ice_type02": [
+  128,
+  128
+ ],
+ "Monster/icenight": [
+  256,
+  256
+ ],
+ "Monster/icenight2": [
+  256,
+  256
+ ],
+ "Monster/icewalker_R": [
+  256,
+  256
+ ],
+ "Monster/icewalker_body": [
+  256,
+  256
+ ],
+ "Monster/illumi128": [
+  128,
+  128
+ ],
+ "Monster/illumi128_power": [
+  128,
+  128
+ ],
+ "Monster/ironrider": [
+  256,
+  256
+ ],
+ "Monster/ironrider_red": [
+  256,
+  256
+ ],
+ "Monster/ironriderarrow": [
+  32,
+  32
+ ],
+ "Monster/ironrideritem": [
+  64,
+  128
+ ],
+ "Monster/it": [
+  128,
+  128
+ ],
+ "Monster/it_3": [
+  128,
+  128
+ ],
+ "Monster/it_blood2_2": [
+  128,
+  128
+ ],
+ "Monster/iui01": [
+  256,
+  256
+ ],
+ "Monster/iui01_renew01": [
+  256,
+  256
+ ],
+ "Monster/iui01_renew02": [
+  256,
+  256
+ ],
+ "Monster/iui02_renew01": [
+  64,
+  64
+ ],
+ "Monster/iui02_renew02": [
+  64,
+  64
+ ],
+ "Monster/jacquard_spirit_1": [
+  256,
+  256
+ ],
+ "Monster/jacquard_spirit_2": [
+  256,
+  256
+ ],
+ "Monster/japan_umbrella01": [
+  256,
+  256
+ ],
+ "Monster/japan_umbrella03": [
+  128,
+  128
+ ],
+ "Monster/kato_body": [
+  256,
+  256
+ ],
+ "Monster/kato_sward": [
+  64,
+  128
+ ],
+ "Monster/kato_wing": [
+  128,
+  128
+ ],
+ "Monster/king09": [
+  256,
+  256
+ ],
+ "Monster/king_bug01": [
+  256,
+  256
+ ],
+ "Monster/king_bug02": [
+  256,
+  256
+ ],
+ "Monster/king_bug03": [
+  128,
+  64
+ ],
+ "Monster/king_golem01": [
+  256,
+  256
+ ],
+ "Monster/king_golem02": [
+  256,
+  256
+ ],
+ "Monster/king_golem03": [
+  128,
+  128
+ ],
+ "Monster/king_golem04": [
+  32,
+  32
+ ],
+ "Monster/king_golem04_red": [
+  32,
+  32
+ ],
+ "Monster/kni00": [
+  128,
+  256
+ ],
+ "Monster/kni01": [
+  128,
+  128
+ ],
+ "Monster/kni02": [
+  64,
+  64
+ ],
+ "Monster/knightunion_body": [
+  256,
+  256
+ ],
+ "Monster/knightunion_cloth": [
+  64,
+  128
+ ],
+ "Monster/kuo00": [
+  256,
+  256
+ ],
+ "Monster/kuo00_renew01": [
+  256,
+  256
+ ],
+ "Monster/kuo01": [
+  64,
+  128
+ ],
+ "Monster/kuo01_renew01": [
+  64,
+  128
+ ],
+ "Monster/kuo02": [
+  128,
+  256
+ ],
+ "Monster/kuo02_renew01": [
+  128,
+  256
+ ],
+ "Monster/lava": [
+  128,
+  64
+ ],
+ "Monster/lavagiantAa": [
+  256,
+  256
+ ],
+ "Monster/lavagiantAb": [
+  128,
+  128
+ ],
+ "Monster/lavagiantAc": [
+  128,
+  128
+ ],
+ "Monster/lavagiantBa": [
+  256,
+  256
+ ],
+ "Monster/lavagiantBb": [
+  128,
+  128
+ ],
+ "Monster/lavagiantBc": [
+  128,
+  128
+ ],
+ "Monster/leaves": [
+  64,
+  64
+ ],
+ "Monster/leaves_2": [
+  64,
+  64
+ ],
+ "Monster/legs": [
+  256,
+  256
+ ],
+ "Monster/legs_R": [
+  128,
+  128
+ ],
+ "Monster/lion_001": [
+  256,
+  256
+ ],
+ "Monster/lobfur": [
+  32,
+  32
+ ],
+ "Monster/lobster": [
+  256,
+  256
+ ],
+ "Monster/lpo01": [
+  256,
+  256
+ ],
+ "Monster/lpo01_renew": [
+  256,
+  256
+ ],
+ "Monster/m1": [
+  128,
+  256
+ ],
+ "Monster/ma001": [
+  32,
+  64
+ ],
+ "Monster/ma001_3": [
+  32,
+  64
+ ],
+ "Monster/ma001_blood_2": [
+  32,
+  64
+ ],
+ "Monster/ma2": [
+  32,
+  32
+ ],
+ "Monster/ma2_3": [
+  32,
+  32
+ ],
+ "Monster/ma2_blood_2": [
+  32,
+  32
+ ],
+ "Monster/ma_1": [
+  256,
+  256
+ ],
+ "Monster/magic_BB": [
+  64,
+  64
+ ],
+ "Monster/magic_BB_renew": [
+  128,
+  128
+ ],
+ "Monster/magicstore_R": [
+  32,
+  32
+ ],
+ "Monster/maginc_text": [
+  256,
+  64
+ ],
+ "Monster/maginc_text_red": [
+  256,
+  64
+ ],
+ "Monster/magmahook_01": [
+  256,
+  256
+ ],
+ "Monster/manto": [
+  128,
+  256
+ ],
+ "Monster/medusa01_attach": [
+  256,
+  256
+ ],
+ "Monster/medusa01_attach_3": [
+  256,
+  256
+ ],
+ "Monster/medusa01_body": [
+  256,
+  256
+ ],
+ "Monster/medusa01_body_3": [
+  256,
+  256
+ ],
+ "Monster/medusa01_tail": [
+  128,
+  128
+ ],
+ "Monster/medusa01_tail_3": [
+  128,
+  128
+ ],
+ "Monster/medusa01_wand": [
+  64,
+  256
+ ],
+ "Monster/medusa01_wing": [
+  128,
+  128
+ ],
+ "Monster/medusa01_wing_1": [
+  128,
+  128
+ ],
+ "Monster/monkey_newyear": [
+  128,
+  128
+ ],
+ "Monster/monkey_newyear2": [
+  64,
+  64
+ ],
+ "Monster/monkey_newyear2_green": [
+  64,
+  64
+ ],
+ "Monster/monkey_newyear2_puple": [
+  64,
+  64
+ ],
+ "Monster/monkey_newyear2_white": [
+  64,
+  64
+ ],
+ "Monster/mono3": [
+  256,
+  256
+ ],
+ "Monster/mono3_2": [
+  256,
+  256
+ ],
+ "Monster/monster257_map1": [
+  256,
+  256
+ ],
+ "Monster/monster257_map2": [
+  256,
+  256
+ ],
+ "Monster/monster257_septormap2": [
+  256,
+  256
+ ],
+ "Monster/monster257_wing": [
+  64,
+  256
+ ],
+ "Monster/monster257_wingbone": [
+  32,
+  256
+ ],
+ "Monster/monster258_armor": [
+  256,
+  256
+ ],
+ "Monster/monster258_skin": [
+  256,
+  256
+ ],
+ "Monster/monster258_wing": [
+  256,
+  256
+ ],
+ "Monster/monster259_1": [
+  256,
+  256
+ ],
+ "Monster/monster259_2": [
+  64,
+  128
+ ],
+ "Monster/monster259_3": [
+  256,
+  128
+ ],
+ "Monster/monster259_4": [
+  128,
+  256
+ ],
+ "Monster/monster259_5": [
+  256,
+  128
+ ],
+ "Monster/monster259_Head": [
+  128,
+  128
+ ],
+ "Monster/monster259_skin": [
+  64,
+  64
+ ],
+ "Monster/monster_drskin01_hip": [
+  128,
+  128
+ ],
+ "Monster/monster_drskin01_red": [
+  256,
+  256
+ ],
+ "Monster/monster_drskin03": [
+  128,
+  128
+ ],
+ "Monster/monster_drskin04": [
+  64,
+  64
+ ],
+ "Monster/monster_wolf_weapon": [
+  128,
+  128
+ ],
+ "Monster/monster_worlf": [
+  256,
+  256
+ ],
+ "Monster/monsterofwaterA": [
+  256,
+  256
+ ],
+ "Monster/monsterofwaterB": [
+  128,
+  128
+ ],
+ "Monster/monx01": [
+  256,
+  256
+ ],
+ "Monster/monx02": [
+  128,
+  128
+ ],
+ "Monster/mop01": [
+  128,
+  128
+ ],
+ "Monster/mop02": [
+  256,
+  256
+ ],
+ "Monster/mutantile_alpha": [
+  64,
+  64
+ ],
+ "Monster/mutantile_fire": [
+  256,
+  256
+ ],
+ "Monster/nife_01": [
+  32,
+  128
+ ],
+ "Monster/nife_01_power": [
+  32,
+  128
+ ],
+ "Monster/nife_02f": [
+  64,
+  256
+ ],
+ "Monster/nife_02f_power": [
+  64,
+  256
+ ],
+ "Monster/nightmare_back": [
+  256,
+  256
+ ],
+ "Monster/nightmare_body02": [
+  256,
+  256
+ ],
+ "Monster/nightmaresward": [
+  256,
+  128
+ ],
+ "Monster/nomal_shadows": [
+  128,
+  128
+ ],
+ "Monster/npc_a_01": [
+  64,
+  64
+ ],
+ "Monster/npc_a_02": [
+  64,
+  64
+ ],
+ "Monster/npc_a_03": [
+  32,
+  32
+ ],
+ "Monster/npc_a_04": [
+  64,
+  32
+ ],
+ "Monster/npc_a_05": [
+  32,
+  64
+ ],
+ "Monster/npc_a_07": [
+  32,
+  32
+ ],
+ "Monster/npc_a_08_01": [
+  64,
+  64
+ ],
+ "Monster/npc_a_08_02": [
+  64,
+  64
+ ],
+ "Monster/npc_a_09_01": [
+  64,
+  64
+ ],
+ "Monster/npc_a_09_02": [
+  64,
+  64
+ ],
+ "Monster/npc_a_clothes": [
+  32,
+  32
+ ],
+ "Monster/npc_b1": [
+  128,
+  128
+ ],
+ "Monster/npc_g": [
+  128,
+  128
+ ],
+ "Monster/nude_Item1157": [
+  128,
+  128
+ ],
+ "Monster/ob2": [
+  128,
+  128
+ ],
+ "Monster/ogre": [
+  128,
+  128
+ ],
+ "Monster/ogre1": [
+  256,
+  256
+ ],
+ "Monster/ogre2": [
+  128,
+  128
+ ],
+ "Monster/paraka_Fire": [
+  64,
+  64
+ ],
+ "Monster/pk_mon01": [
+  128,
+  128
+ ],
+ "Monster/pk_mon01_green": [
+  128,
+  128
+ ],
+ "Monster/pk_mon02": [
+  128,
+  128
+ ],
+ "Monster/pk_mon03": [
+  256,
+  256
+ ],
+ "Monster/poisongolem": [
+  256,
+  256
+ ],
+ "Monster/poisongolem01": [
+  64,
+  64
+ ],
+ "Monster/prizm": [
+  32,
+  64
+ ],
+ "Monster/prizm_2": [
+  32,
+  64
+ ],
+ "Monster/prsona_02": [
+  256,
+  256
+ ],
+ "Monster/prsona_02_max": [
+  128,
+  128
+ ],
+ "Monster/prsonas": [
+  128,
+  128
+ ],
+ "Monster/prsonas_max": [
+  128,
+  128
+ ],
+ "Monster/prsonass": [
+  128,
+  32
+ ],
+ "Monster/prsonass_max": [
+  128,
+  32
+ ],
+ "Monster/pt": [
+  128,
+  256
+ ],
+ "Monster/pt2": [
+  128,
+  256
+ ],
+ "Monster/pt3": [
+  128,
+  128
+ ],
+ "Monster/quartermaster_body": [
+  256,
+  256
+ ],
+ "Monster/quartermaster_cloth": [
+  64,
+  128
+ ],
+ "Monster/quartermaster_weapon": [
+  128,
+  256
+ ],
+ "Monster/raymond_body": [
+  256,
+  256
+ ],
+ "Monster/raymond_sword": [
+  128,
+  128
+ ],
+ "Monster/raymond_wingA": [
+  128,
+  128
+ ],
+ "Monster/raymond_wingB": [
+  128,
+  128
+ ],
+ "Monster/raymond_wing_R": [
+  32,
+  64
+ ],
+ "Monster/red_shadowmontype": [
+  256,
+  256
+ ],
+ "Monster/red_shadowschma": [
+  128,
+  128
+ ],
+ "Monster/remonelf": [
+  256,
+  256
+ ],
+ "Monster/riquidep": [
+  128,
+  128
+ ],
+ "Monster/rt03": [
+  256,
+  256
+ ],
+ "Monster/sander2": [
+  64,
+  128
+ ],
+ "Monster/sander2_1": [
+  64,
+  128
+ ],
+ "Monster/santa_circle": [
+  32,
+  64
+ ],
+ "Monster/saramanda_arms": [
+  256,
+  256
+ ],
+ "Monster/saramanda_armsD": [
+  256,
+  256
+ ],
+ "Monster/saramanda_armswing": [
+  256,
+  256
+ ],
+ "Monster/saramanda_armswingD": [
+  256,
+  256
+ ],
+ "Monster/saramanda_body": [
+  256,
+  256
+ ],
+ "Monster/saramanda_bodyD": [
+  256,
+  256
+ ],
+ "Monster/saramanda_effectfrie": [
+  128,
+  128
+ ],
+ "Monster/saramanda_head": [
+  128,
+  128
+ ],
+ "Monster/saramanda_headD": [
+  128,
+  128
+ ],
+ "Monster/saramanda_legs": [
+  256,
+  256
+ ],
+ "Monster/saramanda_legsD": [
+  256,
+  256
+ ],
+ "Monster/saramanda_wings": [
+  256,
+  256
+ ],
+ "Monster/saramanda_wingsD": [
+  256,
+  256
+ ],
+ "Monster/satan_a": [
+  256,
+  256
+ ],
+ "Monster/satyros1": [
+  256,
+  256
+ ],
+ "Monster/satyros2": [
+  64,
+  64
+ ],
+ "Monster/scent": [
+  256,
+  256
+ ],
+ "Monster/scentSwordA": [
+  64,
+  128
+ ],
+ "Monster/scentSwordB": [
+  64,
+  128
+ ],
+ "Monster/scentbody_R": [
+  64,
+  64
+ ],
+ "Monster/scentsword_R": [
+  64,
+  64
+ ],
+ "Monster/sd1": [
+  256,
+  256
+ ],
+ "Monster/sd1_red": [
+  256,
+  256
+ ],
+ "Monster/sdBlackTiger02_R": [
+  32,
+  32
+ ],
+ "Monster/sdBlackTiger03_R": [
+  32,
+  32
+ ],
+ "Monster/sdBlackTiger04_R": [
+  32,
+  32
+ ],
+ "Monster/sdBlackTiger05_R": [
+  32,
+  32
+ ],
+ "Monster/sd_BlackTiger01": [
+  128,
+  128
+ ],
+ "Monster/sd_BlackTiger02": [
+  32,
+  32
+ ],
+ "Monster/sd_BlackTiger03": [
+  32,
+  32
+ ],
+ "Monster/sd_BlackTiger04": [
+  32,
+  32
+ ],
+ "Monster/sd_BlackTiger05": [
+  32,
+  32
+ ],
+ "Monster/sd_EventDog01": [
+  128,
+  128
+ ],
+ "Monster/sd_EventDog02": [
+  128,
+  128
+ ],
+ "Monster/sd_EventDog03": [
+  128,
+  128
+ ],
+ "Monster/sd_EventDog04": [
+  128,
+  128
+ ],
+ "Monster/sd_EventDog05": [
+  128,
+  128
+ ],
+ "Monster/sd_mouse01A": [
+  256,
+  256
+ ],
+ "Monster/sd_mouse01B": [
+  256,
+  256
+ ],
+ "Monster/sd_mouse01C": [
+  256,
+  256
+ ],
+ "Monster/sd_mouse01D": [
+  256,
+  256
+ ],
+ "Monster/sd_sheepA": [
+  128,
+  128
+ ],
+ "Monster/sd_sheepB": [
+  128,
+  128
+ ],
+ "Monster/sd_sheepC": [
+  128,
+  128
+ ],
+ "Monster/sd_sheepD": [
+  128,
+  128
+ ],
+ "Monster/serufan_arm": [
+  256,
+  256
+ ],
+ "Monster/serufan_wand": [
+  256,
+  256
+ ],
+ "Monster/serufan_wing": [
+  256,
+  256
+ ],
+ "Monster/serufanhair_R": [
+  64,
+  64
+ ],
+ "Monster/seta1": [
+  256,
+  256
+ ],
+ "Monster/setb": [
+  128,
+  128
+ ],
+ "Monster/shadow_c": [
+  64,
+  64
+ ],
+ "Monster/shadow_weapons": [
+  128,
+  128
+ ],
+ "Monster/shadowmontype": [
+  64,
+  64
+ ],
+ "Monster/shindorubi": [
+  32,
+  32
+ ],
+ "Monster/shindorubi02": [
+  32,
+  32
+ ],
+ "Monster/shindozombi01": [
+  256,
+  256
+ ],
+ "Monster/shindozombi02": [
+  256,
+  256
+ ],
+ "Monster/skR": [
+  256,
+  128
+ ],
+ "Monster/skullchrom_H": [
+  64,
+  64
+ ],
+ "Monster/slime_R": [
+  256,
+  256
+ ],
+ "Monster/snake": [
+  64,
+  32
+ ],
+ "Monster/snow_queen01": [
+  128,
+  128
+ ],
+ "Monster/snow_queen02": [
+  128,
+  32
+ ],
+ "Monster/snow_queen03": [
+  32,
+  32
+ ],
+ "Monster/snowking": [
+  128,
+  128
+ ],
+ "Monster/snowman": [
+  128,
+  128
+ ],
+ "Monster/snowman02": [
+  128,
+  128
+ ],
+ "Monster/so_jghwall03": [
+  256,
+  256
+ ],
+ "Monster/so_jghwall04": [
+  256,
+  256
+ ],
+ "Monster/so_tr04": [
+  128,
+  128
+ ],
+ "Monster/so_tr05": [
+  128,
+  128
+ ],
+ "Monster/soldier_shield_body": [
+  256,
+  256
+ ],
+ "Monster/soldier_shield_weapon": [
+  128,
+  128
+ ],
+ "Monster/soram01": [
+  256,
+  256
+ ],
+ "Monster/soram02": [
+  128,
+  128
+ ],
+ "Monster/spider01": [
+  32,
+  64
+ ],
+ "Monster/spider02": [
+  64,
+  64
+ ],
+ "Monster/splinterwolf": [
+  256,
+  256
+ ],
+ "Monster/splinterwolfef01_R": [
+  64,
+  64
+ ],
+ "Monster/splinterwolfef_R": [
+  64,
+  64
+ ],
+ "Monster/splinterwolffur": [
+  128,
+  128
+ ],
+ "Monster/splinterwolffur_tail": [
+  128,
+  32
+ ],
+ "Monster/st091": [
+  256,
+  256
+ ],
+ "Monster/starp00": [
+  256,
+  256
+ ],
+ "Monster/starp00_renew": [
+  256,
+  256
+ ],
+ "Monster/stmop01": [
+  256,
+  256
+ ],
+ "Monster/stmop02": [
+  64,
+  128
+ ],
+ "Monster/stmop03": [
+  64,
+  64
+ ],
+ "Monster/ston1": [
+  64,
+  64
+ ],
+ "Monster/stonegolem": [
+  256,
+  256
+ ],
+ "Monster/strangehare": [
+  128,
+  128
+ ],
+ "Monster/strangerabbit_body": [
+  256,
+  256
+ ],
+ "Monster/strangerabbit_eyes": [
+  32,
+  32
+ ],
+ "Monster/strangerabbit_fur": [
+  64,
+  64
+ ],
+ "Monster/sub_jerent_body": [
+  256,
+  256
+ ],
+ "Monster/sub_jerent_colth": [
+  256,
+  256
+ ],
+ "Monster/sub_jerent_weapon_edge": [
+  64,
+  128
+ ],
+ "Monster/sub_jerent_weapon_spear": [
+  64,
+  128
+ ],
+ "Monster/subcommander_ercane_R": [
+  32,
+  64
+ ],
+ "Monster/subcommander_ercane_back": [
+  32,
+  64
+ ],
+ "Monster/subcommander_ercane_body": [
+  256,
+  256
+ ],
+ "Monster/subcommander_ercane_weapon": [
+  64,
+  128
+ ],
+ "Monster/subcommander_ercane_wing": [
+  128,
+  128
+ ],
+ "Monster/suhobody01": [
+  256,
+  256
+ ],
+ "Monster/suhobody02": [
+  128,
+  128
+ ],
+ "Monster/sulnalbag": [
+  256,
+  256
+ ],
+ "Monster/swampWizardAlpha": [
+  128,
+  128
+ ],
+ "Monster/swampWizard_red": [
+  256,
+  256
+ ],
+ "Monster/swampenti_alpha": [
+  64,
+  64
+ ],
+ "Monster/swampenti_fire": [
+  256,
+  256
+ ],
+ "Monster/tail": [
+  128,
+  128
+ ],
+ "Monster/tail_power": [
+  128,
+  128
+ ],
+ "Monster/tgh03": [
+  32,
+  64
+ ],
+ "Monster/totemgolem_body": [
+  256,
+  256
+ ],
+ "Monster/totemgolem_leaf": [
+  128,
+  128
+ ],
+ "Monster/tree2_nomplat": [
+  256,
+  256
+ ],
+ "Monster/tree_eyes": [
+  64,
+  64
+ ],
+ "Monster/tree_nomarms": [
+  256,
+  256
+ ],
+ "Monster/tree_nomback": [
+  256,
+  256
+ ],
+ "Monster/tree_nomfrontbody": [
+  256,
+  256
+ ],
+ "Monster/tree_nomhead": [
+  256,
+  256
+ ],
+ "Monster/tree_nomleg": [
+  256,
+  256
+ ],
+ "Monster/tree_nomtallo": [
+  64,
+  64
+ ],
+ "Monster/tree_sataguni": [
+  128,
+  128
+ ],
+ "Monster/treemonster01": [
+  128,
+  128
+ ],
+ "Monster/treemonster01_2": [
+  128,
+  128
+ ],
+ "Monster/treemonster02": [
+  256,
+  256
+ ],
+ "Monster/treemonster02_2": [
+  256,
+  256
+ ],
+ "Monster/tuls_bug": [
+  64,
+  64
+ ],
+ "Monster/uo00": [
+  64,
+  128
+ ],
+ "Monster/uo01": [
+  32,
+  64
+ ],
+ "Monster/vermont_body": [
+  256,
+  256
+ ],
+ "Monster/vermont_weapon": [
+  256,
+  256
+ ],
+ "Monster/w": [
+  256,
+  256
+ ],
+ "Monster/w_merchant_a": [
+  128,
+  128
+ ],
+ "Monster/wa1": [
+  128,
+  128
+ ],
+ "Monster/wa2": [
+  128,
+  128
+ ],
+ "Monster/wa3": [
+  128,
+  128
+ ],
+ "Monster/waterFall2": [
+  64,
+  64
+ ],
+ "Monster/weaponA": [
+  128,
+  128
+ ],
+ "Monster/weaponB": [
+  128,
+  128
+ ],
+ "Monster/werewolf": [
+  256,
+  256
+ ],
+ "Monster/wheel": [
+  256,
+  256
+ ],
+ "Monster/wizard_gloves_02": [
+  32,
+  64
+ ],
+ "Monster/wizard_head_02": [
+  64,
+  64
+ ],
+ "Monster/wizard_lower_02": [
+  64,
+  64
+ ],
+ "Monster/wizard_upper_02": [
+  64,
+  64
+ ],
+ "Monster/woddenbeast_red": [
+  256,
+  256
+ ],
+ "Monster/woddenbeastalpha": [
+  128,
+  128
+ ],
+ "Monster/wolf01": [
+  128,
+  128
+ ],
+ "Monster/wolf03": [
+  128,
+  128
+ ],
+ "Monster/wolf_bandage": [
+  128,
+  32
+ ],
+ "Monster/wolfa01": [
+  128,
+  128
+ ],
+ "Monster/wolfbody": [
+  128,
+  128
+ ],
+ "Monster/wolfhair": [
+  128,
+  128
+ ],
+ "Monster/woosi01": [
+  256,
+  256
+ ],
+ "Monster/woosi02": [
+  64,
+  64
+ ],
+ "Monster/woosidezang01": [
+  256,
+  256
+ ],
+ "Monster/woosidezang02": [
+  256,
+  256
+ ],
+ "Monster/wst3": [
+  256,
+  256
+ ],
+ "Monster/ww2": [
+  128,
+  256
+ ],
+ "Monster/wwo": [
+  128,
+  128
+ ],
+ "Monster/youngza01": [
+  256,
+  256
+ ],
+ "Monster/youngza022": [
+  128,
+  128
+ ],
+ "Monster/youngza03_R": [
+  64,
+  128
+ ],
+ "Monster/zombie01_body": [
+  256,
+  256
+ ],
+ "Monster/zombie01_cloth": [
+  128,
+  128
+ ],
+ "Monster/zombie02_body": [
+  256,
+  256
+ ],
+ "Monster/zombie02_cloth": [
+  128,
+  128
+ ],
+ "Monster/zombie03_R": [
+  64,
+  64
+ ],
+ "Monster/zzuObeliskD03_R": [
+  64,
+  128
+ ],
+ "Monster/zzuObeliskE03_R": [
+  64,
+  64
+ ],
+ "Monster/zzu_ObeliskD02": [
+  256,
+  256
+ ],
+ "Monster/zzu_ObeliskD03": [
+  64,
+  128
+ ],
+ "Monster/zzu_ObeliskE02": [
+  256,
+  256
+ ],
+ "NPC/NPC_cristeen_body": [
+  256,
+  256
+ ],
+ "NPC/NPC_cristeen_scarf": [
+  128,
+  128
+ ],
+ "NPC/NPC_dopleganger_body": [
+  256,
+  256
+ ],
+ "NPC/NPC_dopleganger_head": [
+  128,
+  128
+ ],
+ "NPC/NPC_dopleganger_stone": [
+  64,
+  64
+ ],
+ "NPC/NPC_dopleganger_sward": [
+  32,
+  128
+ ],
+ "NPC/NPC_dopleganger_wing": [
+  128,
+  128
+ ],
+ "NPC/NPC_julia_body": [
+  256,
+  256
+ ],
+ "NPC/NPC_julia_hair": [
+  128,
+  128
+ ],
+ "NPC/NpcCheckFloor": [
+  128,
+  128
+ ],
+ "NPC/NpcCheckFloor_R": [
+  128,
+  128
+ ],
+ "NPC/armorillusion": [
+  128,
+  256
+ ],
+ "NPC/barnert": [
+  256,
+  256
+ ],
+ "NPC/birdnpc": [
+  128,
+  128
+ ],
+ "NPC/blackhole": [
+  128,
+  128
+ ],
+ "NPC/blwind": [
+  32,
+  32
+ ],
+ "NPC/bnpc01": [
+  64,
+  128
+ ],
+ "NPC/bnpc02": [
+  32,
+  32
+ ],
+ "NPC/bodyillusion": [
+  128,
+  256
+ ],
+ "NPC/boiboit": [
+  128,
+  64
+ ],
+ "NPC/boots_07": [
+  64,
+  64
+ ],
+ "NPC/boots_12": [
+  64,
+  64
+ ],
+ "NPC/carriage": [
+  256,
+  256
+ ],
+ "NPC/chairbois": [
+  128,
+  64
+ ],
+ "NPC/cigraette_pipe": [
+  64,
+  32
+ ],
+ "NPC/cmon_R": [
+  64,
+  64
+ ],
+ "NPC/crown": [
+  128,
+  128
+ ],
+ "NPC/dksbody": [
+  128,
+  128
+ ],
+ "NPC/dkswing": [
+  64,
+  32
+ ],
+ "NPC/doorkeeper_cane": [
+  64,
+  128
+ ],
+ "NPC/doorkeeper_cloth": [
+  64,
+  128
+ ],
+ "NPC/doorkeeper_lower": [
+  128,
+  128
+ ],
+ "NPC/doorkeeper_upper": [
+  128,
+  128
+ ],
+ "NPC/doorkeeperbody_R": [
+  128,
+  128
+ ],
+ "NPC/drums": [
+  128,
+  128
+ ],
+ "NPC/duprian_body": [
+  256,
+  256
+ ],
+ "NPC/duprian_coat": [
+  256,
+  256
+ ],
+ "NPC/duprian_head": [
+  128,
+  128
+ ],
+ "NPC/ferline": [
+  256,
+  128
+ ],
+ "NPC/fire_02": [
+  32,
+  32
+ ],
+ "NPC/fire_03": [
+  32,
+  32
+ ],
+ "NPC/foot": [
+  32,
+  32
+ ],
+ "NPC/gbarbard": [
+  64,
+  128
+ ],
+ "NPC/gloves_07": [
+  64,
+  64
+ ],
+ "NPC/gloves_12": [
+  64,
+  64
+ ],
+ "NPC/goblball": [
+  64,
+  64
+ ],
+ "NPC/gobldragon": [
+  256,
+  256
+ ],
+ "NPC/goblinmaster": [
+  256,
+  256
+ ],
+ "NPC/guard_gold2": [
+  256,
+  256
+ ],
+ "NPC/guard_hair": [
+  32,
+  32
+ ],
+ "NPC/head_02": [
+  64,
+  64
+ ],
+ "NPC/head_07": [
+  64,
+  64
+ ],
+ "NPC/head_12": [
+  64,
+  64
+ ],
+ "NPC/hound_sword1": [
+  128,
+  32
+ ],
+ "NPC/hpp": [
+  128,
+  256
+ ],
+ "NPC/hs_monica": [
+  256,
+  256
+ ],
+ "NPC/hsmonica_R": [
+  64,
+  64
+ ],
+ "NPC/ju01_R": [
+  128,
+  128
+ ],
+ "NPC/khs_kan2gate002": [
+  256,
+  256
+ ],
+ "NPC/lnn01": [
+  64,
+  128
+ ],
+ "NPC/lower_12": [
+  128,
+  128
+ ],
+ "NPC/lplower": [
+  64,
+  128
+ ],
+ "NPC/lptgq": [
+  128,
+  64
+ ],
+ "NPC/lpwing": [
+  64,
+  128
+ ],
+ "NPC/lumi": [
+  32,
+  32
+ ],
+ "NPC/machine_of_tailor": [
+  128,
+  128
+ ],
+ "NPC/magic_shop012": [
+  32,
+  64
+ ],
+ "NPC/magic_shop01a": [
+  128,
+  128
+ ],
+ "NPC/magic_shop01b": [
+  128,
+  128
+ ],
+ "NPC/magic_shop022": [
+  32,
+  32
+ ],
+ "NPC/magicstore_body": [
+  256,
+  256
+ ],
+ "NPC/magicstore_furcloths": [
+  128,
+  128
+ ],
+ "NPC/manchi": [
+  32,
+  32
+ ],
+ "NPC/mantoillusion": [
+  128,
+  256
+ ],
+ "NPC/medicine1": [
+  32,
+  32
+ ],
+ "NPC/medicine_seller": [
+  256,
+  256
+ ],
+ "NPC/mirazu01": [
+  256,
+  256
+ ],
+ "NPC/mirazu022": [
+  64,
+  64
+ ],
+ "NPC/muujbody": [
+  256,
+  256
+ ],
+ "NPC/muujsword": [
+  128,
+  128
+ ],
+ "NPC/ng01": [
+  256,
+  256
+ ],
+ "NPC/npc": [
+  256,
+  128
+ ],
+ "NPC/npc_mulyak01": [
+  256,
+  256
+ ],
+ "NPC/npcl": [
+  128,
+  128
+ ],
+ "NPC/npcpharmercy01": [
+  256,
+  256
+ ],
+ "NPC/npcpharmercy01a": [
+  32,
+  32
+ ],
+ "NPC/ob": [
+  128,
+  128
+ ],
+ "NPC/ob3": [
+  128,
+  128
+ ],
+ "NPC/receiptnpc_2": [
+  64,
+  128
+ ],
+ "NPC/ricks": [
+  128,
+  256
+ ],
+ "NPC/science": [
+  128,
+  128
+ ],
+ "NPC/science02": [
+  32,
+  32
+ ],
+ "NPC/sebina": [
+  128,
+  128
+ ],
+ "NPC/seta": [
+  256,
+  256
+ ],
+ "NPC/setb": [
+  128,
+  128
+ ],
+ "NPC/ship": [
+  128,
+  128
+ ],
+ "NPC/sidgoblin": [
+  256,
+  256
+ ],
+ "NPC/skin_barbarian_01": [
+  256,
+  256
+ ],
+ "NPC/smith": [
+  128,
+  128
+ ],
+ "NPC/snow_girl": [
+  128,
+  128
+ ],
+ "NPC/snow_girl02": [
+  32,
+  32
+ ],
+ "NPC/snowman": [
+  256,
+  256
+ ],
+ "NPC/snowmantree": [
+  128,
+  128
+ ],
+ "NPC/snowmanwing_R": [
+  128,
+  128
+ ],
+ "NPC/snows": [
+  128,
+  128
+ ],
+ "NPC/songko1": [
+  128,
+  128
+ ],
+ "NPC/songko3_R": [
+  64,
+  64
+ ],
+ "NPC/songko4_R": [
+  128,
+  128
+ ],
+ "NPC/songko5_R": [
+  64,
+  64
+ ],
+ "NPC/songko6_R": [
+  128,
+  128
+ ],
+ "NPC/songkoko": [
+  128,
+  128
+ ],
+ "NPC/songlight2_R": [
+  128,
+  128
+ ],
+ "NPC/songlight_R": [
+  128,
+  128
+ ],
+ "NPC/songsom1": [
+  256,
+  256
+ ],
+ "NPC/songsom2": [
+  256,
+  256
+ ],
+ "NPC/tailor_body": [
+  256,
+  256
+ ],
+ "NPC/tailor_chair": [
+  128,
+  128
+ ],
+ "NPC/tailor_glasses": [
+  64,
+  64
+ ],
+ "NPC/tailor_heair": [
+  128,
+  128
+ ],
+ "NPC/talilor_talbe_pillar": [
+  128,
+  128
+ ],
+ "NPC/terhead": [
+  64,
+  64
+ ],
+ "NPC/tile_02": [
+  64,
+  64
+ ],
+ "NPC/tile_03": [
+  64,
+  64
+ ],
+ "NPC/treasure_chest": [
+  64,
+  64
+ ],
+ "NPC/twlight": [
+  256,
+  256
+ ],
+ "NPC/twlight2": [
+  256,
+  256
+ ],
+ "NPC/upper_02_m": [
+  128,
+  128
+ ],
+ "NPC/upper_02b_m": [
+  32,
+  32
+ ],
+ "NPC/upper_12": [
+  128,
+  128
+ ],
+ "NPC/volo": [
+  256,
+  256
+ ],
+ "NPC/wmerchant": [
+  256,
+  256
+ ],
+ "NPC/wmerhair": [
+  128,
+  128
+ ],
  "Object1/Butterfly": [
   32,
   32
@@ -926,6 +7394,1542 @@
  "Object4/wood03": [
   128,
   128
+ ],
+ "Player/ArmorDeco407": [
+  256,
+  256
+ ],
+ "Player/Boot74": [
+  128,
+  128
+ ],
+ "Player/FArmor": [
+  128,
+  128
+ ],
+ "Player/FBoots": [
+  64,
+  64
+ ],
+ "Player/FGlove": [
+  64,
+  64
+ ],
+ "Player/FHelm": [
+  64,
+  64
+ ],
+ "Player/FPants01": [
+  128,
+  64
+ ],
+ "Player/FPants02": [
+  128,
+  64
+ ],
+ "Player/FShoots_R": [
+  32,
+  64
+ ],
+ "Player/HQSkinClass101": [
+  256,
+  256
+ ],
+ "Player/HQSkinClass110": [
+  256,
+  256
+ ],
+ "Player/HQSkinClass111": [
+  256,
+  256
+ ],
+ "Player/HQSkinClass112": [
+  256,
+  256
+ ],
+ "Player/HQSkinClass113": [
+  256,
+  256
+ ],
+ "Player/HQSkinClass114": [
+  256,
+  256
+ ],
+ "Player/HQSkinClass115": [
+  256,
+  256
+ ],
+ "Player/HQSkinClass202": [
+  256,
+  256
+ ],
+ "Player/HQSkinClass309": [
+  256,
+  256
+ ],
+ "Player/HQSkinClass310": [
+  256,
+  256
+ ],
+ "Player/HQSkinClass311": [
+  256,
+  256
+ ],
+ "Player/HQSkinClass311_1": [
+  32,
+  32
+ ],
+ "Player/HQSkinClass312": [
+  256,
+  256
+ ],
+ "Player/HQSkinClass313": [
+  256,
+  256
+ ],
+ "Player/HQSkinClass314": [
+  256,
+  256
+ ],
+ "Player/HQSkinClass315": [
+  256,
+  256
+ ],
+ "Player/HQSkin_special_01": [
+  256,
+  256
+ ],
+ "Player/HQhair406": [
+  32,
+  128
+ ],
+ "Player/HQhair407": [
+  128,
+  128
+ ],
+ "Player/HQhair_R": [
+  128,
+  128
+ ],
+ "Player/HQlevel_man02": [
+  256,
+  256
+ ],
+ "Player/HQlevel_man022": [
+  256,
+  256
+ ],
+ "Player/HQlevel_man033": [
+  256,
+  256
+ ],
+ "Player/HQskin2Class114": [
+  256,
+  256
+ ],
+ "Player/HQskin2Class314": [
+  256,
+  256
+ ],
+ "Player/HQskinClass109": [
+  256,
+  256
+ ],
+ "Player/HQskinClass401": [
+  256,
+  256
+ ],
+ "Player/HQskinClass402": [
+  256,
+  256
+ ],
+ "Player/HQskinClass403": [
+  256,
+  256
+ ],
+ "Player/HQskinClass404": [
+  256,
+  256
+ ],
+ "Player/HQskinClass405": [
+  256,
+  256
+ ],
+ "Player/HQskinClass406": [
+  256,
+  256
+ ],
+ "Player/HQskinClass407": [
+  256,
+  256
+ ],
+ "Player/HQskin_Class301": [
+  256,
+  256
+ ],
+ "Player/HQskin_Class302": [
+  256,
+  256
+ ],
+ "Player/HQskin_Class303": [
+  256,
+  256
+ ],
+ "Player/HQskin_Class304": [
+  256,
+  256
+ ],
+ "Player/HQskin_Class305": [
+  256,
+  256
+ ],
+ "Player/Helmet74": [
+  64,
+  64
+ ],
+ "Player/Horn": [
+  64,
+  64
+ ],
+ "Player/Item2001_Armor": [
+  128,
+  128
+ ],
+ "Player/Item2001_Boot": [
+  128,
+  128
+ ],
+ "Player/Item2001_Glove": [
+  128,
+  128
+ ],
+ "Player/Item2001_Helm": [
+  64,
+  64
+ ],
+ "Player/Item2001_Pant": [
+  128,
+  128
+ ],
+ "Player/Item2002_Armor": [
+  128,
+  128
+ ],
+ "Player/Item2002_Boot": [
+  128,
+  128
+ ],
+ "Player/Item2002_Glove": [
+  128,
+  128
+ ],
+ "Player/Item2002_Helm": [
+  64,
+  64
+ ],
+ "Player/Item2002_Pant": [
+  128,
+  128
+ ],
+ "Player/Item2002_R": [
+  32,
+  32
+ ],
+ "Player/Item2002_cloth": [
+  32,
+  64
+ ],
+ "Player/Item3002_Armor": [
+  128,
+  128
+ ],
+ "Player/Item3002_Boot": [
+  128,
+  128
+ ],
+ "Player/Item3002_Glove": [
+  128,
+  128
+ ],
+ "Player/Item3002_Head": [
+  32,
+  32
+ ],
+ "Player/Item3002_Helm": [
+  64,
+  64
+ ],
+ "Player/Item3002_Pant": [
+  128,
+  128
+ ],
+ "Player/Item3002_headhair": [
+  32,
+  128
+ ],
+ "Player/Item302_Armor": [
+  128,
+  128
+ ],
+ "Player/Item302_Boot": [
+  64,
+  128
+ ],
+ "Player/Item302_Glove": [
+  64,
+  64
+ ],
+ "Player/Item302_Helm2": [
+  128,
+  128
+ ],
+ "Player/Item302_Pant": [
+  128,
+  128
+ ],
+ "Player/Item4001_Armor": [
+  256,
+  256
+ ],
+ "Player/Item4001_Boot": [
+  128,
+  128
+ ],
+ "Player/Item4001_Glove": [
+  128,
+  128
+ ],
+ "Player/Item4001_Pant": [
+  128,
+  128
+ ],
+ "Player/Item4001_R": [
+  256,
+  256
+ ],
+ "Player/Item4001_cloth": [
+  128,
+  128
+ ],
+ "Player/Item402_Armor": [
+  256,
+  256
+ ],
+ "Player/Item402_Boot": [
+  64,
+  128
+ ],
+ "Player/Item402_Glove": [
+  128,
+  128
+ ],
+ "Player/Item5001_Armor": [
+  256,
+  256
+ ],
+ "Player/Item5001_Boot": [
+  128,
+  128
+ ],
+ "Player/Item5001_Glove": [
+  128,
+  128
+ ],
+ "Player/Item5001_Helm": [
+  128,
+  128
+ ],
+ "Player/Item5001_Pant": [
+  256,
+  256
+ ],
+ "Player/Item761_Armor": [
+  256,
+  256
+ ],
+ "Player/Item761_Helm": [
+  64,
+  64
+ ],
+ "Player/Item761_Pant": [
+  256,
+  256
+ ],
+ "Player/Item761_cloth": [
+  32,
+  64
+ ],
+ "Player/Item762_Armor": [
+  256,
+  256
+ ],
+ "Player/Item762_Helm": [
+  256,
+  256
+ ],
+ "Player/KSbp": [
+  64,
+  128
+ ],
+ "Player/KSgp": [
+  64,
+  64
+ ],
+ "Player/KShp": [
+  64,
+  64
+ ],
+ "Player/KSlp": [
+  128,
+  128
+ ],
+ "Player/KSup": [
+  128,
+  128
+ ],
+ "Player/KSup2": [
+  64,
+  64
+ ],
+ "Player/Kbpp": [
+  64,
+  128
+ ],
+ "Player/Kgpp": [
+  64,
+  64
+ ],
+ "Player/Klpp": [
+  128,
+  128
+ ],
+ "Player/Kmpp": [
+  64,
+  64
+ ],
+ "Player/Kupp": [
+  128,
+  128
+ ],
+ "Player/LevelClass107": [
+  256,
+  256
+ ],
+ "Player/LevelClass207": [
+  256,
+  256
+ ],
+ "Player/LevelClass207_1": [
+  256,
+  256
+ ],
+ "Player/Lower74": [
+  128,
+  128
+ ],
+ "Player/RFighter_Hair": [
+  128,
+  128
+ ],
+ "Player/SFarmor": [
+  256,
+  256
+ ],
+ "Player/SFbody": [
+  256,
+  256
+ ],
+ "Player/SkinClass106_boot": [
+  128,
+  128
+ ],
+ "Player/SkinClass106_glove": [
+  128,
+  128
+ ],
+ "Player/SkinClass106_headhelmet": [
+  32,
+  32
+ ],
+ "Player/SkinClass106_lower": [
+  128,
+  128
+ ],
+ "Player/SkinClass106_upper": [
+  128,
+  128
+ ],
+ "Player/SkinClass106head_N": [
+  64,
+  64
+ ],
+ "Player/SkinClass106headhair_N": [
+  32,
+  128
+ ],
+ "Player/SkinClass301": [
+  256,
+  256
+ ],
+ "Player/SkinClass302": [
+  256,
+  256
+ ],
+ "Player/SkinClass305": [
+  256,
+  256
+ ],
+ "Player/SkinClass306_boot": [
+  128,
+  128
+ ],
+ "Player/SkinClass306_glove": [
+  128,
+  128
+ ],
+ "Player/SkinClass306_lower": [
+  128,
+  128
+ ],
+ "Player/SkinClass306_lowertail": [
+  32,
+  128
+ ],
+ "Player/SkinClass306_upper": [
+  128,
+  128
+ ],
+ "Player/SkinClass306head_N": [
+  64,
+  64
+ ],
+ "Player/SkinClass306headhair01_N": [
+  32,
+  128
+ ],
+ "Player/SkinClass306headhair_N": [
+  32,
+  128
+ ],
+ "Player/SkinClass406_boot": [
+  128,
+  128
+ ],
+ "Player/SkinClass406_glove": [
+  128,
+  128
+ ],
+ "Player/SkinClass406_headhelmet": [
+  32,
+  32
+ ],
+ "Player/SkinClass406_lower": [
+  128,
+  128
+ ],
+ "Player/SkinClass406_upper": [
+  128,
+  128
+ ],
+ "Player/SkinClass406head_N": [
+  64,
+  64
+ ],
+ "Player/SkinClass406headhair_N": [
+  32,
+  128
+ ],
+ "Player/SkinClass506_boot": [
+  64,
+  64
+ ],
+ "Player/SkinClass506_glove": [
+  64,
+  64
+ ],
+ "Player/SkinClass506_headhelmet": [
+  32,
+  32
+ ],
+ "Player/SkinClass506_lower": [
+  128,
+  128
+ ],
+ "Player/SkinClass506_lowertail": [
+  32,
+  128
+ ],
+ "Player/SkinClass506_upper": [
+  128,
+  128
+ ],
+ "Player/SkinClass506head_N": [
+  64,
+  64
+ ],
+ "Player/SkinClass506headhair_N": [
+  32,
+  128
+ ],
+ "Player/SkinClass606_boot": [
+  64,
+  64
+ ],
+ "Player/SkinClass606_glove": [
+  64,
+  64
+ ],
+ "Player/SkinClass606_glovecloth": [
+  64,
+  128
+ ],
+ "Player/SkinClass606_headhelmet": [
+  32,
+  32
+ ],
+ "Player/SkinClass606_lower": [
+  128,
+  128
+ ],
+ "Player/SkinClass606_lowertail": [
+  64,
+  128
+ ],
+ "Player/SkinClass606_upper": [
+  128,
+  128
+ ],
+ "Player/SkinClass606head_N": [
+  64,
+  64
+ ],
+ "Player/SkinClass606headhair_N": [
+  32,
+  128
+ ],
+ "Player/Skin_Class308": [
+  256,
+  256
+ ],
+ "Player/Skinclass106": [
+  256,
+  256
+ ],
+ "Player/Skinclass106_hair": [
+  32,
+  128
+ ],
+ "Player/Skinclass107": [
+  256,
+  256
+ ],
+ "Player/Skinclass107_hair": [
+  64,
+  128
+ ],
+ "Player/Skinclass206_boot": [
+  128,
+  128
+ ],
+ "Player/Skinclass206_glove": [
+  64,
+  64
+ ],
+ "Player/Skinclass206_headhelmet": [
+  32,
+  32
+ ],
+ "Player/Skinclass206_lower": [
+  128,
+  128
+ ],
+ "Player/Skinclass206_lowertail": [
+  32,
+  128
+ ],
+ "Player/Skinclass206_upper": [
+  128,
+  128
+ ],
+ "Player/Skinclass206head_N": [
+  64,
+  64
+ ],
+ "Player/TKnightA": [
+  256,
+  256
+ ],
+ "Player/TKnight_Hair": [
+  128,
+  128
+ ],
+ "Player/Upper74": [
+  128,
+  128
+ ],
+ "Player/armor_arm": [
+  128,
+  128
+ ],
+ "Player/armor_helmet": [
+  64,
+  64
+ ],
+ "Player/armor_legs": [
+  128,
+  128
+ ],
+ "Player/armor_skirt": [
+  128,
+  128
+ ],
+ "Player/armor_upper": [
+  256,
+  256
+ ],
+ "Player/basic_alice3": [
+  256,
+  256
+ ],
+ "Player/basic_alice3_hair": [
+  32,
+  128
+ ],
+ "Player/blackdrager_boots": [
+  64,
+  64
+ ],
+ "Player/blackdrager_gloves": [
+  128,
+  128
+ ],
+ "Player/blackdrager_head": [
+  64,
+  64
+ ],
+ "Player/blackdrager_lower": [
+  128,
+  128
+ ],
+ "Player/blackdrager_upper": [
+  128,
+  128
+ ],
+ "Player/boot_10c": [
+  64,
+  64
+ ],
+ "Player/boots22": [
+  64,
+  64
+ ],
+ "Player/boots_02": [
+  64,
+  64
+ ],
+ "Player/boots_03": [
+  64,
+  64
+ ],
+ "Player/boots_03b": [
+  64,
+  64
+ ],
+ "Player/boots_04": [
+  64,
+  64
+ ],
+ "Player/boots_04b": [
+  32,
+  32
+ ],
+ "Player/boots_04c": [
+  64,
+  64
+ ],
+ "Player/boots_06": [
+  64,
+  64
+ ],
+ "Player/boots_07": [
+  64,
+  64
+ ],
+ "Player/boots_08": [
+  64,
+  64
+ ],
+ "Player/boots_09": [
+  64,
+  64
+ ],
+ "Player/boots_09c": [
+  64,
+  64
+ ],
+ "Player/boots_10": [
+  64,
+  64
+ ],
+ "Player/boots_10b": [
+  32,
+  32
+ ],
+ "Player/boots_11": [
+  64,
+  64
+ ],
+ "Player/boots_13m": [
+  64,
+  64
+ ],
+ "Player/boots_14": [
+  64,
+  64
+ ],
+ "Player/boots_14m": [
+  64,
+  64
+ ],
+ "Player/boots_15": [
+  64,
+  64
+ ],
+ "Player/boots_15m": [
+  64,
+  128
+ ],
+ "Player/boots_17": [
+  64,
+  64
+ ],
+ "Player/boots_18": [
+  64,
+  64
+ ],
+ "Player/boots_E1Test": [
+  64,
+  128
+ ],
+ "Player/boots_bd": [
+  64,
+  64
+ ],
+ "Player/boots_bld": [
+  64,
+  64
+ ],
+ "Player/boots_c07": [
+  64,
+  64
+ ],
+ "Player/boots_s": [
+  128,
+  128
+ ],
+ "Player/cobraset_boots_s": [
+  128,
+  128
+ ],
+ "Player/cobraset_glove_s": [
+  64,
+  128
+ ],
+ "Player/cobraset_hair": [
+  128,
+  128
+ ],
+ "Player/cobraset_head_s": [
+  64,
+  64
+ ],
+ "Player/cobraset_lower_s": [
+  128,
+  128
+ ],
+ "Player/cobraset_upper_s": [
+  256,
+  256
+ ],
+ "Player/dark350boots": [
+  64,
+  64
+ ],
+ "Player/dark350gloves": [
+  64,
+  64
+ ],
+ "Player/dark350helmet": [
+  64,
+  64
+ ],
+ "Player/dark350lower": [
+  128,
+  128
+ ],
+ "Player/dark350upper": [
+  128,
+  128
+ ],
+ "Player/dark400_boots": [
+  64,
+  64
+ ],
+ "Player/dark400_gloves": [
+  64,
+  64
+ ],
+ "Player/dark400_helmet": [
+  64,
+  64
+ ],
+ "Player/dark400_lower": [
+  128,
+  128
+ ],
+ "Player/dark400_upper": [
+  128,
+  128
+ ],
+ "Player/darknight_boots": [
+  64,
+  64
+ ],
+ "Player/darknight_gloves": [
+  128,
+  128
+ ],
+ "Player/darknight_head": [
+  64,
+  64
+ ],
+ "Player/darknight_lower": [
+  128,
+  128
+ ],
+ "Player/darknight_upper": [
+  256,
+  256
+ ],
+ "Player/flamset_boots": [
+  64,
+  64
+ ],
+ "Player/flamset_glove": [
+  64,
+  64
+ ],
+ "Player/flamset_head": [
+  64,
+  64
+ ],
+ "Player/flamset_lower": [
+  128,
+  128
+ ],
+ "Player/flamset_upper": [
+  256,
+  256
+ ],
+ "Player/forest_b1": [
+  128,
+  128
+ ],
+ "Player/forest_b2": [
+  128,
+  128
+ ],
+ "Player/forest_h1": [
+  64,
+  64
+ ],
+ "Player/forest_legs": [
+  32,
+  32
+ ],
+ "Player/glove22": [
+  64,
+  64
+ ],
+ "Player/gloves_02": [
+  64,
+  64
+ ],
+ "Player/gloves_03": [
+  64,
+  64
+ ],
+ "Player/gloves_03b": [
+  64,
+  64
+ ],
+ "Player/gloves_04": [
+  64,
+  64
+ ],
+ "Player/gloves_04c": [
+  64,
+  64
+ ],
+ "Player/gloves_06": [
+  64,
+  64
+ ],
+ "Player/gloves_07": [
+  64,
+  64
+ ],
+ "Player/gloves_08": [
+  64,
+  64
+ ],
+ "Player/gloves_09": [
+  64,
+  64
+ ],
+ "Player/gloves_09c": [
+  64,
+  64
+ ],
+ "Player/gloves_10": [
+  64,
+  64
+ ],
+ "Player/gloves_10c": [
+  64,
+  64
+ ],
+ "Player/gloves_11": [
+  64,
+  64
+ ],
+ "Player/gloves_13m": [
+  64,
+  64
+ ],
+ "Player/gloves_14": [
+  64,
+  64
+ ],
+ "Player/gloves_14m": [
+  64,
+  64
+ ],
+ "Player/gloves_15": [
+  64,
+  64
+ ],
+ "Player/gloves_15m": [
+  64,
+  64
+ ],
+ "Player/gloves_17": [
+  64,
+  64
+ ],
+ "Player/gloves_18": [
+  64,
+  64
+ ],
+ "Player/gloves_E1Test": [
+  64,
+  64
+ ],
+ "Player/gloves_bd": [
+  64,
+  64
+ ],
+ "Player/gloves_bld": [
+  64,
+  64
+ ],
+ "Player/gloves_c07": [
+  64,
+  64
+ ],
+ "Player/gloves_s": [
+  64,
+  64
+ ],
+ "Player/hair_Class108": [
+  64,
+  64
+ ],
+ "Player/hair_R": [
+  32,
+  64
+ ],
+ "Player/head22": [
+  64,
+  64
+ ],
+ "Player/head_02": [
+  64,
+  64
+ ],
+ "Player/head_03": [
+  64,
+  64
+ ],
+ "Player/head_04": [
+  64,
+  64
+ ],
+ "Player/head_06": [
+  64,
+  64
+ ],
+ "Player/head_07": [
+  64,
+  64
+ ],
+ "Player/head_08": [
+  64,
+  64
+ ],
+ "Player/head_09": [
+  64,
+  64
+ ],
+ "Player/head_09b": [
+  64,
+  64
+ ],
+ "Player/head_10": [
+  64,
+  64
+ ],
+ "Player/head_11": [
+  64,
+  64
+ ],
+ "Player/head_14m": [
+  64,
+  64
+ ],
+ "Player/head_15m": [
+  64,
+  64
+ ],
+ "Player/head_17": [
+  64,
+  64
+ ],
+ "Player/head_18": [
+  64,
+  64
+ ],
+ "Player/head_E1Test": [
+  64,
+  64
+ ],
+ "Player/head_a01": [
+  64,
+  32
+ ],
+ "Player/head_a02": [
+  64,
+  64
+ ],
+ "Player/head_a03": [
+  64,
+  64
+ ],
+ "Player/head_a04": [
+  64,
+  64
+ ],
+ "Player/head_a05": [
+  64,
+  64
+ ],
+ "Player/head_a06": [
+  32,
+  32
+ ],
+ "Player/head_bd": [
+  64,
+  64
+ ],
+ "Player/head_bld": [
+  64,
+  64
+ ],
+ "Player/helmet_s": [
+  64,
+  64
+ ],
+ "Player/hoblinset_boots": [
+  64,
+  64
+ ],
+ "Player/hoblinset_glove": [
+  128,
+  128
+ ],
+ "Player/hoblinset_lower": [
+  128,
+  128
+ ],
+ "Player/hoblinset_upper": [
+  128,
+  128
+ ],
+ "Player/item1001_Armor": [
+  128,
+  128
+ ],
+ "Player/item1001_Boot": [
+  128,
+  128
+ ],
+ "Player/item1001_Glove": [
+  128,
+  128
+ ],
+ "Player/item1001_Helm": [
+  64,
+  64
+ ],
+ "Player/item1001_Pant": [
+  128,
+  128
+ ],
+ "Player/level_man01": [
+  256,
+  256
+ ],
+ "Player/level_man02": [
+  256,
+  256
+ ],
+ "Player/level_man022": [
+  256,
+  256
+ ],
+ "Player/level_man033": [
+  256,
+  256
+ ],
+ "Player/lower2_15m": [
+  64,
+  64
+ ],
+ "Player/lowerTest2_R": [
+  64,
+  32
+ ],
+ "Player/lowerTest_R": [
+  32,
+  64
+ ],
+ "Player/lower_02_m": [
+  128,
+  128
+ ],
+ "Player/lower_03": [
+  128,
+  128
+ ],
+ "Player/lower_03_m": [
+  128,
+  128
+ ],
+ "Player/lower_03b": [
+  64,
+  64
+ ],
+ "Player/lower_03b_m": [
+  64,
+  64
+ ],
+ "Player/lower_04": [
+  64,
+  64
+ ],
+ "Player/lower_04_m": [
+  128,
+  128
+ ],
+ "Player/lower_04b": [
+  32,
+  32
+ ],
+ "Player/lower_04b_m": [
+  32,
+  32
+ ],
+ "Player/lower_04c": [
+  32,
+  32
+ ],
+ "Player/lower_06": [
+  128,
+  128
+ ],
+ "Player/lower_07_m": [
+  128,
+  128
+ ],
+ "Player/lower_08_m": [
+  128,
+  128
+ ],
+ "Player/lower_09": [
+  128,
+  128
+ ],
+ "Player/lower_09_m": [
+  128,
+  128
+ ],
+ "Player/lower_09b": [
+  64,
+  64
+ ],
+ "Player/lower_09c": [
+  32,
+  32
+ ],
+ "Player/lower_10_m": [
+  128,
+  128
+ ],
+ "Player/lower_10b": [
+  32,
+  32
+ ],
+ "Player/lower_10c": [
+  128,
+  128
+ ],
+ "Player/lower_11": [
+  128,
+  128
+ ],
+ "Player/lower_14": [
+  64,
+  128
+ ],
+ "Player/lower_15": [
+  64,
+  128
+ ],
+ "Player/lower_15m": [
+  128,
+  128
+ ],
+ "Player/lower_17": [
+  128,
+  128
+ ],
+ "Player/lower_18": [
+  64,
+  128
+ ],
+ "Player/lower_E1Test": [
+  64,
+  128
+ ],
+ "Player/lower_a06": [
+  32,
+  32
+ ],
+ "Player/lower_s": [
+  128,
+  128
+ ],
+ "Player/lowerta_1": [
+  64,
+  64
+ ],
+ "Player/mg_arm": [
+  64,
+  64
+ ],
+ "Player/mg_boots": [
+  128,
+  128
+ ],
+ "Player/mg_jacket": [
+  128,
+  128
+ ],
+ "Player/mg_under": [
+  64,
+  128
+ ],
+ "Player/rhchupper": [
+  128,
+  128
+ ],
+ "Player/richboots": [
+  64,
+  64
+ ],
+ "Player/richface": [
+  32,
+  32
+ ],
+ "Player/richfama": [
+  64,
+  128
+ ],
+ "Player/richgloves": [
+  64,
+  64
+ ],
+ "Player/richhelmet": [
+  64,
+  64
+ ],
+ "Player/richlower": [
+  128,
+  128
+ ],
+ "Player/sal_s": [
+  128,
+  128
+ ],
+ "Player/skin_Class108": [
+  256,
+  256
+ ],
+ "Player/skin_barbarian_01": [
+  256,
+  256
+ ],
+ "Player/skin_warrior_01": [
+  256,
+  256
+ ],
+ "Player/ssal74": [
+  128,
+  128
+ ],
+ "Player/upper22": [
+  128,
+  128
+ ],
+ "Player/upper_02_m": [
+  128,
+  128
+ ],
+ "Player/upper_02b_m": [
+  32,
+  32
+ ],
+ "Player/upper_03": [
+  128,
+  128
+ ],
+ "Player/upper_03_m": [
+  128,
+  128
+ ],
+ "Player/upper_04": [
+  128,
+  128
+ ],
+ "Player/upper_04_m": [
+  128,
+  128
+ ],
+ "Player/upper_06": [
+  128,
+  128
+ ],
+ "Player/upper_07": [
+  128,
+  128
+ ],
+ "Player/upper_07_m": [
+  128,
+  128
+ ],
+ "Player/upper_07b_m": [
+  32,
+  32
+ ],
+ "Player/upper_08_m": [
+  128,
+  128
+ ],
+ "Player/upper_09": [
+  128,
+  128
+ ],
+ "Player/upper_09_m": [
+  128,
+  128
+ ],
+ "Player/upper_09b_m": [
+  32,
+  32
+ ],
+ "Player/upper_09c": [
+  32,
+  32
+ ],
+ "Player/upper_10_m": [
+  128,
+  128
+ ],
+ "Player/upper_10c": [
+  128,
+  128
+ ],
+ "Player/upper_11": [
+  128,
+  128
+ ],
+ "Player/upper_13m": [
+  128,
+  128
+ ],
+ "Player/upper_14": [
+  128,
+  128
+ ],
+ "Player/upper_14m": [
+  128,
+  128
+ ],
+ "Player/upper_15": [
+  128,
+  128
+ ],
+ "Player/upper_15m": [
+  128,
+  128
+ ],
+ "Player/upper_17": [
+  128,
+  128
+ ],
+ "Player/upper_18": [
+  128,
+  128
+ ],
+ "Player/upper_E1Test": [
+  128,
+  128
+ ],
+ "Player/upper_bd": [
+  128,
+  128
+ ],
+ "Player/upper_bld": [
+  128,
+  128
+ ],
+ "Player/upper_s": [
+  128,
+  256
+ ],
+ "Player/upperta_s": [
+  32,
+  32
  ],
  "World1/TileGrass02": [
   128,

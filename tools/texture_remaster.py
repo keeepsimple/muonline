@@ -20,7 +20,8 @@ Commands:
 
 A whole folder without a manifest or image generation (needs the realesrgan-ncnn-vulkan binary and its models folder,
 https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0):
-  upscale  <Data> <folder> [--only a,b] [--force]   4x Real-ESRGAN -> Client.Main/Assets/Remaster/<folder>/<name>.webp
+  upscale  <Data> <folder> [--only a,b | --only @names.txt] [--scale 4] [--max-size 1024] [--force]
+           Real-ESRGAN -> Client.Main/Assets/Remaster/<folder>/<name>.webp
            Existing remasters are kept unless --force is given.
 """
 
@@ -322,10 +323,13 @@ UPSCALE_SKIP = {"terrainlight", "rain03"}   # a light map; a weather sprite draw
 def upscale_sources(folder):
     """name -> path of the textures worth upscaling."""
     found = {}
-    for file in sorted(os.listdir(folder)):
-        name, ext = os.path.splitext(file)
-        if ext.lower() in (".ozj", ".ozt"):
-            found.setdefault(name.lower(), []).append((name, os.path.join(folder, file)))
+    # The client falls back to <folder>/texture for files missing in the folder itself.
+    for source in (folder, os.path.join(folder, "texture")):
+        known = set(found)
+        for file in sorted(os.listdir(source)) if os.path.isdir(source) else ():
+            name, ext = os.path.splitext(file)
+            if ext.lower() in (".ozj", ".ozt") and name.lower() not in known:
+                found.setdefault(name.lower(), []).append((name, os.path.join(source, file)))
     # The client finds a remaster by name without extension: x.OZJ next to x.OZT cannot be told apart.
     # ponytail: those keep their original texture; put the extension in RemasterKey if they matter.
     return {files[0][0]: files[0][1] for key, files in found.items() if len(files) == 1 and key not in UPSCALE_SKIP}
@@ -343,7 +347,10 @@ def cmd_upscale(args):
     binary = shutil.which(args.realesrgan)
     if not binary:
         sys.exit(f"{args.realesrgan} not found, pass --realesrgan <path>")
-    only = {n.lower() for n in args.only.split(",")} if args.only else None
+    only = None
+    if args.only:
+        names = open(args.only[1:], encoding="utf-8").read().split("\n") if args.only[0] == "@" else args.only.split(",")
+        only = {n.strip().lower() for n in names if n.strip()}
     out_dir = os.path.join(OUT_ROOT, args.folder)
     os.makedirs(out_dir, exist_ok=True)
     done = {os.path.splitext(f)[0].lower() for f in os.listdir(out_dir)}
@@ -355,8 +362,12 @@ def cmd_upscale(args):
         for name, path in upscale_sources(os.path.join(args.data, args.folder)).items():
             if (only and name.lower() not in only) or (name.lower() in done and not args.force):
                 continue
-            image = decode(path)[0]
-            if min(image.size) < MIN_SIZE:
+            try:
+                image = decode(path)[0]
+            except (OSError, ValueError, struct.error) as error:
+                print(f"{name}: skipped, {error}")
+                continue
+            if min(image.size) < MIN_SIZE or max(image.size) >= args.max_size:
                 continue
             rgb = np.asarray(image.convert("RGB"))
             wrap = [repeats(rgb, 0), repeats(rgb, 1)]
@@ -386,7 +397,12 @@ def cmd_upscale(args):
             if image.mode == "RGBA":
                 alpha = np.asarray(image.split()[3].resize(size, Image.BICUBIC))
                 result = np.dstack([result, alpha])
-            Image.fromarray(result).save(os.path.join(out_dir, name + ".webp"), "WEBP", quality=args.quality,
+            scale = min(args.scale, args.max_size / max(image.size))
+            picture = Image.fromarray(result)
+            if scale < 4:
+                size = (round(image.width * scale), round(image.height * scale))
+                picture = picture.resize(size, Image.LANCZOS)
+            picture.save(os.path.join(out_dir, name + ".webp"), "WEBP", quality=args.quality,
                                          method=6, alpha_quality=100, exact=True)
             record_size(args.folder, name, image.size)
             print(f"{name}: {image.size[0]}x{image.size[1]} -> {size[0]}x{size[1]}{' tiling' if tiles else ''}")
@@ -408,6 +424,8 @@ def main():
     p.add_argument("data")
     p.add_argument("folder")
     p.add_argument("--only")
+    p.add_argument("--scale", type=int, choices=(2, 3, 4), default=4)
+    p.add_argument("--max-size", type=int, default=1024)
     p.add_argument("--force", action="store_true")
     p.add_argument("--realesrgan", default="realesrgan-ncnn-vulkan")
     p.add_argument("--grain", type=float, default=0.25)
