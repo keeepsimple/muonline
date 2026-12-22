@@ -112,10 +112,6 @@ namespace Client.Main.Scenes
                 MaxAutomaticRedirections = 5
             };
 
-#if DEBUG
-            handler.ServerCertificateCustomValidationCallback = (_, _, _, _) => true;
-#endif
-
             var client = new HttpClient(handler)
             {
                 Timeout = TimeSpan.FromSeconds(30)
@@ -139,10 +135,6 @@ namespace Client.Main.Scenes
                 MaxAutomaticRedirections = 5,
                 MaxConnectionsPerServer = MaxParallelChunks + 2
             };
-
-#if DEBUG
-            handler.ServerCertificateCustomValidationCallback = (_, _, _, _) => true;
-#endif
 
             var client = new HttpClient(handler)
             {
