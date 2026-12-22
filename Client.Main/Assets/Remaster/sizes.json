@@ -6823,6 +6823,546 @@
   32,
   32
  ],
+ "Object10/Javelins03": [
+  32,
+  32
+ ],
+ "Object10/bacc00": [
+  256,
+  256
+ ],
+ "Object10/bacc01": [
+  128,
+  128
+ ],
+ "Object10/boots_11": [
+  64,
+  64
+ ],
+ "Object10/gloves_11": [
+  64,
+  64
+ ],
+ "Object10/guard_hair": [
+  32,
+  32
+ ],
+ "Object10/head_11": [
+  64,
+  64
+ ],
+ "Object10/kni00": [
+  128,
+  256
+ ],
+ "Object10/kni01": [
+  128,
+  128
+ ],
+ "Object10/lower_11": [
+  128,
+  128
+ ],
+ "Object10/shield06": [
+  64,
+  128
+ ],
+ "Object10/upper_11": [
+  128,
+  128
+ ],
+ "Object11/cloud": [
+  256,
+  256
+ ],
+ "Object11/gyg_R": [
+  256,
+  256
+ ],
+ "Object11/top02_R": [
+  64,
+  256
+ ],
+ "Object11/top02_b": [
+  64,
+  256
+ ],
+ "Object11/top03_B": [
+  64,
+  256
+ ],
+ "Object11/top04_B": [
+  64,
+  256
+ ],
+ "Object12/NDW": [
+  256,
+  128
+ ],
+ "Object12/NDW_R": [
+  256,
+  128
+ ],
+ "Object12/NEWWW": [
+  128,
+  64
+ ],
+ "Object12/NEWW_R": [
+  128,
+  64
+ ],
+ "Object12/NewingEl_R": [
+  128,
+  128
+ ],
+ "Object12/bird": [
+  64,
+  64
+ ],
+ "Object12/br001": [
+  256,
+  256
+ ],
+ "Object12/bro01": [
+  256,
+  256
+ ],
+ "Object12/cs001": [
+  256,
+  256
+ ],
+ "Object12/doorc01": [
+  128,
+  256
+ ],
+ "Object12/hop01": [
+  256,
+  256
+ ],
+ "Object12/ju01": [
+  256,
+  256
+ ],
+ "Object12/ju01_R": [
+  128,
+  128
+ ],
+ "Object12/king01": [
+  256,
+  64
+ ],
+ "Object12/light01": [
+  32,
+  128
+ ],
+ "Object12/light2_R": [
+  32,
+  128
+ ],
+ "Object12/light_R": [
+  32,
+  128
+ ],
+ "Object12/lnn01": [
+  64,
+  128
+ ],
+ "Object12/ng01": [
+  256,
+  256
+ ],
+ "Object12/pan01_B": [
+  32,
+  32
+ ],
+ "Object12/pan_B": [
+  32,
+  32
+ ],
+ "Object12/pan_R": [
+  32,
+  32
+ ],
+ "Object12/pant01": [
+  256,
+  256
+ ],
+ "Object12/pant01_R": [
+  128,
+  128
+ ],
+ "Object12/skin_special_01": [
+  256,
+  256
+ ],
+ "Object12/st09": [
+  256,
+  256
+ ],
+ "Object12/wcd": [
+  128,
+  256
+ ],
+ "Object12/woodc01": [
+  128,
+  256
+ ],
+ "Object19/Trab": [
+  64,
+  128
+ ],
+ "Object19/br001": [
+  256,
+  256
+ ],
+ "Object19/br002": [
+  256,
+  256
+ ],
+ "Object19/br003": [
+  256,
+  256
+ ],
+ "Object19/thi01": [
+  256,
+  256
+ ],
+ "Object2/TileRock01": [
+  256,
+  256
+ ],
+ "Object2/bat01": [
+  64,
+  32
+ ],
+ "Object2/bat02": [
+  64,
+  32
+ ],
+ "Object2/bons": [
+  128,
+  128
+ ],
+ "Object2/deep_dragon": [
+  128,
+  64
+ ],
+ "Object2/deep_wall01": [
+  128,
+  128
+ ],
+ "Object2/deep_wall02": [
+  128,
+  128
+ ],
+ "Object2/deep_wall03": [
+  64,
+  128
+ ],
+ "Object2/deep_wall04": [
+  128,
+  128
+ ],
+ "Object2/deep_wall05": [
+  128,
+  128
+ ],
+ "Object2/deep_wall06": [
+  128,
+  128
+ ],
+ "Object2/deep_wall07": [
+  128,
+  128
+ ],
+ "Object2/deep_wall08": [
+  128,
+  64
+ ],
+ "Object2/deep_wall09": [
+  128,
+  128
+ ],
+ "Object2/deep_wall10": [
+  128,
+  128
+ ],
+ "Object2/deep_wall11": [
+  128,
+  64
+ ],
+ "Object2/deep_wall12": [
+  256,
+  256
+ ],
+ "Object2/fire0a": [
+  32,
+  32
+ ],
+ "Object2/flower_vase": [
+  64,
+  32
+ ],
+ "Object2/logo01": [
+  128,
+  64
+ ],
+ "Object2/mouse": [
+  64,
+  32
+ ],
+ "Object2/squid01": [
+  256,
+  128
+ ],
+ "Object2/squid02": [
+  64,
+  32
+ ],
+ "Object2/steel_01": [
+  32,
+  64
+ ],
+ "Object2/steel_02": [
+  128,
+  128
+ ],
+ "Object2/t17": [
+  64,
+  64
+ ],
+ "Object2/t18": [
+  32,
+  64
+ ],
+ "Object2/t20": [
+  32,
+  32
+ ],
+ "Object2/taa02": [
+  128,
+  128
+ ],
+ "Object2/taa03": [
+  32,
+  32
+ ],
+ "Object2/wire_netting01": [
+  64,
+  64
+ ],
+ "Object2/wood01": [
+  256,
+  256
+ ],
+ "Object25/BosBB": [
+  128,
+  256
+ ],
+ "Object25/BosBBb": [
+  256,
+  256
+ ],
+ "Object25/BosBBb_R": [
+  128,
+  128
+ ],
+ "Object25/BosDd": [
+  256,
+  128
+ ],
+ "Object25/Boswall": [
+  256,
+  256
+ ],
+ "Object25/Dhead": [
+  256,
+  256
+ ],
+ "Object25/Dhead2": [
+  256,
+  256
+ ],
+ "Object25/DstonK": [
+  256,
+  256
+ ],
+ "Object25/Dwlld": [
+  256,
+  256
+ ],
+ "Object25/Dwlld2": [
+  256,
+  64
+ ],
+ "Object25/Dwlld2_R": [
+  128,
+  32
+ ],
+ "Object25/Dwlld3": [
+  256,
+  128
+ ],
+ "Object25/Dwlld_R": [
+  64,
+  64
+ ],
+ "Object25/Fpan": [
+  128,
+  128
+ ],
+ "Object25/Hustatue": [
+  256,
+  256
+ ],
+ "Object25/Tffow": [
+  32,
+  128
+ ],
+ "Object25/Tffow2": [
+  64,
+  64
+ ],
+ "Object25/Tffow3": [
+  32,
+  128
+ ],
+ "Object25/Tffow4": [
+  32,
+  128
+ ],
+ "Object25/Tffow5": [
+  32,
+  128
+ ],
+ "Object25/WFFow": [
+  64,
+  64
+ ],
+ "Object25/WFFow2": [
+  64,
+  64
+ ],
+ "Object25/Wdown": [
+  128,
+  64
+ ],
+ "Object25/Wdown2": [
+  128,
+  64
+ ],
+ "Object25/Wdown2_R": [
+  128,
+  64
+ ],
+ "Object25/Wdown_R": [
+  128,
+  128
+ ],
+ "Object25/WreWroad": [
+  64,
+  128
+ ],
+ "Object25/Wreturn": [
+  256,
+  256
+ ],
+ "Object25/Wreturn2": [
+  256,
+  128
+ ],
+ "Object25/Wreturn3": [
+  256,
+  128
+ ],
+ "Object25/Wreturn4": [
+  256,
+  128
+ ],
+ "Object25/Wreturn5": [
+  256,
+  128
+ ],
+ "Object25/Wreturn7": [
+  256,
+  128
+ ],
+ "Object25/bigrock": [
+  256,
+  256
+ ],
+ "Object25/br001": [
+  256,
+  256
+ ],
+ "Object25/bro01": [
+  256,
+  256
+ ],
+ "Object25/ju01": [
+  256,
+  256
+ ],
+ "Object25/ju01_R": [
+  128,
+  128
+ ],
+ "Object25/kikbb": [
+  64,
+  32
+ ],
+ "Object25/kunju": [
+  256,
+  256
+ ],
+ "Object25/light_R": [
+  32,
+  128
+ ],
+ "Object25/ng01": [
+  256,
+  256
+ ],
+ "Object25/pan_R": [
+  32,
+  32
+ ],
+ "Object25/pant01": [
+  256,
+  256
+ ],
+ "Object25/pant01_R": [
+  128,
+  128
+ ],
+ "Object25/ststep": [
+  256,
+  256
+ ],
+ "Object25/tmp": [
+  256,
+  256
+ ],
+ "Object25/tmp1": [
+  256,
+  256
+ ],
+ "Object25/tmp2": [
+  256,
+  256
+ ],
+ "Object25/water2": [
+  256,
+  256
+ ],
+ "Object25/wcd": [
+  128,
+  256
+ ],
+ "Object25/woodc01": [
+  128,
+  256
+ ],
  "Object3/Javelins03": [
   32,
   32
@@ -7283,6 +7823,1878 @@
   32,
   32
  ],
+ "Object31/Caterf": [
+  256,
+  256
+ ],
+ "Object31/Caterf2": [
+  256,
+  256
+ ],
+ "Object31/Caterfbk": [
+  128,
+  128
+ ],
+ "Object31/Caterfbk2": [
+  128,
+  128
+ ],
+ "Object31/Mon_011": [
+  256,
+  256
+ ],
+ "Object31/Mon_022": [
+  64,
+  128
+ ],
+ "Object31/TowerGate_R": [
+  32,
+  32
+ ],
+ "Object31/au_01": [
+  256,
+  256
+ ],
+ "Object31/bkflag": [
+  32,
+  64
+ ],
+ "Object31/burndesk": [
+  128,
+  128
+ ],
+ "Object31/burndesk_R": [
+  64,
+  64
+ ],
+ "Object31/castlegate01": [
+  256,
+  256
+ ],
+ "Object31/castlegate02": [
+  256,
+  256
+ ],
+ "Object31/castlegate03": [
+  256,
+  256
+ ],
+ "Object31/castlegatehide": [
+  256,
+  256
+ ],
+ "Object31/column": [
+  256,
+  256
+ ],
+ "Object31/column2": [
+  128,
+  128
+ ],
+ "Object31/crown": [
+  128,
+  128
+ ],
+ "Object31/crowndf_R": [
+  256,
+  32
+ ],
+ "Object31/crownstand": [
+  128,
+  128
+ ],
+ "Object31/crownstand2": [
+  256,
+  256
+ ],
+ "Object31/cstopdn1": [
+  256,
+  256
+ ],
+ "Object31/cstopdn2": [
+  256,
+  256
+ ],
+ "Object31/cstopdn3": [
+  256,
+  256
+ ],
+ "Object31/cswalltop": [
+  128,
+  32
+ ],
+ "Object31/cswater": [
+  128,
+  128
+ ],
+ "Object31/dpshield02": [
+  128,
+  64
+ ],
+ "Object31/dropsword": [
+  64,
+  32
+ ],
+ "Object31/drum": [
+  128,
+  128
+ ],
+ "Object31/fdr_body": [
+  256,
+  256
+ ],
+ "Object31/fdr_head": [
+  128,
+  128
+ ],
+ "Object31/fdr_wing": [
+  256,
+  256
+ ],
+ "Object31/flag_pole": [
+  128,
+  128
+ ],
+ "Object31/flobox04": [
+  128,
+  128
+ ],
+ "Object31/floor_chair": [
+  128,
+  128
+ ],
+ "Object31/floorlight2_R": [
+  64,
+  128
+ ],
+ "Object31/floorlight_R": [
+  64,
+  128
+ ],
+ "Object31/floorwall": [
+  128,
+  128
+ ],
+ "Object31/flotree": [
+  256,
+  128
+ ],
+ "Object31/flowerbox": [
+  128,
+  128
+ ],
+ "Object31/gagoil": [
+  256,
+  256
+ ],
+ "Object31/gatefront": [
+  256,
+  256
+ ],
+ "Object31/grass3": [
+  128,
+  128
+ ],
+ "Object31/grass_01": [
+  32,
+  64
+ ],
+ "Object31/horn": [
+  64,
+  64
+ ],
+ "Object31/horse_drawn_01": [
+  256,
+  256
+ ],
+ "Object31/horse_drawn_02": [
+  32,
+  32
+ ],
+ "Object31/horse_drawn_03": [
+  64,
+  64
+ ],
+ "Object31/htht01": [
+  256,
+  256
+ ],
+ "Object31/hugerock02": [
+  128,
+  128
+ ],
+ "Object31/notice": [
+  64,
+  64
+ ],
+ "Object31/ob3": [
+  128,
+  128
+ ],
+ "Object31/rock": [
+  256,
+  256
+ ],
+ "Object31/rock2": [
+  256,
+  256
+ ],
+ "Object31/rockdark": [
+  128,
+  128
+ ],
+ "Object31/rocktree": [
+  128,
+  64
+ ],
+ "Object31/sidepole": [
+  256,
+  256
+ ],
+ "Object31/sidepole02": [
+  256,
+  256
+ ],
+ "Object31/sidepoledn": [
+  128,
+  128
+ ],
+ "Object31/sidepolemd": [
+  256,
+  256
+ ],
+ "Object31/steel": [
+  32,
+  32
+ ],
+ "Object31/steel_barred_a": [
+  64,
+  128
+ ],
+ "Object31/steel_barred_door": [
+  64,
+  128
+ ],
+ "Object31/stone": [
+  256,
+  128
+ ],
+ "Object31/suhobody01": [
+  256,
+  256
+ ],
+ "Object31/suhobody02": [
+  128,
+  128
+ ],
+ "Object31/suhobody03": [
+  128,
+  128
+ ],
+ "Object31/sunlights_R": [
+  64,
+  128
+ ],
+ "Object31/ti03": [
+  64,
+  64
+ ],
+ "Object31/ti04": [
+  64,
+  64
+ ],
+ "Object31/topcarpet": [
+  128,
+  128
+ ],
+ "Object31/topcarpetend": [
+  128,
+  32
+ ],
+ "Object31/tristone": [
+  128,
+  128
+ ],
+ "Object31/water": [
+  128,
+  128
+ ],
+ "Object31/waterfall_R": [
+  128,
+  128
+ ],
+ "Object34/Atree01": [
+  64,
+  128
+ ],
+ "Object34/Atree011": [
+  128,
+  256
+ ],
+ "Object34/Atree02": [
+  128,
+  256
+ ],
+ "Object34/BosBB": [
+  128,
+  256
+ ],
+ "Object34/FMammor": [
+  256,
+  256
+ ],
+ "Object34/FMbody_R": [
+  128,
+  128
+ ],
+ "Object34/GirlDongSang": [
+  256,
+  256
+ ],
+ "Object34/Guan01": [
+  128,
+  128
+ ],
+ "Object34/Myobi01": [
+  128,
+  128
+ ],
+ "Object34/Myobi02": [
+  128,
+  128
+ ],
+ "Object34/Myobi03": [
+  128,
+  128
+ ],
+ "Object34/Myobi04": [
+  128,
+  128
+ ],
+ "Object34/Pool002": [
+  64,
+  128
+ ],
+ "Object34/Pool003": [
+  256,
+  256
+ ],
+ "Object34/Pool004": [
+  256,
+  256
+ ],
+ "Object34/Pool004_org": [
+  256,
+  256
+ ],
+ "Object34/Toran": [
+  64,
+  128
+ ],
+ "Object34/Treeange_R": [
+  256,
+  128
+ ],
+ "Object34/aidaflower": [
+  64,
+  64
+ ],
+ "Object34/aidaflower_org": [
+  64,
+  64
+ ],
+ "Object34/aidalightflower": [
+  32,
+  64
+ ],
+ "Object34/aidalightflower_R": [
+  32,
+  64
+ ],
+ "Object34/aidarockA": [
+  256,
+  256
+ ],
+ "Object34/aidastone01": [
+  128,
+  128
+ ],
+ "Object34/aidaworldwallC": [
+  256,
+  256
+ ],
+ "Object34/aidaworldwallCunder": [
+  256,
+  256
+ ],
+ "Object34/ar1": [
+  128,
+  128
+ ],
+ "Object34/b4": [
+  256,
+  256
+ ],
+ "Object34/boss": [
+  256,
+  256
+ ],
+ "Object34/boss01": [
+  128,
+  64
+ ],
+ "Object34/boss02": [
+  256,
+  256
+ ],
+ "Object34/branch": [
+  32,
+  128
+ ],
+ "Object34/branch01_line": [
+  256,
+  256
+ ],
+ "Object34/centipede": [
+  128,
+  64
+ ],
+ "Object34/cr1_shadow": [
+  128,
+  128
+ ],
+ "Object34/cr_werewolf01": [
+  256,
+  256
+ ],
+ "Object34/cr_werewolf02": [
+  256,
+  256
+ ],
+ "Object34/crdoor1": [
+  128,
+  256
+ ],
+ "Object34/crroof": [
+  256,
+  256
+ ],
+ "Object34/crwall": [
+  256,
+  256
+ ],
+ "Object34/crwall2": [
+  256,
+  256
+ ],
+ "Object34/crwall3": [
+  256,
+  256
+ ],
+ "Object34/epiboss_armor": [
+  256,
+  256
+ ],
+ "Object34/epibossskin": [
+  256,
+  256
+ ],
+ "Object34/epibosswing": [
+  256,
+  256
+ ],
+ "Object34/forestgost": [
+  256,
+  256
+ ],
+ "Object34/forestgost_should": [
+  128,
+  128
+ ],
+ "Object34/hs_RuinsA01": [
+  256,
+  256
+ ],
+ "Object34/hs_RuinsA02": [
+  256,
+  256
+ ],
+ "Object34/hs_RuinsA03": [
+  256,
+  256
+ ],
+ "Object34/hs_RuinsA04": [
+  256,
+  256
+ ],
+ "Object34/hs_stonewallA01": [
+  256,
+  256
+ ],
+ "Object34/ida": [
+  256,
+  256
+ ],
+ "Object34/ida_01": [
+  128,
+  64
+ ],
+ "Object34/ida_02": [
+  256,
+  256
+ ],
+ "Object34/ida_03": [
+  256,
+  256
+ ],
+ "Object34/ida_05": [
+  256,
+  256
+ ],
+ "Object34/ida_06": [
+  256,
+  256
+ ],
+ "Object34/ida_061": [
+  128,
+  128
+ ],
+ "Object34/ida_08": [
+  256,
+  128
+ ],
+ "Object34/ida_09": [
+  128,
+  128
+ ],
+ "Object34/ida_11": [
+  128,
+  64
+ ],
+ "Object34/ida_12": [
+  128,
+  64
+ ],
+ "Object34/ida_st01": [
+  256,
+  256
+ ],
+ "Object34/ida_st01_org": [
+  256,
+  256
+ ],
+ "Object34/it": [
+  128,
+  128
+ ],
+ "Object34/kabe01": [
+  256,
+  256
+ ],
+ "Object34/leaves": [
+  64,
+  64
+ ],
+ "Object34/m1": [
+  128,
+  256
+ ],
+ "Object34/ma": [
+  256,
+  256
+ ],
+ "Object34/ma1": [
+  32,
+  128
+ ],
+ "Object34/ma_ha": [
+  128,
+  128
+ ],
+ "Object34/mangbon": [
+  128,
+  128
+ ],
+ "Object34/manto": [
+  128,
+  256
+ ],
+ "Object34/milepost": [
+  256,
+  256
+ ],
+ "Object34/milepostleaf": [
+  64,
+  64
+ ],
+ "Object34/mizu_R": [
+  32,
+  64
+ ],
+ "Object34/mono3": [
+  256,
+  256
+ ],
+ "Object34/plant2a": [
+  64,
+  128
+ ],
+ "Object34/plant3a": [
+  64,
+  128
+ ],
+ "Object34/prizm": [
+  32,
+  64
+ ],
+ "Object34/qw": [
+  256,
+  256
+ ],
+ "Object34/qwq": [
+  256,
+  256
+ ],
+ "Object34/qww": [
+  256,
+  256
+ ],
+ "Object34/qwwa": [
+  256,
+  256
+ ],
+ "Object34/qwwood": [
+  256,
+  256
+ ],
+ "Object34/qwwoodna": [
+  128,
+  128
+ ],
+ "Object34/root": [
+  256,
+  256
+ ],
+ "Object34/sdKportal06_R": [
+  128,
+  128
+ ],
+ "Object34/sd_Ilion01": [
+  256,
+  256
+ ],
+ "Object34/sd_Kportal05": [
+  64,
+  64
+ ],
+ "Object34/sd_Kportal08": [
+  128,
+  128
+ ],
+ "Object34/shadowtree_R": [
+  128,
+  128
+ ],
+ "Object34/skull_R": [
+  64,
+  64
+ ],
+ "Object34/snake": [
+  256,
+  256
+ ],
+ "Object34/snake02": [
+  256,
+  256
+ ],
+ "Object34/soGateA04r_R": [
+  256,
+  256
+ ],
+ "Object34/so_plantA01": [
+  256,
+  256
+ ],
+ "Object34/so_sdIlion01": [
+  256,
+  256
+ ],
+ "Object34/so_stairscr": [
+  64,
+  64
+ ],
+ "Object34/song_k202w1": [
+  256,
+  256
+ ],
+ "Object34/song_k3metal0103": [
+  128,
+  256
+ ],
+ "Object34/sunlight2": [
+  128,
+  128
+ ],
+ "Object34/tree_effa01": [
+  32,
+  64
+ ],
+ "Object34/treemonster01": [
+  128,
+  128
+ ],
+ "Object34/treemonster02": [
+  256,
+  256
+ ],
+ "Object34/twlight": [
+  256,
+  256
+ ],
+ "Object34/twlight2": [
+  256,
+  256
+ ],
+ "Object34/waterfall": [
+  64,
+  128
+ ],
+ "Object34/woodba": [
+  128,
+  128
+ ],
+ "Object35/Atree01": [
+  64,
+  128
+ ],
+ "Object35/Atree011": [
+  128,
+  256
+ ],
+ "Object35/Atree02": [
+  128,
+  256
+ ],
+ "Object35/BosBB": [
+  64,
+  128
+ ],
+ "Object35/Caterfbk": [
+  128,
+  128
+ ],
+ "Object35/Caterfbk2": [
+  128,
+  128
+ ],
+ "Object35/FMammor": [
+  256,
+  256
+ ],
+ "Object35/FMbody_R": [
+  128,
+  128
+ ],
+ "Object35/GirlDongSang": [
+  256,
+  256
+ ],
+ "Object35/Pool002": [
+  64,
+  128
+ ],
+ "Object35/Pool003": [
+  256,
+  256
+ ],
+ "Object35/Pool004": [
+  256,
+  256
+ ],
+ "Object35/Toran": [
+  64,
+  128
+ ],
+ "Object35/Treeange_R": [
+  256,
+  128
+ ],
+ "Object35/aidaflower": [
+  64,
+  64
+ ],
+ "Object35/aidalightflower": [
+  32,
+  64
+ ],
+ "Object35/aidalightflower_R": [
+  32,
+  64
+ ],
+ "Object35/aidarockA": [
+  256,
+  256
+ ],
+ "Object35/aidastone01": [
+  128,
+  128
+ ],
+ "Object35/aidaworldwallC": [
+  256,
+  256
+ ],
+ "Object35/aidaworldwallCunder": [
+  256,
+  256
+ ],
+ "Object35/bafx_R": [
+  128,
+  256
+ ],
+ "Object35/boss": [
+  256,
+  256
+ ],
+ "Object35/boss01": [
+  128,
+  64
+ ],
+ "Object35/boss02": [
+  256,
+  256
+ ],
+ "Object35/branch": [
+  32,
+  128
+ ],
+ "Object35/branch01_line": [
+  128,
+  128
+ ],
+ "Object35/cr1_branch01": [
+  128,
+  128
+ ],
+ "Object35/cr1_branch02": [
+  64,
+  64
+ ],
+ "Object35/cr1_branch03": [
+  64,
+  64
+ ],
+ "Object35/cr1_branch04": [
+  128,
+  128
+ ],
+ "Object35/cr1_branch05": [
+  128,
+  128
+ ],
+ "Object35/cr1_branch06": [
+  128,
+  128
+ ],
+ "Object35/cr1_grass01": [
+  32,
+  32
+ ],
+ "Object35/cr1_grass02": [
+  64,
+  64
+ ],
+ "Object35/cr1_grass03": [
+  64,
+  64
+ ],
+ "Object35/cr1_grass04": [
+  128,
+  128
+ ],
+ "Object35/cr1_pole2": [
+  128,
+  128
+ ],
+ "Object35/cr1_pole3": [
+  128,
+  128
+ ],
+ "Object35/cr1_roof1": [
+  128,
+  128
+ ],
+ "Object35/cr1_stone01": [
+  128,
+  128
+ ],
+ "Object35/cr1_stone02": [
+  128,
+  128
+ ],
+ "Object35/cr1_stone03": [
+  128,
+  128
+ ],
+ "Object35/cr1_stone04": [
+  256,
+  256
+ ],
+ "Object35/cr1_stone06": [
+  128,
+  128
+ ],
+ "Object35/cr1_tree01": [
+  128,
+  128
+ ],
+ "Object35/cr1_tree02": [
+  256,
+  256
+ ],
+ "Object35/cr1_tree03": [
+  256,
+  256
+ ],
+ "Object35/cr1_tree04": [
+  256,
+  256
+ ],
+ "Object35/cr_leg": [
+  32,
+  128
+ ],
+ "Object35/cr_legtungs": [
+  32,
+  64
+ ],
+ "Object35/cr_stone07": [
+  256,
+  256
+ ],
+ "Object35/cr_stone09": [
+  256,
+  256
+ ],
+ "Object35/cr_stone10": [
+  128,
+  128
+ ],
+ "Object35/cr_stone11": [
+  32,
+  32
+ ],
+ "Object35/cr_stonebrick": [
+  128,
+  128
+ ],
+ "Object35/cr_stonewolf": [
+  256,
+  256
+ ],
+ "Object35/cr_stonewolf_ba": [
+  256,
+  256
+ ],
+ "Object35/cr_stonewolf_ba01": [
+  128,
+  128
+ ],
+ "Object35/cr_stonewolf_ba02": [
+  64,
+  64
+ ],
+ "Object35/cr_stonewolf_bafx_R": [
+  128,
+  256
+ ],
+ "Object35/cr_trap": [
+  256,
+  256
+ ],
+ "Object35/crdoor1": [
+  64,
+  128
+ ],
+ "Object35/crraidgate": [
+  128,
+  256
+ ],
+ "Object35/crroof": [
+  256,
+  256
+ ],
+ "Object35/crwall": [
+  256,
+  256
+ ],
+ "Object35/crwall2": [
+  256,
+  256
+ ],
+ "Object35/crwall3": [
+  256,
+  256
+ ],
+ "Object35/dpshield02": [
+  128,
+  64
+ ],
+ "Object35/dropsword": [
+  64,
+  32
+ ],
+ "Object35/drum": [
+  128,
+  128
+ ],
+ "Object35/epiboss_armor": [
+  256,
+  256
+ ],
+ "Object35/epibossskin": [
+  256,
+  256
+ ],
+ "Object35/epibosswing": [
+  256,
+  256
+ ],
+ "Object35/forestgost": [
+  256,
+  256
+ ],
+ "Object35/forestgost_should": [
+  128,
+  128
+ ],
+ "Object35/grass_01": [
+  32,
+  64
+ ],
+ "Object35/horse_drawn_01": [
+  256,
+  256
+ ],
+ "Object35/ida": [
+  256,
+  256
+ ],
+ "Object35/ida_01": [
+  128,
+  64
+ ],
+ "Object35/ida_02": [
+  256,
+  256
+ ],
+ "Object35/ida_03": [
+  256,
+  256
+ ],
+ "Object35/ida_05": [
+  256,
+  256
+ ],
+ "Object35/ida_06": [
+  256,
+  256
+ ],
+ "Object35/ida_061": [
+  128,
+  128
+ ],
+ "Object35/ida_08": [
+  256,
+  128
+ ],
+ "Object35/ida_09": [
+  256,
+  256
+ ],
+ "Object35/ida_11": [
+  128,
+  64
+ ],
+ "Object35/ida_12": [
+  128,
+  64
+ ],
+ "Object35/it": [
+  128,
+  128
+ ],
+ "Object35/kabe01": [
+  256,
+  256
+ ],
+ "Object35/leaves": [
+  64,
+  64
+ ],
+ "Object35/ma": [
+  256,
+  256
+ ],
+ "Object35/ma1": [
+  32,
+  128
+ ],
+ "Object35/ma_ha": [
+  128,
+  128
+ ],
+ "Object35/mhoujin": [
+  128,
+  128
+ ],
+ "Object35/milepost": [
+  256,
+  256
+ ],
+ "Object35/milepostleaf": [
+  64,
+  64
+ ],
+ "Object35/mizu_R": [
+  32,
+  64
+ ],
+ "Object35/mono3": [
+  256,
+  256
+ ],
+ "Object35/prizm": [
+  32,
+  64
+ ],
+ "Object35/qw": [
+  256,
+  256
+ ],
+ "Object35/qwq": [
+  256,
+  256
+ ],
+ "Object35/qww": [
+  256,
+  256
+ ],
+ "Object35/qwwa": [
+  256,
+  256
+ ],
+ "Object35/qwwood": [
+  256,
+  256
+ ],
+ "Object35/qwwoodna": [
+  128,
+  128
+ ],
+ "Object35/re_05": [
+  128,
+  128
+ ],
+ "Object35/scorpionA": [
+  64,
+  64
+ ],
+ "Object35/shadow_circle": [
+  64,
+  64
+ ],
+ "Object35/shadowtree_R": [
+  128,
+  128
+ ],
+ "Object35/stone09": [
+  256,
+  256
+ ],
+ "Object35/sunlight2": [
+  128,
+  128
+ ],
+ "Object35/sunlight2_R": [
+  128,
+  128
+ ],
+ "Object35/sunlights_R": [
+  64,
+  128
+ ],
+ "Object35/treemonster01": [
+  128,
+  128
+ ],
+ "Object35/treemonster02": [
+  256,
+  256
+ ],
+ "Object35/woodba": [
+  128,
+  128
+ ],
+ "Object38/Demorock": [
+  128,
+  128
+ ],
+ "Object38/Mcanwall002": [
+  256,
+  256
+ ],
+ "Object38/Mcanwall003": [
+  256,
+  256
+ ],
+ "Object38/Mcanwall004": [
+  256,
+  256
+ ],
+ "Object38/Mcanwall011": [
+  256,
+  256
+ ],
+ "Object38/Meffec_R": [
+  32,
+  64
+ ],
+ "Object38/Pool001": [
+  128,
+  128
+ ],
+ "Object38/Tileeffec01_R": [
+  256,
+  256
+ ],
+ "Object38/Treeange_R": [
+  256,
+  128
+ ],
+ "Object38/angeflo_R": [
+  32,
+  32
+ ],
+ "Object38/cho_factory01": [
+  256,
+  256
+ ],
+ "Object38/cho_factory02": [
+  256,
+  256
+ ],
+ "Object38/cho_factory03": [
+  256,
+  256
+ ],
+ "Object38/cho_factory04": [
+  256,
+  256
+ ],
+ "Object38/cho_factory05": [
+  256,
+  256
+ ],
+ "Object38/cho_factory08": [
+  256,
+  256
+ ],
+ "Object38/cho_gate_a": [
+  256,
+  256
+ ],
+ "Object38/cho_gate_a_01": [
+  128,
+  64
+ ],
+ "Object38/cho_gate_a_03": [
+  256,
+  256
+ ],
+ "Object38/cho_gate_b": [
+  256,
+  256
+ ],
+ "Object38/cho_gate_c": [
+  256,
+  256
+ ],
+ "Object38/cho_gate_d": [
+  256,
+  256
+ ],
+ "Object38/cho_grass_a": [
+  128,
+  128
+ ],
+ "Object38/cho_grass_c": [
+  128,
+  128
+ ],
+ "Object38/cho_obj01": [
+  256,
+  256
+ ],
+ "Object38/cho_obj02": [
+  256,
+  256
+ ],
+ "Object38/cho_obj03": [
+  256,
+  256
+ ],
+ "Object38/cho_obj04": [
+  128,
+  128
+ ],
+ "Object38/cho_obj05": [
+  64,
+  64
+ ],
+ "Object38/cho_obj06": [
+  64,
+  64
+ ],
+ "Object38/cho_scarp_01": [
+  256,
+  256
+ ],
+ "Object38/cho_scarp_01_r": [
+  128,
+  256
+ ],
+ "Object38/cho_scarp_02": [
+  256,
+  256
+ ],
+ "Object38/cho_tree_b": [
+  256,
+  256
+ ],
+ "Object38/chogatea02_R": [
+  64,
+  64
+ ],
+ "Object38/han_R": [
+  128,
+  128
+ ],
+ "Object38/han_b2": [
+  128,
+  64
+ ],
+ "Object38/han_cwall": [
+  256,
+  256
+ ],
+ "Object38/han_dd1": [
+  256,
+  256
+ ],
+ "Object38/han_fftreebody": [
+  128,
+  128
+ ],
+ "Object38/han_fftreeleaf": [
+  256,
+  256
+ ],
+ "Object38/han_kcliff2": [
+  256,
+  256
+ ],
+ "Object38/han_moss4": [
+  256,
+  256
+ ],
+ "Object38/han_moss5": [
+  256,
+  256
+ ],
+ "Object38/han_moss6": [
+  256,
+  128
+ ],
+ "Object38/han_mwall1": [
+  128,
+  128
+ ],
+ "Object38/han_mwall2": [
+  128,
+  128
+ ],
+ "Object38/han_mwall3": [
+  256,
+  128
+ ],
+ "Object38/han_mwall67": [
+  256,
+  128
+ ],
+ "Object38/han_puzzle": [
+  256,
+  256
+ ],
+ "Object38/han_w1": [
+  128,
+  64
+ ],
+ "Object38/han_w2": [
+  256,
+  256
+ ],
+ "Object38/han_w3": [
+  128,
+  256
+ ],
+ "Object38/han_x2": [
+  256,
+  256
+ ],
+ "Object38/handd2_R": [
+  64,
+  64
+ ],
+ "Object38/ipetc": [
+  128,
+  128
+ ],
+ "Object38/iplant": [
+  128,
+  128
+ ],
+ "Object38/ipuper": [
+  128,
+  64
+ ],
+ "Object38/kan_tree": [
+  128,
+  256
+ ],
+ "Object38/machine04_R": [
+  64,
+  64
+ ],
+ "Object38/ming_dari01": [
+  256,
+  256
+ ],
+ "Object38/ming_rope": [
+  32,
+  64
+ ],
+ "Object38/mingtorch": [
+  128,
+  128
+ ],
+ "Object38/mingwall": [
+  256,
+  256
+ ],
+ "Object38/mingwall2": [
+  256,
+  256
+ ],
+ "Object38/mingwall3": [
+  128,
+  256
+ ],
+ "Object38/song_k0a1": [
+  128,
+  128
+ ],
+ "Object38/song_k0a2": [
+  128,
+  128
+ ],
+ "Object38/song_k0a4": [
+  128,
+  128
+ ],
+ "Object38/song_k0d1": [
+  128,
+  128
+ ],
+ "Object38/song_k0r1": [
+  128,
+  128
+ ],
+ "Object38/song_k0r2": [
+  128,
+  128
+ ],
+ "Object38/song_k0t1": [
+  128,
+  256
+ ],
+ "Object38/song_k0t2": [
+  32,
+  32
+ ],
+ "Object38/song_k0w1": [
+  128,
+  128
+ ],
+ "Object38/song_k0w2": [
+  128,
+  128
+ ],
+ "Object38/song_k0w3": [
+  128,
+  128
+ ],
+ "Object38/song_k202w1": [
+  256,
+  256
+ ],
+ "Object38/song_k202w2": [
+  128,
+  128
+ ],
+ "Object38/song_k203a1": [
+  128,
+  128
+ ],
+ "Object38/song_k204a2": [
+  128,
+  64
+ ],
+ "Object38/song_k3metal0103": [
+  128,
+  256
+ ],
+ "Object38/song_k3metal0202": [
+  128,
+  256
+ ],
+ "Object38/song_k3mmater03": [
+  128,
+  128
+ ],
+ "Object38/song_k3mtree01": [
+  128,
+  128
+ ],
+ "Object38/song_k3mtree02": [
+  128,
+  256
+ ],
+ "Object38/song_k3mtree03": [
+  256,
+  256
+ ],
+ "Object38/songk3crystal_R": [
+  256,
+  256
+ ],
+ "Object38/songk3matereff_R": [
+  32,
+  256
+ ],
+ "Object38/songk3mmater0302_R": [
+  128,
+  128
+ ],
+ "Object38/stone_01": [
+  128,
+  128
+ ],
+ "Object38/sunlight2": [
+  128,
+  128
+ ],
+ "Object38/wall_01": [
+  256,
+  256
+ ],
+ "Object38/waterfall_R": [
+  64,
+  128
+ ],
+ "Object39/HS_BroObeliskB": [
+  128,
+  64
+ ],
+ "Object39/Mcanwall001": [
+  256,
+  256
+ ],
+ "Object39/Mcanwall002": [
+  256,
+  256
+ ],
+ "Object39/Mcanwall003": [
+  256,
+  256
+ ],
+ "Object39/Mcanwall004": [
+  256,
+  256
+ ],
+ "Object39/Mcanwall011": [
+  256,
+  256
+ ],
+ "Object39/Mctile02_R": [
+  256,
+  128
+ ],
+ "Object39/Meffec_R": [
+  32,
+  64
+ ],
+ "Object39/Tileeffec01_R": [
+  256,
+  256
+ ],
+ "Object39/angeflo_R": [
+  64,
+  64
+ ],
+ "Object39/cho_chair_01": [
+  64,
+  64
+ ],
+ "Object39/cho_scarp_01": [
+  256,
+  256
+ ],
+ "Object39/cho_scarp_01_r": [
+  128,
+  256
+ ],
+ "Object39/cho_scarp_02": [
+  256,
+  256
+ ],
+ "Object39/cho_scarp_03": [
+  256,
+  256
+ ],
+ "Object39/han_c2": [
+  256,
+  256
+ ],
+ "Object39/han_c3": [
+  64,
+  64
+ ],
+ "Object39/han_c4": [
+  256,
+  256
+ ],
+ "Object39/han_c5": [
+  256,
+  256
+ ],
+ "Object39/han_c6": [
+  32,
+  32
+ ],
+ "Object39/han_c7": [
+  128,
+  256
+ ],
+ "Object39/han_dd1": [
+  256,
+  256
+ ],
+ "Object39/han_gigantis": [
+  128,
+  128
+ ],
+ "Object39/han_kcliff2": [
+  256,
+  256
+ ],
+ "Object39/han_prsonas": [
+  128,
+  128
+ ],
+ "Object39/han_sm2": [
+  256,
+  256
+ ],
+ "Object39/han_sm31": [
+  256,
+  128
+ ],
+ "Object39/han_sm4": [
+  256,
+  256
+ ],
+ "Object39/han_x2": [
+  256,
+  256
+ ],
+ "Object39/han_x4": [
+  64,
+  32
+ ],
+ "Object39/handd2_R": [
+  64,
+  64
+ ],
+ "Object39/hangigantiscorn_R": [
+  64,
+  64
+ ],
+ "Object39/hanprsona_02": [
+  128,
+  128
+ ],
+ "Object39/k_effect_01": [
+  64,
+  64
+ ],
+ "Object39/khs_kan2gate001": [
+  256,
+  256
+ ],
+ "Object39/khs_kan2gate002": [
+  256,
+  256
+ ],
+ "Object39/khs_kan2gate003": [
+  256,
+  256
+ ],
+ "Object39/khs_kan2gate004": [
+  256,
+  256
+ ],
+ "Object39/mingwall": [
+  256,
+  256
+ ],
+ "Object39/mingwall2": [
+  256,
+  256
+ ],
+ "Object39/mingwall3": [
+  128,
+  256
+ ],
+ "Object39/pipe01": [
+  128,
+  128
+ ],
+ "Object39/pipe02": [
+  128,
+  128
+ ],
+ "Object39/pipe03": [
+  128,
+  128
+ ],
+ "Object39/pipe04": [
+  128,
+  128
+ ],
+ "Object39/pipe05": [
+  128,
+  128
+ ],
+ "Object39/so_k34wao01": [
+  256,
+  256
+ ],
+ "Object39/so_k34wao02": [
+  256,
+  256
+ ],
+ "Object39/so_regate01": [
+  256,
+  256
+ ],
+ "Object39/so_regate02": [
+  256,
+  256
+ ],
+ "Object39/so_regate03": [
+  64,
+  256
+ ],
+ "Object39/so_stair01": [
+  256,
+  256
+ ],
+ "Object39/song_k0r1": [
+  128,
+  128
+ ],
+ "Object39/song_k202w1": [
+  256,
+  256
+ ],
+ "Object39/song_k21crystal01": [
+  256,
+  256
+ ],
+ "Object39/song_k21magma01": [
+  64,
+  256
+ ],
+ "Object39/song_k21magma02": [
+  64,
+  64
+ ],
+ "Object39/song_k21magma03": [
+  64,
+  64
+ ],
+ "Object39/song_k21wall01": [
+  256,
+  256
+ ],
+ "Object39/song_k21wall02": [
+  256,
+  256
+ ],
+ "Object39/song_k21wall03": [
+  256,
+  256
+ ],
+ "Object39/song_k21wall04": [
+  128,
+  64
+ ],
+ "Object39/song_k21wall05": [
+  256,
+  256
+ ],
+ "Object39/song_k22machine01": [
+  256,
+  256
+ ],
+ "Object39/song_k22machine02": [
+  256,
+  256
+ ],
+ "Object39/song_k22machine03": [
+  256,
+  256
+ ],
+ "Object39/songk21crystal02_R": [
+  256,
+  256
+ ],
+ "Object39/songk3crystal_R": [
+  256,
+  256
+ ],
+ "Object39/songk3matereff_R": [
+  32,
+  256
+ ],
+ "Object39/songk3mmater0302_R": [
+  128,
+  128
+ ],
+ "Object39/soregate03_R": [
+  256,
+  256
+ ],
  "Object4/filling_up04": [
   32,
   32
@@ -7394,6 +9806,4158 @@
  "Object4/wood03": [
   128,
   128
+ ],
+ "Object40/Mcloud_R": [
+  256,
+  256
+ ],
+ "Object40/Mcry02": [
+  32,
+  32
+ ],
+ "Object40/Mcry_R": [
+  256,
+  256
+ ],
+ "Object40/Mctile01": [
+  256,
+  256
+ ],
+ "Object40/Mctile02": [
+  256,
+  256
+ ],
+ "Object40/Mctile02_R": [
+  256,
+  128
+ ],
+ "Object40/Mctile06": [
+  256,
+  256
+ ],
+ "Object40/Mctile_R": [
+  128,
+  128
+ ],
+ "Object40/Mtowereffe": [
+  128,
+  128
+ ],
+ "Object40/Tile01": [
+  128,
+  128
+ ],
+ "Object40/Tileeffec01_R": [
+  256,
+  256
+ ],
+ "Object40/Tileeffec02_R": [
+  128,
+  64
+ ],
+ "Object40/cho_scarp_01": [
+  256,
+  256
+ ],
+ "Object40/cho_scarp_01_e": [
+  128,
+  256
+ ],
+ "Object40/cho_scarp_02": [
+  256,
+  256
+ ],
+ "Object40/cho_scarp_03": [
+  256,
+  256
+ ],
+ "Object40/face_in": [
+  128,
+  128
+ ],
+ "Object40/face_upper12": [
+  128,
+  64
+ ],
+ "Object40/face_upper3": [
+  256,
+  256
+ ],
+ "Object40/face_upper8": [
+  256,
+  256
+ ],
+ "Object40/han_c2": [
+  256,
+  256
+ ],
+ "Object40/han_c3": [
+  64,
+  64
+ ],
+ "Object40/han_c4": [
+  256,
+  256
+ ],
+ "Object40/han_c5": [
+  256,
+  256
+ ],
+ "Object40/han_c6": [
+  32,
+  32
+ ],
+ "Object40/han_c7": [
+  128,
+  256
+ ],
+ "Object40/han_gigantis": [
+  128,
+  128
+ ],
+ "Object40/han_m1": [
+  256,
+  256
+ ],
+ "Object40/han_m33": [
+  128,
+  256
+ ],
+ "Object40/han_m333": [
+  128,
+  256
+ ],
+ "Object40/han_maya04": [
+  256,
+  256
+ ],
+ "Object40/han_maya05": [
+  256,
+  256
+ ],
+ "Object40/han_mcrack": [
+  64,
+  64
+ ],
+ "Object40/han_prsonas": [
+  128,
+  128
+ ],
+ "Object40/han_x2": [
+  256,
+  256
+ ],
+ "Object40/han_x4": [
+  64,
+  32
+ ],
+ "Object40/hanc1_test": [
+  128,
+  128
+ ],
+ "Object40/hangigantiscorn_R": [
+  64,
+  64
+ ],
+ "Object40/hanmcrystal2_R": [
+  256,
+  256
+ ],
+ "Object40/hanmcrystal_R": [
+  128,
+  128
+ ],
+ "Object40/hanprsona_02": [
+  128,
+  128
+ ],
+ "Object40/hend01": [
+  256,
+  256
+ ],
+ "Object40/hend01_R": [
+  128,
+  128
+ ],
+ "Object40/hend01f": [
+  128,
+  128
+ ],
+ "Object40/hend02": [
+  256,
+  256
+ ],
+ "Object40/hend02f": [
+  128,
+  128
+ ],
+ "Object40/hend02w": [
+  64,
+  256
+ ],
+ "Object40/hend02w_R": [
+  128,
+  128
+ ],
+ "Object40/kannpc01": [
+  256,
+  256
+ ],
+ "Object40/kannpc02": [
+  128,
+  128
+ ],
+ "Object40/kannpc03": [
+  256,
+  64
+ ],
+ "Object40/kannpc04_R": [
+  32,
+  64
+ ],
+ "Object40/light01": [
+  32,
+  128
+ ],
+ "Object40/maya01_R": [
+  256,
+  256
+ ],
+ "Object40/maya02": [
+  256,
+  256
+ ],
+ "Object40/maya02a": [
+  256,
+  256
+ ],
+ "Object40/maya02b": [
+  256,
+  256
+ ],
+ "Object40/maya02c": [
+  128,
+  128
+ ],
+ "Object40/maya03": [
+  256,
+  128
+ ],
+ "Object40/maya04": [
+  256,
+  256
+ ],
+ "Object40/maya05": [
+  256,
+  256
+ ],
+ "Object40/maya06": [
+  64,
+  128
+ ],
+ "Object40/pipe01": [
+  128,
+  128
+ ],
+ "Object40/pipe02": [
+  128,
+  128
+ ],
+ "Object40/pipe03": [
+  128,
+  128
+ ],
+ "Object40/pipe04": [
+  128,
+  128
+ ],
+ "Object40/pipe05": [
+  128,
+  128
+ ],
+ "Object40/pss": [
+  256,
+  256
+ ],
+ "Object40/so_k31b01": [
+  256,
+  256
+ ],
+ "Object40/so_k31bwa2": [
+  64,
+  64
+ ],
+ "Object40/so_k32bo01": [
+  256,
+  256
+ ],
+ "Object40/so_k33wa01": [
+  256,
+  256
+ ],
+ "Object40/so_k33wa02": [
+  256,
+  256
+ ],
+ "Object40/so_k33wa03": [
+  128,
+  128
+ ],
+ "Object40/so_k34wa01": [
+  256,
+  256
+ ],
+ "Object40/so_k34wao01": [
+  256,
+  256
+ ],
+ "Object40/so_k34wao02": [
+  256,
+  256
+ ],
+ "Object40/so_k3bot": [
+  256,
+  256
+ ],
+ "Object40/sok31b": [
+  128,
+  128
+ ],
+ "Object40/sok31b02_R": [
+  128,
+  128
+ ],
+ "Object40/sok31b_R": [
+  128,
+  128
+ ],
+ "Object40/sok31bwa": [
+  32,
+  128
+ ],
+ "Object40/sok31bwa2_R": [
+  32,
+  128
+ ],
+ "Object40/sok31bwa_R": [
+  32,
+  128
+ ],
+ "Object40/song_k202w1": [
+  256,
+  256
+ ],
+ "Object40/songg_R": [
+  64,
+  128
+ ],
+ "Object40/songk3crystal_R": [
+  256,
+  256
+ ],
+ "Object40/songk3matereff_R": [
+  32,
+  256
+ ],
+ "Object40/songk3mmater0302_R": [
+  128,
+  128
+ ],
+ "Object40/songsong_R": [
+  128,
+  128
+ ],
+ "Object40/songtest02": [
+  128,
+  64
+ ],
+ "Object40/spa": [
+  256,
+  256
+ ],
+ "Object40/ston_009": [
+  256,
+  256
+ ],
+ "Object5/bons": [
+  128,
+  128
+ ],
+ "Object5/d_003": [
+  256,
+  256
+ ],
+ "Object5/guard_gold2": [
+  256,
+  256
+ ],
+ "Object5/light01": [
+  32,
+  128
+ ],
+ "Object5/re02": [
+  256,
+  32
+ ],
+ "Object5/re_008": [
+  64,
+  64
+ ],
+ "Object5/re_02": [
+  128,
+  256
+ ],
+ "Object5/re_04": [
+  128,
+  256
+ ],
+ "Object5/re_05": [
+  128,
+  128
+ ],
+ "Object5/re_06_2": [
+  32,
+  32
+ ],
+ "Object5/re_07": [
+  128,
+  128
+ ],
+ "Object5/re_08": [
+  128,
+  32
+ ],
+ "Object5/t17": [
+  64,
+  64
+ ],
+ "Object5/t18": [
+  32,
+  64
+ ],
+ "Object5/t19": [
+  32,
+  32
+ ],
+ "Object5/t20": [
+  32,
+  32
+ ],
+ "Object5/taa01": [
+  128,
+  128
+ ],
+ "Object5/taa02": [
+  128,
+  128
+ ],
+ "Object5/taa03": [
+  32,
+  32
+ ],
+ "Object5/worm": [
+  32,
+  32
+ ],
+ "Object52/BosBB": [
+  128,
+  256
+ ],
+ "Object52/Mcloud_R": [
+  256,
+  256
+ ],
+ "Object52/Sea3BadakShodow_R": [
+  256,
+  256
+ ],
+ "Object52/Sea3MagicShop": [
+  256,
+  256
+ ],
+ "Object52/Sea3Weaponshop01": [
+  256,
+  256
+ ],
+ "Object52/Sea3Weaponshop03": [
+  256,
+  256
+ ],
+ "Object52/Sea3Weaponshop04": [
+  128,
+  128
+ ],
+ "Object52/Sea3Weaponshop05": [
+  256,
+  256
+ ],
+ "Object52/Sea3Weaponshop06": [
+  256,
+  256
+ ],
+ "Object52/Sea3Weaponshop08": [
+  128,
+  128
+ ],
+ "Object52/Sea3Weaponshop09": [
+  128,
+  128
+ ],
+ "Object52/Sea3Weaponshop11": [
+  64,
+  64
+ ],
+ "Object52/Sea3flower01": [
+  128,
+  128
+ ],
+ "Object52/Sea3flower02": [
+  256,
+  256
+ ],
+ "Object52/angeflo_R": [
+  32,
+  32
+ ],
+ "Object52/bookshelf": [
+  128,
+  128
+ ],
+ "Object52/chostone_02": [
+  256,
+  256
+ ],
+ "Object52/chostone_03": [
+  256,
+  256
+ ],
+ "Object52/chostone_04": [
+  256,
+  256
+ ],
+ "Object52/chostone_05": [
+  256,
+  256
+ ],
+ "Object52/chostone_07": [
+  256,
+  256
+ ],
+ "Object52/chotree_01": [
+  256,
+  256
+ ],
+ "Object52/chotree_02": [
+  256,
+  256
+ ],
+ "Object52/chowall_02": [
+  256,
+  256
+ ],
+ "Object52/core11": [
+  256,
+  256
+ ],
+ "Object52/core21": [
+  256,
+  256
+ ],
+ "Object52/core3": [
+  256,
+  256
+ ],
+ "Object52/corerune_R": [
+  256,
+  256
+ ],
+ "Object52/crystal": [
+  128,
+  128
+ ],
+ "Object52/crystal_R": [
+  128,
+  128
+ ],
+ "Object52/galdae02": [
+  64,
+  64
+ ],
+ "Object52/grass_01": [
+  32,
+  64
+ ],
+ "Object52/hs_floortilesA": [
+  256,
+  256
+ ],
+ "Object52/hs_floortilesB": [
+  256,
+  256
+ ],
+ "Object52/hs_floortilesC": [
+  256,
+  256
+ ],
+ "Object52/ice_block07": [
+  256,
+  256
+ ],
+ "Object52/jar_01": [
+  128,
+  128
+ ],
+ "Object52/merchant_moster_b01": [
+  128,
+  128
+ ],
+ "Object52/mhousewall": [
+  256,
+  256
+ ],
+ "Object52/mhousewallB": [
+  256,
+  256
+ ],
+ "Object52/mhousewallC": [
+  128,
+  128
+ ],
+ "Object52/pot": [
+  32,
+  32
+ ],
+ "Object52/pot2": [
+  32,
+  32
+ ],
+ "Object52/sd_Apillar01A": [
+  256,
+  256
+ ],
+ "Object52/sd_Apillar01B": [
+  256,
+  256
+ ],
+ "Object52/sd_Apillar01C": [
+  256,
+  256
+ ],
+ "Object52/sd_Apillar01F": [
+  256,
+  256
+ ],
+ "Object52/sd_Apillar02A": [
+  256,
+  256
+ ],
+ "Object52/sd_Apillar03A": [
+  256,
+  256
+ ],
+ "Object52/sd_Apillar03B": [
+  256,
+  256
+ ],
+ "Object52/sd_Apillar03C": [
+  256,
+  256
+ ],
+ "Object52/sd_Apillar05A": [
+  256,
+  256
+ ],
+ "Object52/sd_Apillar05B": [
+  256,
+  256
+ ],
+ "Object52/sd_Apillar05C": [
+  256,
+  256
+ ],
+ "Object52/sd_Apillar05D": [
+  256,
+  256
+ ],
+ "Object52/sd_Apillar06A": [
+  256,
+  256
+ ],
+ "Object52/sd_Apillar06B": [
+  256,
+  256
+ ],
+ "Object52/sd_Apillar06C": [
+  128,
+  128
+ ],
+ "Object52/sd_Aplant03A": [
+  128,
+  128
+ ],
+ "Object52/sd_Atile01A": [
+  128,
+  128
+ ],
+ "Object52/sd_stormgate01A": [
+  256,
+  256
+ ],
+ "Object52/sd_stormgate01B": [
+  256,
+  256
+ ],
+ "Object52/sd_stormgate01C": [
+  256,
+  256
+ ],
+ "Object52/sd_stormgate01D": [
+  128,
+  128
+ ],
+ "Object52/sdstormgate01A_R": [
+  128,
+  128
+ ],
+ "Object52/sea3gate01": [
+  256,
+  256
+ ],
+ "Object52/sea3gate02": [
+  256,
+  256
+ ],
+ "Object52/sea3gate03": [
+  256,
+  256
+ ],
+ "Object52/sea3gate04": [
+  256,
+  256
+ ],
+ "Object52/sea3gate06": [
+  256,
+  256
+ ],
+ "Object52/sea3gate066": [
+  256,
+  256
+ ],
+ "Object52/sea3gate07": [
+  256,
+  256
+ ],
+ "Object52/sea3gate08": [
+  256,
+  256
+ ],
+ "Object52/sea3gatecircle": [
+  32,
+  32
+ ],
+ "Object52/sea3wall01": [
+  256,
+  256
+ ],
+ "Object52/sea3wall02": [
+  256,
+  256
+ ],
+ "Object52/sea3wall03": [
+  256,
+  256
+ ],
+ "Object52/sea3wall04": [
+  256,
+  256
+ ],
+ "Object52/sea3wall06": [
+  128,
+  128
+ ],
+ "Object52/sea3wall07": [
+  256,
+  256
+ ],
+ "Object52/so_airrockA03": [
+  256,
+  256
+ ],
+ "Object52/so_stairs01": [
+  256,
+  256
+ ],
+ "Object52/so_stairscr": [
+  128,
+  128
+ ],
+ "Object52/so_tree01": [
+  256,
+  256
+ ],
+ "Object52/so_tree02": [
+  256,
+  256
+ ],
+ "Object52/so_wallA01": [
+  128,
+  128
+ ],
+ "Object52/sos3arr": [
+  128,
+  64
+ ],
+ "Object52/sos3at03": [
+  256,
+  256
+ ],
+ "Object52/sos3ateff_R": [
+  128,
+  128
+ ],
+ "Object52/sos3atw01_R": [
+  64,
+  128
+ ],
+ "Object52/sos3bev01": [
+  256,
+  256
+ ],
+ "Object52/sos3bev02": [
+  256,
+  256
+ ],
+ "Object52/sos3bev03": [
+  128,
+  128
+ ],
+ "Object52/sos3bev_R": [
+  128,
+  128
+ ],
+ "Object52/sos3bevcy_R": [
+  128,
+  128
+ ],
+ "Object52/sos3bi": [
+  256,
+  256
+ ],
+ "Object52/sos3bi02": [
+  128,
+  128
+ ],
+ "Object52/sos3br": [
+  64,
+  32
+ ],
+ "Object52/sos3br02": [
+  256,
+  256
+ ],
+ "Object52/sos3cr01": [
+  256,
+  256
+ ],
+ "Object52/sos3cr02": [
+  128,
+  128
+ ],
+ "Object52/sos3crr02": [
+  256,
+  256
+ ],
+ "Object52/sos3fol": [
+  256,
+  256
+ ],
+ "Object52/sos3mo01": [
+  256,
+  256
+ ],
+ "Object52/sos3mo03": [
+  256,
+  256
+ ],
+ "Object52/sos3mo04": [
+  256,
+  256
+ ],
+ "Object52/sos3mo05": [
+  256,
+  256
+ ],
+ "Object52/sos3ssa01": [
+  256,
+  256
+ ],
+ "Object52/sunlight_R": [
+  64,
+  256
+ ],
+ "Object52/t_04": [
+  256,
+  256
+ ],
+ "Object52/tile_wood01": [
+  128,
+  128
+ ],
+ "Object52/totem0451": [
+  256,
+  256
+ ],
+ "Object52/totem222": [
+  256,
+  256
+ ],
+ "Object52/totem_03": [
+  256,
+  256
+ ],
+ "Object52/totemeye": [
+  64,
+  64
+ ],
+ "Object52/urbanwall3": [
+  256,
+  256
+ ],
+ "Object52/urbanwall4": [
+  256,
+  256
+ ],
+ "Object52/urbanwater_R": [
+  256,
+  256
+ ],
+ "Object52/wind_R": [
+  128,
+  128
+ ],
+ "Object57/Caterfbk": [
+  128,
+  128
+ ],
+ "Object57/Caterfbk2": [
+  128,
+  128
+ ],
+ "Object57/Guan01": [
+  128,
+  128
+ ],
+ "Object57/Myobi01": [
+  128,
+  128
+ ],
+ "Object57/Myobi02": [
+  128,
+  128
+ ],
+ "Object57/Myobi03": [
+  128,
+  128
+ ],
+ "Object57/Myobi04": [
+  128,
+  128
+ ],
+ "Object57/Treeange_R": [
+  256,
+  128
+ ],
+ "Object57/bafx_R": [
+  128,
+  256
+ ],
+ "Object57/branch01_line": [
+  128,
+  128
+ ],
+ "Object57/cr1_branch01": [
+  128,
+  128
+ ],
+ "Object57/cr1_branch02": [
+  64,
+  64
+ ],
+ "Object57/cr1_branch03": [
+  64,
+  64
+ ],
+ "Object57/cr1_branch04": [
+  128,
+  128
+ ],
+ "Object57/cr1_branch05": [
+  128,
+  128
+ ],
+ "Object57/cr1_branch06": [
+  128,
+  128
+ ],
+ "Object57/cr1_grass01": [
+  32,
+  32
+ ],
+ "Object57/cr1_grass02": [
+  64,
+  64
+ ],
+ "Object57/cr1_grass03": [
+  64,
+  64
+ ],
+ "Object57/cr1_grass04": [
+  128,
+  128
+ ],
+ "Object57/cr1_pole2": [
+  128,
+  128
+ ],
+ "Object57/cr1_pole3": [
+  128,
+  128
+ ],
+ "Object57/cr1_roof1": [
+  128,
+  128
+ ],
+ "Object57/cr1_shadow": [
+  128,
+  128
+ ],
+ "Object57/cr1_stone01": [
+  128,
+  128
+ ],
+ "Object57/cr1_stone02": [
+  128,
+  128
+ ],
+ "Object57/cr1_stone03": [
+  128,
+  128
+ ],
+ "Object57/cr1_stone04": [
+  256,
+  256
+ ],
+ "Object57/cr1_stone06": [
+  128,
+  128
+ ],
+ "Object57/cr1_tree01": [
+  128,
+  128
+ ],
+ "Object57/cr1_tree02": [
+  256,
+  256
+ ],
+ "Object57/cr1_tree03": [
+  256,
+  256
+ ],
+ "Object57/cr1_tree04": [
+  256,
+  256
+ ],
+ "Object57/cr_leg": [
+  32,
+  128
+ ],
+ "Object57/cr_legtungs": [
+  32,
+  64
+ ],
+ "Object57/cr_stone07": [
+  256,
+  256
+ ],
+ "Object57/cr_stone09": [
+  256,
+  256
+ ],
+ "Object57/cr_stone10": [
+  128,
+  128
+ ],
+ "Object57/cr_stone11": [
+  32,
+  32
+ ],
+ "Object57/cr_stonebrick": [
+  128,
+  128
+ ],
+ "Object57/cr_stonewolf": [
+  256,
+  256
+ ],
+ "Object57/cr_stonewolf_ba": [
+  256,
+  256
+ ],
+ "Object57/cr_stonewolf_ba01": [
+  128,
+  128
+ ],
+ "Object57/cr_stonewolf_ba02": [
+  64,
+  64
+ ],
+ "Object57/crdoor1": [
+  64,
+  128
+ ],
+ "Object57/crraidgate": [
+  128,
+  256
+ ],
+ "Object57/crroof": [
+  256,
+  256
+ ],
+ "Object57/crwall": [
+  256,
+  256
+ ],
+ "Object57/crwall2": [
+  256,
+  256
+ ],
+ "Object57/crwall3": [
+  256,
+  256
+ ],
+ "Object57/drum": [
+  128,
+  128
+ ],
+ "Object57/grass_01": [
+  32,
+  64
+ ],
+ "Object57/horse_drawn_01": [
+  256,
+  256
+ ],
+ "Object57/mangbon": [
+  128,
+  128
+ ],
+ "Object57/mhoujin": [
+  128,
+  128
+ ],
+ "Object57/monbone": [
+  256,
+  256
+ ],
+ "Object57/monbone2": [
+  256,
+  256
+ ],
+ "Object57/shadow_circle": [
+  64,
+  64
+ ],
+ "Object57/sunlights_R": [
+  64,
+  128
+ ],
+ "Object58/BossSpider01_R": [
+  256,
+  256
+ ],
+ "Object58/BossSpider02_R": [
+  256,
+  256
+ ],
+ "Object58/HSBildingBim_R": [
+  64,
+  128
+ ],
+ "Object58/IceBossBmap2_R": [
+  256,
+  256
+ ],
+ "Object58/IceBossBmap_R": [
+  256,
+  256
+ ],
+ "Object58/Ice_Boss_Bmap01": [
+  256,
+  256
+ ],
+ "Object58/Ice_Boss_Bmap02": [
+  256,
+  256
+ ],
+ "Object58/Icespider00_R": [
+  64,
+  64
+ ],
+ "Object58/Icespider01_R": [
+  64,
+  64
+ ],
+ "Object58/TileGrass01": [
+  256,
+  256
+ ],
+ "Object58/bossgidoong01": [
+  256,
+  256
+ ],
+ "Object58/cho_gate_03": [
+  256,
+  256
+ ],
+ "Object58/cho_gate_04": [
+  256,
+  256
+ ],
+ "Object58/cho_obj04": [
+  128,
+  128
+ ],
+ "Object58/chogiantmfreez_01": [
+  256,
+  256
+ ],
+ "Object58/chogiantmfreez_02": [
+  128,
+  128
+ ],
+ "Object58/choicegiant_01": [
+  256,
+  256
+ ],
+ "Object58/choicegiant_02": [
+  256,
+  256
+ ],
+ "Object58/choicegiant_03": [
+  128,
+  128
+ ],
+ "Object58/choicegiant_04": [
+  128,
+  128
+ ],
+ "Object58/choship_06": [
+  128,
+  128
+ ],
+ "Object58/choship_10": [
+  256,
+  128
+ ],
+ "Object58/devgate1": [
+  256,
+  256
+ ],
+ "Object58/devgateice": [
+  256,
+  256
+ ],
+ "Object58/devgateice_R": [
+  128,
+  128
+ ],
+ "Object58/hs_icestatuesA03": [
+  128,
+  256
+ ],
+ "Object58/icebone01": [
+  256,
+  256
+ ],
+ "Object58/icebot01_R": [
+  256,
+  256
+ ],
+ "Object58/icebot02_R": [
+  256,
+  256
+ ],
+ "Object58/icebot03_R": [
+  64,
+  64
+ ],
+ "Object58/icebri01": [
+  256,
+  256
+ ],
+ "Object58/iceextra01_R": [
+  128,
+  128
+ ],
+ "Object58/icemap01": [
+  256,
+  256
+ ],
+ "Object58/icemap02": [
+  256,
+  256
+ ],
+ "Object58/icemap03": [
+  256,
+  256
+ ],
+ "Object58/icemap04_R": [
+  256,
+  256
+ ],
+ "Object58/iceplan03": [
+  64,
+  128
+ ],
+ "Object58/iceplant01": [
+  128,
+  128
+ ],
+ "Object58/iceplant02": [
+  128,
+  256
+ ],
+ "Object58/icescarp01": [
+  256,
+  256
+ ],
+ "Object58/icescarp0101": [
+  256,
+  256
+ ],
+ "Object58/icescarp0301": [
+  256,
+  256
+ ],
+ "Object58/icescarp0301_R": [
+  256,
+  256
+ ],
+ "Object58/icescarp0302": [
+  256,
+  256
+ ],
+ "Object58/icescarp08": [
+  256,
+  256
+ ],
+ "Object58/icesnow01": [
+  256,
+  256
+ ],
+ "Object58/icetree01": [
+  256,
+  256
+ ],
+ "Object58/icetree0101": [
+  64,
+  128
+ ],
+ "Object58/icetree02": [
+  128,
+  128
+ ],
+ "Object58/icetree03": [
+  256,
+  256
+ ],
+ "Object58/icetree04": [
+  256,
+  256
+ ],
+ "Object58/icetree05": [
+  256,
+  256
+ ],
+ "Object58/icetree0601": [
+  256,
+  256
+ ],
+ "Object58/icetree07": [
+  128,
+  256
+ ],
+ "Object58/icewall01": [
+  256,
+  256
+ ],
+ "Object58/killerwhalearm3": [
+  256,
+  256
+ ],
+ "Object58/ohohroraya_R": [
+  128,
+  128
+ ],
+ "Object58/pg51": [
+  256,
+  256
+ ],
+ "Object58/pghair2": [
+  64,
+  128
+ ],
+ "Object58/sd_nickhouse01i": [
+  256,
+  256
+ ],
+ "Object58/sd_nickhouse01k": [
+  256,
+  256
+ ],
+ "Object58/so_build01": [
+  256,
+  256
+ ],
+ "Object58/so_build03": [
+  256,
+  256
+ ],
+ "Object58/so_mat01": [
+  64,
+  64
+ ],
+ "Object58/sobuild04_R": [
+  128,
+  128
+ ],
+ "Object58/sobuild05_R": [
+  128,
+  128
+ ],
+ "Object58/sopor02_R": [
+  64,
+  128
+ ],
+ "Object58/sos3arr": [
+  128,
+  64
+ ],
+ "Object58/w_b_01": [
+  256,
+  256
+ ],
+ "Object58/w_b_02": [
+  256,
+  256
+ ],
+ "Object58/w_b_03": [
+  256,
+  256
+ ],
+ "Object58/w_b_04": [
+  256,
+  64
+ ],
+ "Object58/w_b_07": [
+  256,
+  256
+ ],
+ "Object58/w_b_09": [
+  256,
+  256
+ ],
+ "Object59/BossSpider01_R": [
+  256,
+  256
+ ],
+ "Object59/BossSpider02_R": [
+  256,
+  256
+ ],
+ "Object59/IceBossBmap2_R": [
+  256,
+  256
+ ],
+ "Object59/IceBossBmap_R": [
+  256,
+  256
+ ],
+ "Object59/Ice_Boss_Bmap01": [
+  256,
+  256
+ ],
+ "Object59/Ice_Boss_Bmap02": [
+  256,
+  256
+ ],
+ "Object59/Icespider00_R": [
+  64,
+  64
+ ],
+ "Object59/Icespider01_R": [
+  64,
+  64
+ ],
+ "Object59/TileGrass01": [
+  256,
+  256
+ ],
+ "Object59/bossgidoong01": [
+  256,
+  256
+ ],
+ "Object59/cho_gate_03": [
+  256,
+  256
+ ],
+ "Object59/cho_gate_04": [
+  256,
+  256
+ ],
+ "Object59/cho_obj04": [
+  128,
+  128
+ ],
+ "Object59/chogiantmfreez_01": [
+  256,
+  256
+ ],
+ "Object59/chogiantmfreez_02": [
+  128,
+  128
+ ],
+ "Object59/choicegiant_01": [
+  256,
+  256
+ ],
+ "Object59/choicegiant_02": [
+  256,
+  256
+ ],
+ "Object59/choicegiant_03": [
+  128,
+  128
+ ],
+ "Object59/choicegiant_04": [
+  128,
+  128
+ ],
+ "Object59/choship_06": [
+  128,
+  128
+ ],
+ "Object59/choship_10": [
+  256,
+  128
+ ],
+ "Object59/devgate1": [
+  256,
+  256
+ ],
+ "Object59/devgateice": [
+  256,
+  256
+ ],
+ "Object59/devgateice_R": [
+  128,
+  128
+ ],
+ "Object59/icebone01": [
+  256,
+  256
+ ],
+ "Object59/icebot01_R": [
+  256,
+  256
+ ],
+ "Object59/icebot02_R": [
+  256,
+  256
+ ],
+ "Object59/icebot03_R": [
+  64,
+  64
+ ],
+ "Object59/icebri01": [
+  256,
+  256
+ ],
+ "Object59/iceextra01_R": [
+  128,
+  128
+ ],
+ "Object59/icemap01": [
+  256,
+  256
+ ],
+ "Object59/icemap02": [
+  256,
+  256
+ ],
+ "Object59/icemap03": [
+  256,
+  256
+ ],
+ "Object59/icemap04_R": [
+  256,
+  256
+ ],
+ "Object59/iceplan03": [
+  64,
+  128
+ ],
+ "Object59/iceplant01": [
+  128,
+  128
+ ],
+ "Object59/iceplant02": [
+  128,
+  256
+ ],
+ "Object59/icescarp01": [
+  256,
+  256
+ ],
+ "Object59/icescarp0101": [
+  256,
+  256
+ ],
+ "Object59/icescarp0301": [
+  256,
+  256
+ ],
+ "Object59/icescarp0301_R": [
+  256,
+  256
+ ],
+ "Object59/icescarp0302": [
+  256,
+  256
+ ],
+ "Object59/icescarp08": [
+  256,
+  256
+ ],
+ "Object59/icesnow01": [
+  256,
+  256
+ ],
+ "Object59/icetree02": [
+  128,
+  128
+ ],
+ "Object59/icetree03": [
+  256,
+  256
+ ],
+ "Object59/icetree04": [
+  256,
+  256
+ ],
+ "Object59/icetree05": [
+  256,
+  256
+ ],
+ "Object59/icetree0601": [
+  256,
+  256
+ ],
+ "Object59/icetree07": [
+  128,
+  256
+ ],
+ "Object59/icewall01": [
+  256,
+  256
+ ],
+ "Object59/killerwhalearm3": [
+  256,
+  256
+ ],
+ "Object59/ohohroraya_R": [
+  128,
+  128
+ ],
+ "Object59/pg51": [
+  256,
+  256
+ ],
+ "Object59/pghair2": [
+  64,
+  128
+ ],
+ "Object59/sos3arr": [
+  128,
+  64
+ ],
+ "Object59/w_b_01": [
+  256,
+  256
+ ],
+ "Object59/w_b_02": [
+  256,
+  256
+ ],
+ "Object59/w_b_03": [
+  256,
+  256
+ ],
+ "Object59/w_b_04": [
+  256,
+  64
+ ],
+ "Object59/w_b_07": [
+  256,
+  256
+ ],
+ "Object59/w_b_09": [
+  256,
+  256
+ ],
+ "Object63/Boss_Bwall01": [
+  256,
+  256
+ ],
+ "Object63/Boss_Bwall021": [
+  256,
+  256
+ ],
+ "Object63/Boss_Bwall022": [
+  256,
+  256
+ ],
+ "Object63/Boss_Bwall023": [
+  256,
+  256
+ ],
+ "Object63/Chirs_Light_R": [
+  256,
+  256
+ ],
+ "Object63/ChrisSky_R": [
+  256,
+  256
+ ],
+ "Object63/Chrislight_R": [
+  256,
+  256
+ ],
+ "Object63/H_Basewall_C1": [
+  256,
+  256
+ ],
+ "Object63/H_Basewall_C2": [
+  256,
+  256
+ ],
+ "Object63/H_Basewall_C3": [
+  256,
+  256
+ ],
+ "Object63/TileGrass01": [
+  256,
+  256
+ ],
+ "Object63/blockhead": [
+  64,
+  32
+ ],
+ "Object63/cho_obj04": [
+  128,
+  128
+ ],
+ "Object63/chosanta01_R": [
+  128,
+  128
+ ],
+ "Object63/chosanta03": [
+  256,
+  256
+ ],
+ "Object63/chosanta04": [
+  256,
+  256
+ ],
+ "Object63/chosanta06b": [
+  64,
+  64
+ ],
+ "Object63/chosanta07a": [
+  128,
+  128
+ ],
+ "Object63/chosanta07b": [
+  128,
+  128
+ ],
+ "Object63/chosanta07d": [
+  64,
+  64
+ ],
+ "Object63/chosanta08a": [
+  128,
+  128
+ ],
+ "Object63/chosanta08b": [
+  128,
+  128
+ ],
+ "Object63/chosanta08c": [
+  64,
+  64
+ ],
+ "Object63/drum": [
+  128,
+  128
+ ],
+ "Object63/face_in": [
+  128,
+  128
+ ],
+ "Object63/face_upper12": [
+  128,
+  64
+ ],
+ "Object63/face_upper3": [
+  256,
+  256
+ ],
+ "Object63/face_upper8": [
+  256,
+  256
+ ],
+ "Object63/giftbox_blue": [
+  128,
+  128
+ ],
+ "Object63/giftbox_green": [
+  128,
+  128
+ ],
+ "Object63/giftbox_red": [
+  128,
+  128
+ ],
+ "Object63/han_ax1": [
+  32,
+  32
+ ],
+ "Object63/han_ax2": [
+  128,
+  64
+ ],
+ "Object63/han_ctreeax2": [
+  64,
+  64
+ ],
+ "Object63/han_ctreeax4": [
+  128,
+  128
+ ],
+ "Object63/han_misle": [
+  128,
+  128
+ ],
+ "Object63/han_mistl2": [
+  128,
+  64
+ ],
+ "Object63/han_xtree": [
+  256,
+  256
+ ],
+ "Object63/iceplant01": [
+  128,
+  128
+ ],
+ "Object63/iceplant02": [
+  128,
+  256
+ ],
+ "Object63/icescarp01": [
+  256,
+  256
+ ],
+ "Object63/icescarp0101": [
+  256,
+  256
+ ],
+ "Object63/icetree01": [
+  256,
+  256
+ ],
+ "Object63/icetree0101": [
+  64,
+  128
+ ],
+ "Object63/icetree02": [
+  128,
+  128
+ ],
+ "Object63/icetree03": [
+  256,
+  256
+ ],
+ "Object63/icetree04": [
+  256,
+  256
+ ],
+ "Object63/icetree05": [
+  256,
+  256
+ ],
+ "Object63/icetree0601": [
+  256,
+  256
+ ],
+ "Object63/icetree07": [
+  128,
+  256
+ ],
+ "Object63/leaf": [
+  64,
+  64
+ ],
+ "Object63/light01": [
+  32,
+  128
+ ],
+ "Object63/ming_mistl2": [
+  128,
+  64
+ ],
+ "Object63/ohohroraya_R": [
+  128,
+  128
+ ],
+ "Object63/pss": [
+  256,
+  256
+ ],
+ "Object63/show_ston01": [
+  128,
+  128
+ ],
+ "Object63/snotice": [
+  64,
+  64
+ ],
+ "Object63/snotice02": [
+  64,
+  64
+ ],
+ "Object63/snotice03": [
+  64,
+  64
+ ],
+ "Object63/song_chma": [
+  64,
+  64
+ ],
+ "Object63/spa": [
+  256,
+  256
+ ],
+ "Object63/ston_009": [
+  256,
+  256
+ ],
+ "Object63/ti05": [
+  128,
+  128
+ ],
+ "Object63/wall_door03": [
+  128,
+  128
+ ],
+ "Object64/Atree02": [
+  128,
+  256
+ ],
+ "Object64/CliffMapA": [
+  256,
+  256
+ ],
+ "Object64/CliffMapB": [
+  256,
+  256
+ ],
+ "Object64/CliffMapC": [
+  256,
+  256
+ ],
+ "Object64/CliffMapD": [
+  256,
+  256
+ ],
+ "Object64/CliffMapE": [
+  256,
+  256
+ ],
+ "Object64/MagmaFish01": [
+  256,
+  256
+ ],
+ "Object64/MagmaFish02": [
+  128,
+  128
+ ],
+ "Object64/angeflo_R": [
+  64,
+  64
+ ],
+ "Object64/cage": [
+  64,
+  64
+ ],
+ "Object64/cagetop": [
+  32,
+  64
+ ],
+ "Object64/chobridge_02": [
+  256,
+  256
+ ],
+ "Object64/chobridge_03": [
+  128,
+  128
+ ],
+ "Object64/chobridge_04": [
+  256,
+  256
+ ],
+ "Object64/chovolcolumn_01a": [
+  256,
+  256
+ ],
+ "Object64/chovolcolumn_01b": [
+  256,
+  256
+ ],
+ "Object64/chovolcolumn_01e": [
+  256,
+  256
+ ],
+ "Object64/chovolcolumn_01f": [
+  256,
+  256
+ ],
+ "Object64/chovolflag_01": [
+  128,
+  128
+ ],
+ "Object64/cryserock": [
+  256,
+  256
+ ],
+ "Object64/hsBurningstonB01_R": [
+  256,
+  256
+ ],
+ "Object64/hs_BurningstonE02": [
+  256,
+  256
+ ],
+ "Object64/hs_burningstonF01": [
+  256,
+  256
+ ],
+ "Object64/hs_burningstonF02": [
+  256,
+  256
+ ],
+ "Object64/hs_cavernA02": [
+  256,
+  256
+ ],
+ "Object64/hs_eyeballA": [
+  256,
+  256
+ ],
+ "Object64/hs_faceA01": [
+  256,
+  256
+ ],
+ "Object64/hs_faceA02": [
+  256,
+  256
+ ],
+ "Object64/hs_skullA01": [
+  32,
+  32
+ ],
+ "Object64/hs_skullA02": [
+  256,
+  256
+ ],
+ "Object64/mangbon": [
+  128,
+  128
+ ],
+ "Object64/runeword_r": [
+  64,
+  64
+ ],
+ "Object64/so_bel01": [
+  256,
+  256
+ ],
+ "Object64/so_bel02": [
+  128,
+  64
+ ],
+ "Object64/so_bel03": [
+  256,
+  256
+ ],
+ "Object64/so_bel04": [
+  256,
+  256
+ ],
+ "Object64/so_bel05": [
+  256,
+  256
+ ],
+ "Object64/so_flag": [
+  256,
+  256
+ ],
+ "Object64/so_tree01": [
+  256,
+  256
+ ],
+ "Object64/so_tree02": [
+  128,
+  256
+ ],
+ "Object64/so_tree03": [
+  256,
+  256
+ ],
+ "Object64/so_tree04": [
+  256,
+  256
+ ],
+ "Object64/so_tree05": [
+  256,
+  256
+ ],
+ "Object64/song_lava1": [
+  128,
+  256
+ ],
+ "Object64/songla2_R": [
+  128,
+  128
+ ],
+ "Object64/sp_bri01": [
+  256,
+  256
+ ],
+ "Object64/sp_bri02": [
+  256,
+  256
+ ],
+ "Object64/test0002": [
+  128,
+  128
+ ],
+ "Object64/test0017": [
+  128,
+  128
+ ],
+ "Object64/test0020": [
+  128,
+  128
+ ],
+ "Object64/test0023": [
+  128,
+  128
+ ],
+ "Object64/test0027": [
+  128,
+  128
+ ],
+ "Object64/test0031": [
+  128,
+  128
+ ],
+ "Object64/test0034": [
+  128,
+  128
+ ],
+ "Object64/test0038": [
+  128,
+  128
+ ],
+ "Object65/PKMagma_R": [
+  256,
+  256
+ ],
+ "Object65/PKRedWall_R": [
+  256,
+  256
+ ],
+ "Object65/PK_BongHwa": [
+  128,
+  128
+ ],
+ "Object65/PK_dansang01": [
+  256,
+  256
+ ],
+ "Object65/PK_dansang02": [
+  256,
+  256
+ ],
+ "Object65/chovolcolumn_01a": [
+  256,
+  256
+ ],
+ "Object65/chovolcolumn_01b": [
+  256,
+  256
+ ],
+ "Object65/chovolcolumn_01e": [
+  256,
+  256
+ ],
+ "Object65/chovolcolumn_01f": [
+  256,
+  256
+ ],
+ "Object65/chovolflag_01": [
+  128,
+  128
+ ],
+ "Object65/so_bel01": [
+  256,
+  256
+ ],
+ "Object65/so_bel02": [
+  128,
+  64
+ ],
+ "Object65/so_bel03": [
+  256,
+  256
+ ],
+ "Object65/so_bel05": [
+  256,
+  256
+ ],
+ "Object65/so_flag": [
+  256,
+  256
+ ],
+ "Object7/au_01": [
+  256,
+  256
+ ],
+ "Object7/au_05": [
+  256,
+  256
+ ],
+ "Object7/au_07": [
+  256,
+  256
+ ],
+ "Object7/au_09": [
+  128,
+  256
+ ],
+ "Object7/au_10": [
+  256,
+  256
+ ],
+ "Object7/au_11": [
+  256,
+  256
+ ],
+ "Object7/au_12": [
+  128,
+  128
+ ],
+ "Object7/au_5": [
+  32,
+  32
+ ],
+ "Object7/au_6": [
+  32,
+  32
+ ],
+ "Object7/gggd01": [
+  32,
+  32
+ ],
+ "Object7/gggi01": [
+  64,
+  128
+ ],
+ "Object7/gggi02": [
+  256,
+  128
+ ],
+ "Object7/gggi04": [
+  256,
+  128
+ ],
+ "Object7/notice": [
+  64,
+  64
+ ],
+ "Object7/tree_01": [
+  32,
+  32
+ ],
+ "Object7/tree_02": [
+  32,
+  32
+ ],
+ "Object7/tree_08": [
+  32,
+  32
+ ],
+ "Object7/tree_09": [
+  32,
+  64
+ ],
+ "Object7/water": [
+  128,
+  128
+ ],
+ "Object8/bfish01": [
+  64,
+  64
+ ],
+ "Object8/bfish02": [
+  64,
+  64
+ ],
+ "Object8/bfish04": [
+  64,
+  64
+ ],
+ "Object8/bfish05": [
+  64,
+  64
+ ],
+ "Object8/bfish06": [
+  64,
+  64
+ ],
+ "Object8/bfish07": [
+  256,
+  256
+ ],
+ "Object8/bfish072": [
+  256,
+  256
+ ],
+ "Object8/bfish073": [
+  256,
+  256
+ ],
+ "Object8/bfish08": [
+  128,
+  64
+ ],
+ "Object8/bfish09": [
+  128,
+  64
+ ],
+ "Object8/bfish10": [
+  64,
+  64
+ ],
+ "Object8/bons": [
+  128,
+  128
+ ],
+ "Object8/bu0": [
+  128,
+  128
+ ],
+ "Object8/bu01": [
+  64,
+  64
+ ],
+ "Object8/bu02": [
+  128,
+  128
+ ],
+ "Object8/bu03": [
+  32,
+  128
+ ],
+ "Object8/bu04": [
+  32,
+  32
+ ],
+ "Object8/ioi01": [
+  128,
+  128
+ ],
+ "Object8/sea01": [
+  256,
+  256
+ ],
+ "Object8/star01": [
+  64,
+  64
+ ],
+ "Object8/ston00": [
+  256,
+  256
+ ],
+ "Object8/ston033": [
+  256,
+  256
+ ],
+ "Object8/wood00": [
+  64,
+  48
+ ],
+ "Object8/wood01": [
+  64,
+  64
+ ],
+ "Object8/wood02": [
+  128,
+  128
+ ],
+ "Object8/wood03": [
+  256,
+  64
+ ],
+ "Object8/wood04": [
+  128,
+  256
+ ],
+ "Object8/wood05": [
+  256,
+  256
+ ],
+ "Object8/wood052": [
+  128,
+  128
+ ],
+ "Object8/wooda": [
+  128,
+  128
+ ],
+ "Object80/Block01": [
+  256,
+  256
+ ],
+ "Object80/Block02": [
+  256,
+  256
+ ],
+ "Object80/CliffMapA": [
+  256,
+  256
+ ],
+ "Object80/CliffMapB": [
+  256,
+  256
+ ],
+ "Object80/CliffMapC": [
+  256,
+  256
+ ],
+ "Object80/CliffMapD": [
+  256,
+  256
+ ],
+ "Object80/MarketBuild2_01": [
+  256,
+  256
+ ],
+ "Object80/MarketBuild2_02": [
+  256,
+  256
+ ],
+ "Object80/MarketBuild_01": [
+  256,
+  256
+ ],
+ "Object80/MarketBuild_02": [
+  256,
+  256
+ ],
+ "Object80/MarketBuild_03": [
+  256,
+  256
+ ],
+ "Object80/MarketBuild_05": [
+  128,
+  128
+ ],
+ "Object80/MarketBuild_06": [
+  256,
+  256
+ ],
+ "Object80/MarketBuild_07": [
+  256,
+  256
+ ],
+ "Object80/MarketRoof_01": [
+  256,
+  256
+ ],
+ "Object80/MarketRoof_02": [
+  256,
+  256
+ ],
+ "Object80/MarketRoof_03": [
+  256,
+  256
+ ],
+ "Object80/MarketRoof_04": [
+  256,
+  256
+ ],
+ "Object80/Market_Gidoong01": [
+  256,
+  256
+ ],
+ "Object80/Market_Gidoong02": [
+  256,
+  256
+ ],
+ "Object80/Market_Gidoong03": [
+  256,
+  256
+ ],
+ "Object80/action_001": [
+  256,
+  256
+ ],
+ "Object80/action_002": [
+  256,
+  256
+ ],
+ "Object80/action_003": [
+  256,
+  256
+ ],
+ "Object80/angeflo_R": [
+  32,
+  32
+ ],
+ "Object80/chofountain01": [
+  256,
+  128
+ ],
+ "Object80/chofountain02": [
+  128,
+  128
+ ],
+ "Object80/chofountain03": [
+  128,
+  128
+ ],
+ "Object80/chogarden_01": [
+  128,
+  128
+ ],
+ "Object80/chogarden_02": [
+  128,
+  128
+ ],
+ "Object80/chogarden_03": [
+  128,
+  128
+ ],
+ "Object80/chogarden_05": [
+  128,
+  128
+ ],
+ "Object80/chostatue_01a": [
+  256,
+  128
+ ],
+ "Object80/chostatue_01b": [
+  128,
+  128
+ ],
+ "Object80/chostatue_02": [
+  256,
+  256
+ ],
+ "Object80/chostatue_02b": [
+  256,
+  128
+ ],
+ "Object80/chowater01_R": [
+  256,
+  256
+ ],
+ "Object80/plan_001": [
+  256,
+  256
+ ],
+ "Object80/so_sc01": [
+  256,
+  256
+ ],
+ "Object80/so_sc02": [
+  256,
+  256
+ ],
+ "Object80/so_sc03": [
+  128,
+  128
+ ],
+ "Object80/so_sc05": [
+  32,
+  64
+ ],
+ "Object80/somasi02_R": [
+  256,
+  256
+ ],
+ "Object80/song_m01": [
+  256,
+  256
+ ],
+ "Object80/song_m02": [
+  256,
+  256
+ ],
+ "Object80/song_m03": [
+  256,
+  256
+ ],
+ "Object80/song_m04": [
+  256,
+  256
+ ],
+ "Object80/song_m07": [
+  64,
+  64
+ ],
+ "Object80/song_tree01": [
+  128,
+  128
+ ],
+ "Object80/song_tree02": [
+  128,
+  128
+ ],
+ "Object80/song_tree04": [
+  256,
+  256
+ ],
+ "Object80/song_tree05": [
+  256,
+  256
+ ],
+ "Object80/sosc04_R": [
+  32,
+  32
+ ],
+ "Object80/sword02": [
+  173,
+  39
+ ],
+ "Object80/sword06": [
+  256,
+  64
+ ],
+ "Object80/wall_005": [
+  256,
+  256
+ ],
+ "Object80/wall_01": [
+  256,
+  256
+ ],
+ "Object80/wall_02": [
+  256,
+  256
+ ],
+ "Object80/wall_03": [
+  256,
+  256
+ ],
+ "Object80/waterfall_R": [
+  64,
+  128
+ ],
+ "Object81/Deadtree2": [
+  256,
+  256
+ ],
+ "Object81/Lstone_R": [
+  128,
+  128
+ ],
+ "Object81/Sea3Weaponshop05": [
+  256,
+  256
+ ],
+ "Object81/Swall018": [
+  256,
+  256
+ ],
+ "Object81/Swall018B": [
+  256,
+  256
+ ],
+ "Object81/Swall022": [
+  256,
+  256
+ ],
+ "Object81/WallB011": [
+  256,
+  256
+ ],
+ "Object81/WallD011": [
+  256,
+  256
+ ],
+ "Object81/ZTexture011": [
+  256,
+  256
+ ],
+ "Object81/bridge_001": [
+  256,
+  256
+ ],
+ "Object81/bridge_002": [
+  256,
+  256
+ ],
+ "Object81/bridge_003": [
+  256,
+  256
+ ],
+ "Object81/cardahal_01": [
+  256,
+  256
+ ],
+ "Object81/cardahal_02": [
+  256,
+  256
+ ],
+ "Object81/cardahal_03": [
+  256,
+  256
+ ],
+ "Object81/cardahaldoor_001": [
+  256,
+  256
+ ],
+ "Object81/cardahaldoor_002": [
+  256,
+  256
+ ],
+ "Object81/cardahaldoor_003": [
+  256,
+  256
+ ],
+ "Object81/column0113": [
+  256,
+  256
+ ],
+ "Object81/column01132": [
+  256,
+  256
+ ],
+ "Object81/deepscratch_001": [
+  256,
+  256
+ ],
+ "Object81/flag": [
+  256,
+  256
+ ],
+ "Object81/haetaezb31": [
+  256,
+  256
+ ],
+ "Object81/haetaezb32": [
+  256,
+  256
+ ],
+ "Object81/livea05_R": [
+  128,
+  256
+ ],
+ "Object81/scarp_001": [
+  256,
+  256
+ ],
+ "Object81/sea3weaponshop02": [
+  128,
+  128
+ ],
+ "Object81/sea3weaponshop03": [
+  256,
+  256
+ ],
+ "Object81/sea3weaponshop04": [
+  128,
+  128
+ ],
+ "Object81/sea3weaponshop06": [
+  256,
+  256
+ ],
+ "Object81/skeleton_001": [
+  128,
+  128
+ ],
+ "Object81/skeleton_002": [
+  256,
+  256
+ ],
+ "Object81/skeleton_003": [
+  256,
+  256
+ ],
+ "Object81/skeleton_004": [
+  256,
+  256
+ ],
+ "Object81/so_ktree01": [
+  128,
+  128
+ ],
+ "Object81/so_ktree02": [
+  64,
+  128
+ ],
+ "Object81/so_ktree03": [
+  128,
+  128
+ ],
+ "Object81/so_ktree04": [
+  128,
+  128
+ ],
+ "Object81/so_ktree05": [
+  128,
+  128
+ ],
+ "Object81/so_ktree06": [
+  128,
+  128
+ ],
+ "Object81/so_ktree07": [
+  128,
+  128
+ ],
+ "Object81/so_kwall01": [
+  256,
+  256
+ ],
+ "Object81/so_kwall02": [
+  256,
+  256
+ ],
+ "Object81/so_kwall03": [
+  256,
+  256
+ ],
+ "Object81/so_kwall04": [
+  256,
+  256
+ ],
+ "Object81/so_livea01": [
+  128,
+  128
+ ],
+ "Object81/so_livea02": [
+  256,
+  256
+ ],
+ "Object81/so_livea03": [
+  128,
+  128
+ ],
+ "Object81/so_livea04": [
+  128,
+  128
+ ],
+ "Object81/so_livea05": [
+  128,
+  128
+ ],
+ "Object81/so_liveb01": [
+  256,
+  256
+ ],
+ "Object81/so_liveb02": [
+  256,
+  256
+ ],
+ "Object81/so_liveb04": [
+  128,
+  128
+ ],
+ "Object81/so_liveb05": [
+  128,
+  128
+ ],
+ "Object81/so_livec01": [
+  256,
+  256
+ ],
+ "Object81/so_lived01": [
+  256,
+  256
+ ],
+ "Object81/so_lived02": [
+  256,
+  256
+ ],
+ "Object81/so_lived03": [
+  256,
+  256
+ ],
+ "Object81/so_rock01": [
+  256,
+  256
+ ],
+ "Object81/so_rock02": [
+  128,
+  128
+ ],
+ "Object81/so_rock03": [
+  256,
+  256
+ ],
+ "Object81/so_rock04": [
+  256,
+  256
+ ],
+ "Object81/so_sku01": [
+  128,
+  128
+ ],
+ "Object81/so_sku02": [
+  128,
+  128
+ ],
+ "Object81/sokep01_R": [
+  128,
+  256
+ ],
+ "Object81/sokep02_R": [
+  128,
+  256
+ ],
+ "Object81/sokep03_R": [
+  128,
+  256
+ ],
+ "Object81/sokep04_R": [
+  128,
+  128
+ ],
+ "Object81/solivea02_R": [
+  256,
+  256
+ ],
+ "Object81/solivea07_R": [
+  128,
+  128
+ ],
+ "Object81/soliveb02_R": [
+  32,
+  32
+ ],
+ "Object81/soliveb03_R": [
+  64,
+  128
+ ],
+ "Object81/solivec02_R": [
+  64,
+  128
+ ],
+ "Object81/solived01_R": [
+  128,
+  128
+ ],
+ "Object81/soplant01": [
+  128,
+  256
+ ],
+ "Object81/soplb01_R": [
+  128,
+  256
+ ],
+ "Object81/soplb02": [
+  128,
+  256
+ ],
+ "Object81/soplb03": [
+  64,
+  64
+ ],
+ "Object81/statue_001": [
+  256,
+  256
+ ],
+ "Object81/statue_02": [
+  256,
+  256
+ ],
+ "Object81/stonewall022": [
+  256,
+  256
+ ],
+ "Object81/stonewall022B": [
+  256,
+  256
+ ],
+ "Object81/tile_001": [
+  128,
+  128
+ ],
+ "Object81/tile_002": [
+  128,
+  128
+ ],
+ "Object81/walla_a": [
+  256,
+  256
+ ],
+ "Object81/walld03": [
+  256,
+  256
+ ],
+ "Object81/walld031": [
+  256,
+  256
+ ],
+ "Object81/walld04": [
+  256,
+  256
+ ],
+ "Object81/walld041": [
+  256,
+  256
+ ],
+ "Object81/walld05": [
+  256,
+  256
+ ],
+ "Object81/walld051": [
+  256,
+  256
+ ],
+ "Object82/Deadtree2": [
+  256,
+  256
+ ],
+ "Object82/Lstone_R": [
+  128,
+  128
+ ],
+ "Object82/Sea3Weaponshop05": [
+  256,
+  256
+ ],
+ "Object82/Swall018": [
+  256,
+  256
+ ],
+ "Object82/Swall018B": [
+  256,
+  256
+ ],
+ "Object82/Swall022": [
+  256,
+  256
+ ],
+ "Object82/WallB011": [
+  256,
+  256
+ ],
+ "Object82/WallD011": [
+  256,
+  256
+ ],
+ "Object82/ZTexture011": [
+  256,
+  256
+ ],
+ "Object82/bridge_001": [
+  256,
+  256
+ ],
+ "Object82/bridge_002": [
+  256,
+  256
+ ],
+ "Object82/bridge_003": [
+  256,
+  256
+ ],
+ "Object82/cardahal_01": [
+  256,
+  256
+ ],
+ "Object82/cardahal_02": [
+  256,
+  256
+ ],
+ "Object82/cardahal_03": [
+  256,
+  256
+ ],
+ "Object82/cardahaldoor_001": [
+  256,
+  256
+ ],
+ "Object82/cardahaldoor_002": [
+  256,
+  256
+ ],
+ "Object82/cardahaldoor_003": [
+  256,
+  256
+ ],
+ "Object82/column0113": [
+  256,
+  256
+ ],
+ "Object82/column01132": [
+  256,
+  256
+ ],
+ "Object82/deepscratch_001": [
+  256,
+  256
+ ],
+ "Object82/flag": [
+  256,
+  256
+ ],
+ "Object82/haetaezb31": [
+  256,
+  256
+ ],
+ "Object82/haetaezb32": [
+  256,
+  256
+ ],
+ "Object82/livea05_R": [
+  128,
+  256
+ ],
+ "Object82/scarp_001": [
+  256,
+  256
+ ],
+ "Object82/sea3weaponshop02": [
+  128,
+  128
+ ],
+ "Object82/sea3weaponshop03": [
+  256,
+  256
+ ],
+ "Object82/sea3weaponshop04": [
+  128,
+  128
+ ],
+ "Object82/sea3weaponshop06": [
+  256,
+  256
+ ],
+ "Object82/skeleton_001": [
+  128,
+  128
+ ],
+ "Object82/skeleton_002": [
+  256,
+  256
+ ],
+ "Object82/skeleton_003": [
+  256,
+  256
+ ],
+ "Object82/skeleton_004": [
+  256,
+  256
+ ],
+ "Object82/so_ktree01": [
+  128,
+  128
+ ],
+ "Object82/so_ktree02": [
+  64,
+  128
+ ],
+ "Object82/so_ktree03": [
+  128,
+  128
+ ],
+ "Object82/so_ktree04": [
+  128,
+  128
+ ],
+ "Object82/so_ktree05": [
+  128,
+  128
+ ],
+ "Object82/so_ktree06": [
+  128,
+  128
+ ],
+ "Object82/so_ktree07": [
+  128,
+  128
+ ],
+ "Object82/so_kwall01": [
+  256,
+  256
+ ],
+ "Object82/so_kwall02": [
+  256,
+  256
+ ],
+ "Object82/so_kwall03": [
+  256,
+  256
+ ],
+ "Object82/so_kwall04": [
+  256,
+  256
+ ],
+ "Object82/so_livea01": [
+  128,
+  128
+ ],
+ "Object82/so_livea02": [
+  256,
+  256
+ ],
+ "Object82/so_livea03": [
+  128,
+  128
+ ],
+ "Object82/so_livea04": [
+  128,
+  128
+ ],
+ "Object82/so_livea05": [
+  128,
+  128
+ ],
+ "Object82/so_liveb01": [
+  256,
+  256
+ ],
+ "Object82/so_liveb02": [
+  256,
+  256
+ ],
+ "Object82/so_liveb04": [
+  128,
+  128
+ ],
+ "Object82/so_liveb05": [
+  128,
+  128
+ ],
+ "Object82/so_livec01": [
+  256,
+  256
+ ],
+ "Object82/so_lived01": [
+  256,
+  256
+ ],
+ "Object82/so_lived02": [
+  256,
+  256
+ ],
+ "Object82/so_lived03": [
+  256,
+  256
+ ],
+ "Object82/so_rock01": [
+  256,
+  256
+ ],
+ "Object82/so_rock02": [
+  128,
+  128
+ ],
+ "Object82/so_rock03": [
+  256,
+  256
+ ],
+ "Object82/so_rock04": [
+  256,
+  256
+ ],
+ "Object82/so_sku01": [
+  128,
+  128
+ ],
+ "Object82/so_sku02": [
+  128,
+  128
+ ],
+ "Object82/sokep01_R": [
+  128,
+  256
+ ],
+ "Object82/sokep02_R": [
+  128,
+  256
+ ],
+ "Object82/sokep03_R": [
+  128,
+  256
+ ],
+ "Object82/sokep04_R": [
+  128,
+  128
+ ],
+ "Object82/solivea02_R": [
+  256,
+  256
+ ],
+ "Object82/solivea07_R": [
+  128,
+  128
+ ],
+ "Object82/soliveb02_R": [
+  32,
+  32
+ ],
+ "Object82/soliveb03_R": [
+  64,
+  128
+ ],
+ "Object82/solivec02_R": [
+  64,
+  128
+ ],
+ "Object82/solived01_R": [
+  128,
+  128
+ ],
+ "Object82/soplant01": [
+  128,
+  256
+ ],
+ "Object82/soplb01_R": [
+  128,
+  256
+ ],
+ "Object82/soplb02": [
+  128,
+  256
+ ],
+ "Object82/soplb03": [
+  64,
+  64
+ ],
+ "Object82/statue_001": [
+  256,
+  256
+ ],
+ "Object82/statue_02": [
+  256,
+  256
+ ],
+ "Object82/stonewall022": [
+  256,
+  256
+ ],
+ "Object82/stonewall022B": [
+  256,
+  256
+ ],
+ "Object82/tile_001": [
+  128,
+  128
+ ],
+ "Object82/tile_002": [
+  128,
+  128
+ ],
+ "Object82/walla_a": [
+  256,
+  256
+ ],
+ "Object82/walld03": [
+  256,
+  256
+ ],
+ "Object82/walld031": [
+  256,
+  256
+ ],
+ "Object82/walld04": [
+  256,
+  256
+ ],
+ "Object82/walld041": [
+  256,
+  256
+ ],
+ "Object82/walld05": [
+  256,
+  256
+ ],
+ "Object82/walld051": [
+  256,
+  256
+ ],
+ "Object9/B": [
+  128,
+  64
+ ],
+ "Object9/BGcl": [
+  128,
+  32
+ ],
+ "Object9/BosBB": [
+  128,
+  256
+ ],
+ "Object9/DDD": [
+  32,
+  32
+ ],
+ "Object9/Df": [
+  64,
+  128
+ ],
+ "Object9/Dr": [
+  32,
+  32
+ ],
+ "Object9/HSLifeSunshin01_R": [
+  128,
+  128
+ ],
+ "Object9/Mfinger": [
+  64,
+  32
+ ],
+ "Object9/Mhand": [
+  128,
+  64
+ ],
+ "Object9/Mhand1": [
+  64,
+  32
+ ],
+ "Object9/R1": [
+  128,
+  64
+ ],
+ "Object9/au_01": [
+  256,
+  256
+ ],
+ "Object9/au_05": [
+  256,
+  256
+ ],
+ "Object9/au_07": [
+  256,
+  256
+ ],
+ "Object9/au_09": [
+  128,
+  256
+ ],
+ "Object9/au_10": [
+  256,
+  256
+ ],
+ "Object9/au_11": [
+  256,
+  256
+ ],
+ "Object9/au_12": [
+  128,
+  128
+ ],
+ "Object9/big": [
+  256,
+  128
+ ],
+ "Object9/bulldug": [
+  256,
+  256
+ ],
+ "Object9/bulldughair": [
+  32,
+  32
+ ],
+ "Object9/casket": [
+  64,
+  128
+ ],
+ "Object9/casketM": [
+  256,
+  256
+ ],
+ "Object9/chh01": [
+  256,
+  256
+ ],
+ "Object9/cho_gate_a": [
+  256,
+  256
+ ],
+ "Object9/cho_gate_a_01": [
+  128,
+  64
+ ],
+ "Object9/cho_gate_a_03": [
+  256,
+  256
+ ],
+ "Object9/cho_gate_b": [
+  256,
+  256
+ ],
+ "Object9/cho_gate_c": [
+  256,
+  256
+ ],
+ "Object9/cho_gate_d": [
+  256,
+  256
+ ],
+ "Object9/cho_obj01": [
+  256,
+  256
+ ],
+ "Object9/cho_obj02": [
+  256,
+  256
+ ],
+ "Object9/cho_obj03": [
+  256,
+  256
+ ],
+ "Object9/cho_obj04": [
+  128,
+  128
+ ],
+ "Object9/cho_obj05": [
+  64,
+  64
+ ],
+ "Object9/chogatea02_R": [
+  64,
+  64
+ ],
+ "Object9/col": [
+  128,
+  256
+ ],
+ "Object9/col2": [
+  64,
+  64
+ ],
+ "Object9/d_003": [
+  256,
+  256
+ ],
+ "Object9/devil": [
+  256,
+  256
+ ],
+ "Object9/devilhair": [
+  32,
+  32
+ ],
+ "Object9/devilwing": [
+  256,
+  128
+ ],
+ "Object9/face": [
+  256,
+  256
+ ],
+ "Object9/face2": [
+  256,
+  256
+ ],
+ "Object9/face_in": [
+  128,
+  128
+ ],
+ "Object9/face_upper11": [
+  256,
+  256
+ ],
+ "Object9/face_upper12": [
+  128,
+  64
+ ],
+ "Object9/face_upper3": [
+  256,
+  256
+ ],
+ "Object9/face_upper8": [
+  256,
+  256
+ ],
+ "Object9/fd01": [
+  128,
+  128
+ ],
+ "Object9/fds01": [
+  128,
+  128
+ ],
+ "Object9/finger": [
+  128,
+  64
+ ],
+ "Object9/finger1": [
+  128,
+  64
+ ],
+ "Object9/finger3": [
+  64,
+  32
+ ],
+ "Object9/finger4": [
+  64,
+  32
+ ],
+ "Object9/gaer": [
+  128,
+  128
+ ],
+ "Object9/gate": [
+  128,
+  128
+ ],
+ "Object9/gear": [
+  256,
+  256
+ ],
+ "Object9/gearB": [
+  64,
+  32
+ ],
+ "Object9/gggd01": [
+  32,
+  32
+ ],
+ "Object9/gggi01": [
+  64,
+  128
+ ],
+ "Object9/gggi02": [
+  256,
+  128
+ ],
+ "Object9/gggi04": [
+  256,
+  128
+ ],
+ "Object9/guard_gold2": [
+  256,
+  256
+ ],
+ "Object9/hand": [
+  256,
+  256
+ ],
+ "Object9/hand1": [
+  256,
+  128
+ ],
+ "Object9/hand2": [
+  128,
+  64
+ ],
+ "Object9/handB": [
+  64,
+  32
+ ],
+ "Object9/hawk": [
+  256,
+  128
+ ],
+ "Object9/hsSunshinB_R": [
+  128,
+  128
+ ],
+ "Object9/hs_ArmillaryA02": [
+  64,
+  64
+ ],
+ "Object9/hs_DamageTile03": [
+  256,
+  256
+ ],
+ "Object9/hs_ObeliskA01": [
+  256,
+  256
+ ],
+ "Object9/hs_brazierA01": [
+  256,
+  256
+ ],
+ "Object9/hs_buildingA01": [
+  256,
+  256
+ ],
+ "Object9/hs_buildingA02": [
+  256,
+  256
+ ],
+ "Object9/hs_gateA01": [
+  256,
+  256
+ ],
+ "Object9/hs_gateA02": [
+  256,
+  256
+ ],
+ "Object9/hs_gateA03": [
+  256,
+  256
+ ],
+ "Object9/hs_pillarA01": [
+  256,
+  256
+ ],
+ "Object9/hsbrazierA01_R": [
+  64,
+  64
+ ],
+ "Object9/ioi01": [
+  128,
+  128
+ ],
+ "Object9/jk00": [
+  128,
+  64
+ ],
+ "Object9/jo00": [
+  128,
+  64
+ ],
+ "Object9/k_01": [
+  128,
+  128
+ ],
+ "Object9/k_02": [
+  256,
+  256
+ ],
+ "Object9/logo": [
+  64,
+  128
+ ],
+ "Object9/main": [
+  128,
+  256
+ ],
+ "Object9/notice": [
+  64,
+  64
+ ],
+ "Object9/p": [
+  32,
+  32
+ ],
+ "Object9/re02": [
+  256,
+  32
+ ],
+ "Object9/re_008": [
+  64,
+  64
+ ],
+ "Object9/re_02": [
+  128,
+  256
+ ],
+ "Object9/re_04": [
+  128,
+  256
+ ],
+ "Object9/re_05": [
+  128,
+  128
+ ],
+ "Object9/re_06_2": [
+  32,
+  32
+ ],
+ "Object9/re_07": [
+  128,
+  128
+ ],
+ "Object9/re_08": [
+  128,
+  32
+ ],
+ "Object9/redB": [
+  128,
+  128
+ ],
+ "Object9/sander3": [
+  32,
+  64
+ ],
+ "Object9/scol": [
+  256,
+  256
+ ],
+ "Object9/scoltail": [
+  256,
+  128
+ ],
+ "Object9/sd_scCliff03A": [
+  256,
+  256
+ ],
+ "Object9/sd_sccliff02h": [
+  256,
+  256
+ ],
+ "Object9/sd_ttree02A": [
+  128,
+  128
+ ],
+ "Object9/sds": [
+  64,
+  128
+ ],
+ "Object9/sf2": [
+  256,
+  256
+ ],
+ "Object9/sf3": [
+  64,
+  128
+ ],
+ "Object9/smoke01": [
+  64,
+  64
+ ],
+ "Object9/sotrgate01_R": [
+  256,
+  256
+ ],
+ "Object9/spa": [
+  256,
+  256
+ ],
+ "Object9/statue": [
+  128,
+  128
+ ],
+ "Object9/statue2": [
+  128,
+  128
+ ],
+ "Object9/ston": [
+  256,
+  128
+ ],
+ "Object9/ston2": [
+  128,
+  128
+ ],
+ "Object9/stonD": [
+  128,
+  64
+ ],
+ "Object9/ston_009": [
+  256,
+  256
+ ],
+ "Object9/store2": [
+  128,
+  256
+ ],
+ "Object9/sunlights_R": [
+  64,
+  128
+ ],
+ "Object9/t17": [
+  64,
+  64
+ ],
+ "Object9/t18": [
+  32,
+  64
+ ],
+ "Object9/t19": [
+  32,
+  32
+ ],
+ "Object9/t20": [
+  32,
+  32
+ ],
+ "Object9/taa01": [
+  128,
+  128
+ ],
+ "Object9/taa02": [
+  128,
+  128
+ ],
+ "Object9/taa03": [
+  32,
+  32
+ ],
+ "Object9/test": [
+  256,
+  256
+ ],
+ "Object9/test10": [
+  128,
+  128
+ ],
+ "Object9/test12": [
+  128,
+  128
+ ],
+ "Object9/test13": [
+  64,
+  128
+ ],
+ "Object9/test14": [
+  64,
+  128
+ ],
+ "Object9/test15": [
+  32,
+  64
+ ],
+ "Object9/test16": [
+  128,
+  128
+ ],
+ "Object9/test17": [
+  128,
+  128
+ ],
+ "Object9/test18": [
+  128,
+  256
+ ],
+ "Object9/test19": [
+  128,
+  128
+ ],
+ "Object9/test20": [
+  128,
+  128
+ ],
+ "Object9/test21": [
+  256,
+  256
+ ],
+ "Object9/test22": [
+  256,
+  256
+ ],
+ "Object9/test23": [
+  256,
+  256
+ ],
+ "Object9/test24": [
+  256,
+  256
+ ],
+ "Object9/test25": [
+  256,
+  256
+ ],
+ "Object9/test26": [
+  128,
+  128
+ ],
+ "Object9/test28": [
+  256,
+  256
+ ],
+ "Object9/test28B": [
+  256,
+  128
+ ],
+ "Object9/test28_1": [
+  64,
+  64
+ ],
+ "Object9/test3": [
+  64,
+  128
+ ],
+ "Object9/test31": [
+  256,
+  256
+ ],
+ "Object9/test32": [
+  256,
+  256
+ ],
+ "Object9/test33": [
+  32,
+  64
+ ],
+ "Object9/test34": [
+  128,
+  128
+ ],
+ "Object9/test35": [
+  256,
+  256
+ ],
+ "Object9/test37": [
+  64,
+  64
+ ],
+ "Object9/test38": [
+  256,
+  256
+ ],
+ "Object9/test38EYE": [
+  32,
+  32
+ ],
+ "Object9/test39": [
+  128,
+  128
+ ],
+ "Object9/test39_2": [
+  64,
+  64
+ ],
+ "Object9/test4": [
+  64,
+  128
+ ],
+ "Object9/test41": [
+  256,
+  256
+ ],
+ "Object9/test41_2": [
+  256,
+  256
+ ],
+ "Object9/test41_3": [
+  32,
+  32
+ ],
+ "Object9/test43": [
+  256,
+  256
+ ],
+ "Object9/test44": [
+  256,
+  64
+ ],
+ "Object9/test45": [
+  128,
+  128
+ ],
+ "Object9/test46": [
+  256,
+  128
+ ],
+ "Object9/test46_1": [
+  128,
+  256
+ ],
+ "Object9/test47": [
+  256,
+  128
+ ],
+ "Object9/test48": [
+  128,
+  128
+ ],
+ "Object9/test49": [
+  256,
+  256
+ ],
+ "Object9/test49_2": [
+  128,
+  128
+ ],
+ "Object9/test49_3": [
+  32,
+  64
+ ],
+ "Object9/test5": [
+  256,
+  256
+ ],
+ "Object9/test50": [
+  256,
+  256
+ ],
+ "Object9/test6": [
+  256,
+  256
+ ],
+ "Object9/test7": [
+  128,
+  128
+ ],
+ "Object9/test8": [
+  256,
+  256
+ ],
+ "Object9/test9": [
+  128,
+  256
+ ],
+ "Object9/tree_01": [
+  32,
+  32
+ ],
+ "Object9/tree_02": [
+  32,
+  32
+ ],
+ "Object9/tree_08": [
+  32,
+  32
+ ],
+ "Object9/tree_09": [
+  32,
+  64
+ ],
+ "Object9/ttt": [
+  256,
+  128
+ ],
+ "Object9/w": [
+  256,
+  256
+ ],
+ "Object9/water": [
+  128,
+  128
+ ],
+ "Object9/wheel": [
+  256,
+  256
+ ],
+ "Object9/wing": [
+  256,
+  256
  ],
  "Player/ArmorDeco407": [
   256,
@@ -8963,6 +15527,262 @@
   128,
   128
  ],
+ "World10/TileGrass01": [
+  256,
+  256
+ ],
+ "World10/TileGrass02": [
+  256,
+  256
+ ],
+ "World10/TileGround01": [
+  128,
+  128
+ ],
+ "World10/TileGround03": [
+  128,
+  128
+ ],
+ "World10/TileRock01": [
+  128,
+  128
+ ],
+ "World10/TileRock02": [
+  256,
+  256
+ ],
+ "World10/TileRock03": [
+  256,
+  256
+ ],
+ "World10/TileRock04": [
+  256,
+  256
+ ],
+ "World10/TileWood01": [
+  128,
+  128
+ ],
+ "World11/TileGrass02": [
+  256,
+  256
+ ],
+ "World11/TileGrass03": [
+  256,
+  128
+ ],
+ "World11/TileGround02": [
+  256,
+  256
+ ],
+ "World11/TileGround03": [
+  128,
+  128
+ ],
+ "World11/TileRock01": [
+  256,
+  256
+ ],
+ "World11/TileRock02": [
+  256,
+  256
+ ],
+ "World11/TileRock03": [
+  128,
+  128
+ ],
+ "World11/TileRock04": [
+  256,
+  256
+ ],
+ "World11/TileWater01": [
+  256,
+  256
+ ],
+ "World11/TileWood01": [
+  128,
+  128
+ ],
+ "World12/TileGrass02": [
+  256,
+  256
+ ],
+ "World12/TileGrass03": [
+  256,
+  128
+ ],
+ "World12/TileGround02": [
+  256,
+  256
+ ],
+ "World12/TileGround03": [
+  256,
+  256
+ ],
+ "World12/TileRock01": [
+  256,
+  256
+ ],
+ "World12/TileRock02": [
+  256,
+  256
+ ],
+ "World12/TileRock03": [
+  128,
+  128
+ ],
+ "World12/TileRock04": [
+  256,
+  256
+ ],
+ "World12/TileWater01": [
+  256,
+  256
+ ],
+ "World12/TileWood01": [
+  128,
+  128
+ ],
+ "World19/TileGrass03": [
+  256,
+  128
+ ],
+ "World19/TileGround01": [
+  128,
+  128
+ ],
+ "World19/TileGround02": [
+  256,
+  256
+ ],
+ "World19/TileGround03": [
+  256,
+  256
+ ],
+ "World19/TileRock": [
+  256,
+  256
+ ],
+ "World19/TileRock01": [
+  256,
+  256
+ ],
+ "World19/TileRock02": [
+  256,
+  256
+ ],
+ "World19/TileRock03": [
+  128,
+  128
+ ],
+ "World19/TileRock04": [
+  256,
+  256
+ ],
+ "World19/TileRock05": [
+  256,
+  256
+ ],
+ "World19/TileRock06": [
+  128,
+  128
+ ],
+ "World19/TileRock07": [
+  256,
+  256
+ ],
+ "World19/TileWater00": [
+  256,
+  256
+ ],
+ "World19/TileWater01": [
+  256,
+  256
+ ],
+ "World19/TileWater011": [
+  256,
+  256
+ ],
+ "World19/TileWood01": [
+  128,
+  128
+ ],
+ "World2/TileGrass01": [
+  128,
+  128
+ ],
+ "World2/TileGrass02": [
+  128,
+  128
+ ],
+ "World2/TileGround01": [
+  256,
+  256
+ ],
+ "World2/TileGround02": [
+  128,
+  128
+ ],
+ "World2/TileGround03": [
+  128,
+  128
+ ],
+ "World2/TileRock01": [
+  256,
+  256
+ ],
+ "World2/TileRock02": [
+  128,
+  128
+ ],
+ "World2/TileWater01": [
+  256,
+  256
+ ],
+ "World2/TileWood01": [
+  128,
+  128
+ ],
+ "World25/TileGrass02": [
+  256,
+  256
+ ],
+ "World25/TileGrass03": [
+  256,
+  128
+ ],
+ "World25/TileGround02": [
+  256,
+  256
+ ],
+ "World25/TileGround03": [
+  256,
+  256
+ ],
+ "World25/TileRock01": [
+  256,
+  256
+ ],
+ "World25/TileRock02": [
+  256,
+  256
+ ],
+ "World25/TileRock03": [
+  128,
+  128
+ ],
+ "World25/TileRock04": [
+  256,
+  256
+ ],
+ "World25/TileWater01": [
+  256,
+  256
+ ],
+ "World25/TileWood01": [
+  128,
+  128
+ ],
  "World3/TileGrass01": [
   256,
   256
@@ -9015,6 +15835,266 @@
   128,
   128
  ],
+ "World31/MapForm": [
+  128,
+  128
+ ],
+ "World31/TileGround01": [
+  256,
+  256
+ ],
+ "World31/TileGround02": [
+  256,
+  256
+ ],
+ "World31/TileGround03": [
+  128,
+  128
+ ],
+ "World31/TileRock01": [
+  128,
+  128
+ ],
+ "World31/TileRock02": [
+  128,
+  128
+ ],
+ "World31/TileRock03": [
+  256,
+  256
+ ],
+ "World31/TileRock04": [
+  128,
+  128
+ ],
+ "World31/TileRock05": [
+  256,
+  256
+ ],
+ "World31/TileRock06": [
+  128,
+  128
+ ],
+ "World31/TileRock07": [
+  128,
+  128
+ ],
+ "World31/TileWater01": [
+  256,
+  256
+ ],
+ "World31/TileWood01": [
+  128,
+  128
+ ],
+ "World31/map1": [
+  256,
+  256
+ ],
+ "World31/map2": [
+  256,
+  256
+ ],
+ "World34/ExtTile01": [
+  256,
+  256
+ ],
+ "World34/ExtTile02": [
+  256,
+  256
+ ],
+ "World34/TileGround01": [
+  256,
+  256
+ ],
+ "World34/TileGround02": [
+  256,
+  256
+ ],
+ "World34/TileGround03": [
+  256,
+  256
+ ],
+ "World34/TileRock01": [
+  256,
+  256
+ ],
+ "World34/TileRock02": [
+  256,
+  256
+ ],
+ "World34/TileRock03": [
+  256,
+  256
+ ],
+ "World34/TileRock04": [
+  256,
+  256
+ ],
+ "World34/TileRock05": [
+  256,
+  256
+ ],
+ "World34/TileRock06": [
+  128,
+  128
+ ],
+ "World34/TileRock07": [
+  256,
+  256
+ ],
+ "World34/TileWater01": [
+  256,
+  256
+ ],
+ "World34/TileWood01": [
+  256,
+  256
+ ],
+ "World35/TileGrass03": [
+  256,
+  128
+ ],
+ "World35/TileGround01": [
+  256,
+  256
+ ],
+ "World35/TileGround02": [
+  256,
+  256
+ ],
+ "World35/TileGround03": [
+  256,
+  256
+ ],
+ "World35/TileRock01": [
+  256,
+  256
+ ],
+ "World35/TileRock02": [
+  256,
+  256
+ ],
+ "World35/TileRock03": [
+  256,
+  256
+ ],
+ "World35/TileRock04": [
+  256,
+  256
+ ],
+ "World35/TileRock05": [
+  256,
+  256
+ ],
+ "World35/TileRock06": [
+  128,
+  128
+ ],
+ "World35/TileRock07": [
+  256,
+  256
+ ],
+ "World35/TileWater01": [
+  256,
+  256
+ ],
+ "World35/TileWood01": [
+  256,
+  256
+ ],
+ "World38/TileGround01": [
+  256,
+  256
+ ],
+ "World38/TileGround02": [
+  256,
+  256
+ ],
+ "World38/TileGround03": [
+  256,
+  256
+ ],
+ "World38/TileRock01": [
+  256,
+  256
+ ],
+ "World38/TileRock02": [
+  256,
+  256
+ ],
+ "World38/TileRock03": [
+  256,
+  256
+ ],
+ "World38/TileRock04": [
+  256,
+  256
+ ],
+ "World38/TileRock05": [
+  256,
+  256
+ ],
+ "World38/TileRock06": [
+  256,
+  256
+ ],
+ "World38/TileRock07": [
+  256,
+  256
+ ],
+ "World38/TileWater01": [
+  256,
+  256
+ ],
+ "World38/TileWood01": [
+  256,
+  256
+ ],
+ "World39/TileGrass01": [
+  256,
+  256
+ ],
+ "World39/TileGrass02": [
+  256,
+  256
+ ],
+ "World39/TileGround01": [
+  256,
+  256
+ ],
+ "World39/TileGround02": [
+  256,
+  256
+ ],
+ "World39/TileGround03": [
+  128,
+  128
+ ],
+ "World39/TileRock01": [
+  128,
+  128
+ ],
+ "World39/TileRock02": [
+  256,
+  256
+ ],
+ "World39/TileRock03": [
+  256,
+  256
+ ],
+ "World39/TileRock04": [
+  256,
+  256
+ ],
+ "World39/TileWater01": [
+  256,
+  256
+ ],
+ "World39/TileWood01": [
+  256,
+  256
+ ],
  "World4/TileGrass03": [
   256,
   128
@@ -9048,6 +16128,738 @@
   256
  ],
  "World4/TileWood01": [
+  128,
+  128
+ ],
+ "World40/AlphaTileGround02": [
+  256,
+  256
+ ],
+ "World40/TileGrass01": [
+  256,
+  256
+ ],
+ "World40/TileGrass02": [
+  256,
+  256
+ ],
+ "World40/TileGround01": [
+  256,
+  256
+ ],
+ "World5/TileGrass01": [
+  256,
+  256
+ ],
+ "World5/TileGrass02": [
+  256,
+  256
+ ],
+ "World5/TileGround01": [
+  128,
+  128
+ ],
+ "World5/TileGround02": [
+  256,
+  256
+ ],
+ "World5/TileGround03": [
+  128,
+  128
+ ],
+ "World5/TileRock01": [
+  128,
+  128
+ ],
+ "World5/TileRock02": [
+  256,
+  256
+ ],
+ "World5/TileRock03": [
+  256,
+  256
+ ],
+ "World5/TileRock04": [
+  256,
+  256
+ ],
+ "World5/TileWater01": [
+  256,
+  256
+ ],
+ "World5/TileWood01": [
+  128,
+  128
+ ],
+ "World52/AlphaTileGround01": [
+  256,
+  256
+ ],
+ "World52/ExtTile01": [
+  256,
+  256
+ ],
+ "World52/TileGrass02": [
+  256,
+  256
+ ],
+ "World52/TileGrass03": [
+  256,
+  128
+ ],
+ "World52/TileGround02": [
+  256,
+  256
+ ],
+ "World52/TileGround03": [
+  256,
+  256
+ ],
+ "World52/TileRock01": [
+  256,
+  256
+ ],
+ "World52/TileRock02": [
+  256,
+  256
+ ],
+ "World52/TileRock03": [
+  256,
+  256
+ ],
+ "World52/TileRock04": [
+  256,
+  256
+ ],
+ "World52/TileRock05": [
+  256,
+  256
+ ],
+ "World52/TileRock06": [
+  256,
+  256
+ ],
+ "World52/TileRock07": [
+  256,
+  256
+ ],
+ "World52/TileWater01": [
+  256,
+  256
+ ],
+ "World52/TileWood01": [
+  256,
+  256
+ ],
+ "World57/TileGrass02": [
+  128,
+  128
+ ],
+ "World57/TileGrass03": [
+  256,
+  128
+ ],
+ "World57/TileGround01": [
+  256,
+  256
+ ],
+ "World57/TileGround02": [
+  256,
+  256
+ ],
+ "World57/TileGround03": [
+  256,
+  256
+ ],
+ "World57/TileRock01": [
+  256,
+  256
+ ],
+ "World57/TileRock02": [
+  256,
+  256
+ ],
+ "World57/TileRock03": [
+  256,
+  256
+ ],
+ "World57/TileRock04": [
+  256,
+  256
+ ],
+ "World57/TileWater01": [
+  256,
+  256
+ ],
+ "World57/TileWood01": [
+  256,
+  256
+ ],
+ "World58/ExtTile01": [
+  256,
+  256
+ ],
+ "World58/TileGrass03": [
+  256,
+  128
+ ],
+ "World58/TileGround01": [
+  256,
+  256
+ ],
+ "World58/TileGround02": [
+  256,
+  256
+ ],
+ "World58/TileGround03": [
+  256,
+  256
+ ],
+ "World58/TileRock01": [
+  256,
+  256
+ ],
+ "World58/TileRock02": [
+  256,
+  256
+ ],
+ "World58/TileRock03": [
+  256,
+  256
+ ],
+ "World58/TileRock04": [
+  256,
+  256
+ ],
+ "World58/TileRock05": [
+  256,
+  256
+ ],
+ "World58/TileRock06": [
+  128,
+  128
+ ],
+ "World58/TileRock07": [
+  256,
+  256
+ ],
+ "World58/TileWater01": [
+  256,
+  256
+ ],
+ "World58/TileWood01": [
+  256,
+  256
+ ],
+ "World59/TileGrass03": [
+  256,
+  128
+ ],
+ "World59/TileGround01": [
+  256,
+  256
+ ],
+ "World59/TileGround02": [
+  256,
+  256
+ ],
+ "World59/TileGround03": [
+  256,
+  256
+ ],
+ "World59/TileRock01": [
+  256,
+  256
+ ],
+ "World59/TileRock02": [
+  256,
+  256
+ ],
+ "World59/TileRock03": [
+  256,
+  256
+ ],
+ "World59/TileRock04": [
+  256,
+  256
+ ],
+ "World59/TileRock05": [
+  256,
+  256
+ ],
+ "World59/TileRock06": [
+  128,
+  128
+ ],
+ "World59/TileRock07": [
+  256,
+  256
+ ],
+ "World59/TileWater01": [
+  256,
+  256
+ ],
+ "World59/TileWood01": [
+  256,
+  256
+ ],
+ "World63/TileGrass03": [
+  256,
+  128
+ ],
+ "World63/TileGround01": [
+  256,
+  256
+ ],
+ "World63/TileGround02": [
+  256,
+  256
+ ],
+ "World63/TileGround03": [
+  256,
+  256
+ ],
+ "World63/TileRock01": [
+  256,
+  256
+ ],
+ "World63/TileRock02": [
+  256,
+  256
+ ],
+ "World63/TileRock03": [
+  256,
+  256
+ ],
+ "World63/TileRock04": [
+  256,
+  256
+ ],
+ "World63/TileRock05": [
+  256,
+  256
+ ],
+ "World63/TileRock06": [
+  128,
+  128
+ ],
+ "World63/TileRock07": [
+  256,
+  256
+ ],
+ "World63/TileWater01": [
+  256,
+  256
+ ],
+ "World63/TileWood01": [
+  256,
+  256
+ ],
+ "World64/TileGrass01_R": [
+  256,
+  64
+ ],
+ "World64/TileGrass02": [
+  256,
+  256
+ ],
+ "World64/TileGround01": [
+  256,
+  256
+ ],
+ "World64/TileGround02": [
+  256,
+  256
+ ],
+ "World64/TileGround03": [
+  256,
+  256
+ ],
+ "World64/TileRock01": [
+  256,
+  256
+ ],
+ "World64/TileRock02": [
+  256,
+  256
+ ],
+ "World64/TileRock03": [
+  256,
+  256
+ ],
+ "World64/TileRock04": [
+  256,
+  256
+ ],
+ "World64/TileWater01": [
+  256,
+  256
+ ],
+ "World64/TileWater02": [
+  256,
+  256
+ ],
+ "World64/TileWood01": [
+  256,
+  256
+ ],
+ "World65/AlphaTile01": [
+  256,
+  256
+ ],
+ "World65/TileGrass02": [
+  256,
+  256
+ ],
+ "World65/TileGrass03": [
+  256,
+  128
+ ],
+ "World65/TileGround01": [
+  256,
+  256
+ ],
+ "World65/TileGround02": [
+  256,
+  256
+ ],
+ "World65/TileGround03": [
+  256,
+  256
+ ],
+ "World65/TileRock01": [
+  256,
+  256
+ ],
+ "World65/TileRock02": [
+  256,
+  256
+ ],
+ "World65/TileRock03": [
+  256,
+  256
+ ],
+ "World65/TileRock04": [
+  256,
+  256
+ ],
+ "World65/TileRock05": [
+  256,
+  256
+ ],
+ "World65/TileWater01": [
+  256,
+  256
+ ],
+ "World65/TileWood01": [
+  256,
+  256
+ ],
+ "World7/AlphaTile01": [
+  256,
+  256
+ ],
+ "World7/TileGrass02": [
+  256,
+  256
+ ],
+ "World7/TileGround01": [
+  128,
+  128
+ ],
+ "World7/TileGround02": [
+  256,
+  256
+ ],
+ "World7/TileGround03": [
+  128,
+  128
+ ],
+ "World7/TileRock01": [
+  128,
+  128
+ ],
+ "World7/TileRock02": [
+  256,
+  256
+ ],
+ "World7/TileRock03": [
+  256,
+  256
+ ],
+ "World7/TileRock04": [
+  256,
+  256
+ ],
+ "World7/TileRock05": [
+  256,
+  256
+ ],
+ "World7/TileRock06": [
+  256,
+  256
+ ],
+ "World7/TileRock07": [
+  256,
+  256
+ ],
+ "World7/TileWater01": [
+  256,
+  256
+ ],
+ "World7/TileWood01": [
+  128,
+  128
+ ],
+ "World8/TileGrass01": [
+  256,
+  256
+ ],
+ "World8/TileGrass02": [
+  256,
+  256
+ ],
+ "World8/TileGround01": [
+  128,
+  128
+ ],
+ "World8/TileGround03": [
+  128,
+  128
+ ],
+ "World8/TileRock01": [
+  128,
+  128
+ ],
+ "World8/TileRock02": [
+  256,
+  256
+ ],
+ "World8/TileRock03": [
+  256,
+  256
+ ],
+ "World8/TileRock04": [
+  256,
+  256
+ ],
+ "World8/TileWood01": [
+  128,
+  128
+ ],
+ "World80/ExtTile01": [
+  256,
+  256
+ ],
+ "World80/TileGrass03": [
+  256,
+  128
+ ],
+ "World80/TileGround01": [
+  256,
+  256
+ ],
+ "World80/TileGround02": [
+  256,
+  256
+ ],
+ "World80/TileGround03": [
+  256,
+  256
+ ],
+ "World80/TileRock01": [
+  256,
+  256
+ ],
+ "World80/TileRock02": [
+  256,
+  256
+ ],
+ "World80/TileRock03": [
+  256,
+  256
+ ],
+ "World80/TileRock04": [
+  256,
+  256
+ ],
+ "World80/TileRock05": [
+  256,
+  256
+ ],
+ "World80/TileRock06": [
+  128,
+  128
+ ],
+ "World80/TileRock07": [
+  256,
+  256
+ ],
+ "World80/TileWater01": [
+  256,
+  256
+ ],
+ "World80/TileWood01": [
+  256,
+  256
+ ],
+ "World81/AlphaTile01": [
+  256,
+  256
+ ],
+ "World81/TileGround01": [
+  256,
+  256
+ ],
+ "World81/TileGround02": [
+  256,
+  256
+ ],
+ "World81/TileGround03": [
+  256,
+  256
+ ],
+ "World81/TileRock01": [
+  256,
+  256
+ ],
+ "World81/TileRock02": [
+  256,
+  256
+ ],
+ "World81/TileRock03": [
+  256,
+  256
+ ],
+ "World81/TileRock04": [
+  256,
+  256
+ ],
+ "World81/TileRock05": [
+  256,
+  256
+ ],
+ "World81/TileRock06": [
+  256,
+  256
+ ],
+ "World81/TileRock07": [
+  256,
+  256
+ ],
+ "World81/TileWater01": [
+  256,
+  256
+ ],
+ "World81/TileWood01": [
+  256,
+  256
+ ],
+ "World82/AlphaTile01": [
+  256,
+  256
+ ],
+ "World82/TileGround01": [
+  256,
+  256
+ ],
+ "World82/TileGround02": [
+  256,
+  256
+ ],
+ "World82/TileGround03": [
+  256,
+  256
+ ],
+ "World82/TileRock01": [
+  256,
+  256
+ ],
+ "World82/TileRock02": [
+  256,
+  256
+ ],
+ "World82/TileRock03": [
+  256,
+  256
+ ],
+ "World82/TileRock04": [
+  256,
+  256
+ ],
+ "World82/TileRock05": [
+  256,
+  256
+ ],
+ "World82/TileRock06": [
+  256,
+  256
+ ],
+ "World82/TileRock07": [
+  256,
+  256
+ ],
+ "World82/TileWater01": [
+  256,
+  256
+ ],
+ "World82/TileWood01": [
+  256,
+  256
+ ],
+ "World9/ExtTile02": [
+  256,
+  256
+ ],
+ "World9/TileGrass03": [
+  256,
+  128
+ ],
+ "World9/TileGround01": [
+  128,
+  128
+ ],
+ "World9/TileGround02": [
+  256,
+  256
+ ],
+ "World9/TileGround03": [
+  128,
+  128
+ ],
+ "World9/TileRock01": [
+  256,
+  256
+ ],
+ "World9/TileRock02": [
+  256,
+  256
+ ],
+ "World9/TileRock03": [
+  128,
+  128
+ ],
+ "World9/TileRock04": [
+  256,
+  256
+ ],
+ "World9/TileRock05": [
+  256,
+  256
+ ],
+ "World9/TileRock06": [
+  128,
+  128
+ ],
+ "World9/TileRock07": [
+  256,
+  256
+ ],
+ "World9/TileWater01": [
+  256,
+  256
+ ],
+ "World9/TileWood01": [
   128,
   128
  ]

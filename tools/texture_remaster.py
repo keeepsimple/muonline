@@ -30,6 +30,7 @@ import concurrent.futures
 import io
 import json
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -317,7 +318,9 @@ def cmd_sheet(args):
 
 PAD = 16
 MIN_SIZE = 32       # smaller ones are flat colours, gradients and particles
-UPSCALE_SKIP = {"terrainlight", "rain03"}   # a light map; a weather sprite drawn at its pixel size
+# Not pictures on a model or the ground: the light map, and sprites the client draws by their pixel size
+# (weather, the Atlans water flipbook, the Tarkan sandstorm and glow).
+UPSCALE_SKIP = re.compile(r"terrainlight|rain\d+|leaf\d+|wt\d+|drop01|sand0[12]|impack03")
 
 
 def upscale_sources(folder):
@@ -332,7 +335,7 @@ def upscale_sources(folder):
                 found.setdefault(name.lower(), []).append((name, os.path.join(source, file)))
     # The client finds a remaster by name without extension: x.OZJ next to x.OZT cannot be told apart.
     # ponytail: those keep their original texture; put the extension in RemasterKey if they matter.
-    return {files[0][0]: files[0][1] for key, files in found.items() if len(files) == 1 and key not in UPSCALE_SKIP}
+    return {files[0][0]: files[0][1] for key, files in found.items() if len(files) == 1 and not UPSCALE_SKIP.fullmatch(key)}
 
 
 def repeats(pixels, axis):
@@ -341,6 +344,22 @@ def repeats(pixels, axis):
     seam = np.abs(a[0] - a[-1]).mean()
     inside = np.abs(np.diff(a, axis=0)).mean()
     return seam <= inside * 1.5 + 2
+
+
+def resized(array, size, method):
+    """Resize of a float HxWx3 array without rounding to bytes."""
+    return np.dstack([np.asarray(Image.fromarray(array[..., c]).resize(size, method)) for c in range(3)])
+
+
+def restore_original(big, image):
+    """Adds back what the network changed, so the result shrunk to the original size is the original again.
+
+    The network takes fine grain (sand, rough stone) for noise and paints it away, which looks blurrier in game."""
+    original = np.asarray(image.convert("RGB"), dtype=np.float32)
+    for _ in range(3):
+        lost = original - resized(big, image.size, Image.BOX)
+        big = np.clip(big + resized(lost, (big.shape[1], big.shape[0]), Image.BICUBIC), 0, 255)
+    return big
 
 
 def cmd_upscale(args):
@@ -389,11 +408,7 @@ def cmd_upscale(args):
             size = (image.width * 4, image.height * 4)
             big = Image.open(os.path.join(target, name + ".png")).convert("RGB")
             big = np.asarray(big.crop((PAD * 4, PAD * 4, PAD * 4 + size[0], PAD * 4 + size[1])), dtype=np.float32)
-            base = np.asarray(image.convert("RGB").resize(size, Image.BICUBIC), dtype=np.float32)
-            # Broad colour of the original, plus a part of its own grain: the network paints fine noise away.
-            result = big - blur(big, 8, tiles) + blur(base, 8, tiles)
-            result += (base - blur(base, 3, tiles)) * args.grain
-            result = np.clip(result, 0, 255).astype(np.uint8)
+            result = restore_original(big, image).astype(np.uint8)
             if image.mode == "RGBA":
                 alpha = np.asarray(image.split()[3].resize(size, Image.BICUBIC))
                 result = np.dstack([result, alpha])
@@ -428,7 +443,6 @@ def main():
     p.add_argument("--max-size", type=int, default=1024)
     p.add_argument("--force", action="store_true")
     p.add_argument("--realesrgan", default="realesrgan-ncnn-vulkan")
-    p.add_argument("--grain", type=float, default=0.25)
     p.add_argument("--quality", type=int, default=88)
     args = parser.parse_args()
     {"extract": cmd_extract, "generate": cmd_generate, "blend": cmd_blend, "sheet": cmd_sheet,
