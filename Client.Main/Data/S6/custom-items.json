@@ -1023,5 +1023,80 @@
       1,
       1
     ]
+  },
+  {
+    "group": 13,
+    "number": 191,
+    "name": "Earring of Vitality",
+    "width": 1,
+    "height": 1,
+    "texturePath": "Item/earring6th_L.bmd",
+    "defense": 0,
+    "damageMin": 0,
+    "damageMax": 0,
+    "dropLevel": 150,
+    "requiredLevel": 150,
+    "requiredStrength": 0,
+    "requiredDexterity": 0,
+    "requiredEnergy": 0,
+    "requireClass": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "group": 13,
+    "number": 192,
+    "name": "Earring of Fury",
+    "width": 1,
+    "height": 1,
+    "texturePath": "Item/earring7th_L.bmd",
+    "defense": 0,
+    "damageMin": 0,
+    "damageMax": 0,
+    "dropLevel": 150,
+    "requiredLevel": 150,
+    "requiredStrength": 0,
+    "requiredDexterity": 0,
+    "requiredEnergy": 0,
+    "requireClass": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "group": 13,
+    "number": 193,
+    "name": "Celestial Earring",
+    "width": 1,
+    "height": 1,
+    "texturePath": "Item/gloryearringL.bmd",
+    "defense": 0,
+    "damageMin": 0,
+    "damageMax": 0,
+    "dropLevel": 150,
+    "requiredLevel": 150,
+    "requiredStrength": 0,
+    "requiredDexterity": 0,
+    "requiredEnergy": 0,
+    "requireClass": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
   }
 ]

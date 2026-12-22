@@ -90,6 +90,30 @@ Stream Json(string s) => new MemoryStream(Encoding.UTF8.GetBytes(s));
     Check(expected.Length == 41 && pairs.Count == 40, "AllCustomItemsLoaded (41 items incl. pet)", $"{expected.Length}/{pairs.Count}");
 }
 
+// EarringItemsLoaded
+{
+    var ear = new (short N, string Name, string Tex)[]
+    {
+        (191, "Earring of Vitality", "Item/earring6th_L.bmd"),
+        (192, "Earring of Fury", "Item/earring7th_L.bmd"),
+        (193, "Celestial Earring", "Item/gloryearringL.bmd"),
+    };
+    var ok = true; var detail = "";
+    foreach (var e in ear)
+    {
+        var d = ItemDatabase.GetItemDefinition(13, e.N);
+        if (d == null || !d.IsCustom || d.Name != e.Name || d.TexturePath != e.Tex || d.Width != 1 || d.Height != 1
+            || d.RequiredLevel != 150 || d.RequireClass.Any(v => v != 1)) { ok = false; detail += $" 13/{e.N}"; }
+    }
+    Check(ok, "EarringItemsLoaded", detail);
+}
+
+// EarringSlotsRecognized
+Check(InventoryControl.IsEquipSlot(236) && InventoryControl.IsEquipSlot(237) && InventoryControl.IsEquipSlot(0)
+    && InventoryControl.IsEquipSlot(11) && !InventoryControl.IsEquipSlot(12) && !InventoryControl.IsEquipSlot(235)
+    && !InventoryControl.IsEquipSlot(238) && InventoryControl.EarringLeftSlot == 236 && InventoryControl.EarringRightSlot == 237,
+    "EarringSlotsRecognized");
+
 // OriginalItemsUntouched
 {
     var d = ItemDatabase.GetItemDefinition(7, 29);

@@ -173,7 +173,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
                 RequestDialog.ShowInfo(reason!);
                 return;
             }
-            if (fromSlot < 12)
+            if (InventoryControl.IsEquipSlot(fromSlot))
             {
                 RequestDialog.ShowInfo("Unequip the item before putting it in your shop.");
                 return;

@@ -70,6 +70,16 @@ public static class InventoryLayout
     public static int RingRightW { get; set; } = 50;
     public static int RingRightH { get; set; } = 50;
 
+    public static int EarringLeftX { get; set; } = 104;
+    public static int EarringLeftY { get; set; } = 200;
+    public static int EarringLeftW { get; set; } = 50;
+    public static int EarringLeftH { get; set; } = 50;
+
+    public static int EarringRightX { get; set; } = 244;
+    public static int EarringRightY { get; set; } = 200;
+    public static int EarringRightW { get; set; } = 50;
+    public static int EarringRightH { get; set; } = 50;
+
     public static int GlovesX { get; set; } = 24;
     public static int GlovesY { get; set; } = 265;
     public static int GlovesW { get; set; } = 70;

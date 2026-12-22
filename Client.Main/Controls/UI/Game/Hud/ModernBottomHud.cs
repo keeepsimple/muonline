@@ -1142,7 +1142,7 @@ namespace Client.Main.Controls.UI.Game.Hud
 
             foreach (var kvp in items)
             {
-                if (kvp.Key < 12) continue; // skip equipment slots
+                if (InventoryControl.IsEquipSlot(kvp.Key)) continue; // skip equipment slots
 
                 var def = ItemDatabase.GetItemDefinition(kvp.Value);
                 if (def == null || !def.IsQuickSlotConsumable() || def.IsJewel() || def.IsUpgradeJewel())
@@ -1351,7 +1351,7 @@ namespace Client.Main.Controls.UI.Game.Hud
 
             foreach (var kvp in items)
             {
-                if (kvp.Key < 12) continue;
+                if (InventoryControl.IsEquipSlot(kvp.Key)) continue;
 
                 var def = ItemDatabase.GetItemDefinition(kvp.Value);
                 if (def != null && def.Group == group && def.Id == id)
@@ -1391,7 +1391,7 @@ namespace Client.Main.Controls.UI.Game.Hud
 
             foreach (var kvp in items)
             {
-                if (kvp.Key < 12) continue;
+                if (InventoryControl.IsEquipSlot(kvp.Key)) continue;
 
                 var def = ItemDatabase.GetItemDefinition(kvp.Value);
                 if (def != null && def.Group == group && def.Id == id)

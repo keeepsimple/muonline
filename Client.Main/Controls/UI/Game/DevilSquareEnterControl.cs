@@ -656,7 +656,7 @@ namespace Client.Main.Controls.UI.Game
 
             foreach (var item in _characterState.GetInventoryItems())
             {
-                if (item.Key < InventoryControl.InventorySlotOffsetConstant)
+                if (InventoryControl.IsEquipSlot(item.Key))
                 {
                     continue; // equipment slots
                 }

@@ -68,6 +68,11 @@ namespace Client.Main.Controls.UI.Game.Inventory
         public static int Columns => IsSeason6 ? Hud.InventoryLayout.GridCols : 8;
         public static int Rows => IsSeason6 ? Hud.InventoryLayout.GridRows : 8;
         internal const int InventorySlotOffsetConstant = 12;
+        public const byte EarringLeftSlot = 236;
+        public const byte EarringRightSlot = 237;
+
+        /// <summary>True for worn-item slots: 0..11 plus the two earring slots (236, 237).</summary>
+        public static bool IsEquipSlot(byte slot) => slot < InventorySlotOffsetConstant || slot == EarringLeftSlot || slot == EarringRightSlot;
 
         // ═══════════════════════════════════════════════════════════════
         // MODERN DARK THEME
@@ -982,6 +987,8 @@ namespace Client.Main.Controls.UI.Game.Inventory
 
                 int accessoryOffset = 6;
                 AddEquipSlot(9, new Rectangle(centerColX - cell - accessoryOffset, baseY + cell * 2 + 20, cell, cell), "PEND");
+                AddEquipSlot(EarringLeftSlot, new Rectangle(centerColX - cell - accessoryOffset, baseY + cell * 3 + 24, cell, cell), "EAR");
+                AddEquipSlot(EarringRightSlot, new Rectangle(centerColX + cell * 2 + accessoryOffset, baseY + cell * 3 + 24, cell, cell), "EAR");
                 AddEquipSlot(10, new Rectangle(centerColX - cell - accessoryOffset, baseY + cell * 5 + 28, cell, cell), "RING");
                 AddEquipSlot(11, new Rectangle(centerColX + cell * 2 + accessoryOffset, baseY + cell * 5 + 28, cell, cell), "RING");
 
@@ -1006,6 +1013,10 @@ namespace Client.Main.Controls.UI.Game.Inventory
                 Hud.InventoryLayout.ArmorW, Hud.InventoryLayout.ArmorH), "ARMOR");
             AddEquipSlot(1, new Rectangle(Hud.InventoryLayout.ShieldX, Hud.InventoryLayout.ShieldY,
                 Hud.InventoryLayout.ShieldW, Hud.InventoryLayout.ShieldH), "R.HAND");
+            AddEquipSlot(EarringLeftSlot, new Rectangle(Hud.InventoryLayout.EarringLeftX, Hud.InventoryLayout.EarringLeftY,
+                Hud.InventoryLayout.EarringLeftW, Hud.InventoryLayout.EarringLeftH), "EAR");
+            AddEquipSlot(EarringRightSlot, new Rectangle(Hud.InventoryLayout.EarringRightX, Hud.InventoryLayout.EarringRightY,
+                Hud.InventoryLayout.EarringRightW, Hud.InventoryLayout.EarringRightH), "EAR");
             AddEquipSlot(10, new Rectangle(Hud.InventoryLayout.RingLeftX, Hud.InventoryLayout.RingLeftY,
                 Hud.InventoryLayout.RingLeftW, Hud.InventoryLayout.RingLeftH), "RING");
             AddEquipSlot(11, new Rectangle(Hud.InventoryLayout.RingRightX, Hud.InventoryLayout.RingRightY,
@@ -1397,7 +1408,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
             var characterItems = _network_manager_getitems();
             const string defaultItemIconTexturePath = "Interface/newui_item_box.tga";
 
-            foreach (var entry in characterItems.Where(e => e.Key <= 11))
+            foreach (var entry in characterItems.Where(e => IsEquipSlot(e.Key)))
             {
                 byte slotIndex = entry.Key;
                 byte[] itemData = entry.Value;
@@ -1411,7 +1422,7 @@ namespace Client.Main.Controls.UI.Game.Inventory
                 _equippedItems[slotIndex] = invItem;
             }
 
-            foreach (var entry in characterItems.Where(e => e.Key >= InventorySlotOffsetConstant))
+            foreach (var entry in characterItems.Where(e => !IsEquipSlot(e.Key)))
             {
                 byte slotIndex = entry.Key;
                 byte[] itemData = entry.Value;
